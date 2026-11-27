@@ -1,0 +1,341 @@
+/* Brand typefaces load through next/font in src/app/layout.tsx (self-hosted,
+   no layout shift); the CSS variables below point at them. */
+
+/* UAE dirham sign (U+20C3, Unicode 18.0). Most systems do not carry the glyph
+   yet, so prices would show an empty box. The unicode-range means this font
+   is only downloaded, and only used, for that one character; every other
+   character falls through to the theme font. Glyph from the MIT-licensed
+   "dirham" package (github.com/pooyagolchian/dirham), sans variant. */
+@font-face {
+  font-family: "Currency Signs";
+  src: url("/fonts/dirham-sans.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+20C3;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   DESIGN TOKENS
+
+   Modelled on how high-volume fashion marketplaces (Myntra, Ajio, Nykaa)
+   actually build a storefront, because those patterns are the ones shoppers
+   have been trained on:
+
+   - Text is a dense blue-charcoal, not pure black and not grey-500. Pure black
+     on white is harsh at small sizes; a generic slate palette is what makes a
+     storefront read as "a template".
+   - Exactly one hot accent, reserved for the primary action. If everything is
+     accented, nothing is.
+   - Ratings are green, discounts are orange, urgency is red. These three are
+     near-universal in commerce and shoppers parse them pre-attentively — using
+     a single brand colour for all three throws that away.
+   - Borders are a single hairline value, close to the background. Heavy
+     borders and large shadows make a catalog feel cluttered at grid density.
+
+   Every value is a CSS variable so a client store can rebrand without touching
+   a component (AGENTS.md sections 2 and 9).
+   ========================================================================== */
+
+/* ==========================================================================
+   LITTLE CHERRIES DESIGN TOKENS
+
+   Taken from the logo artwork: cherry red (Pantone 2035 C, #D6001C), leaf
+   green (Pantone 369 C, #64A70B) and the warm black of the hand-drawn line.
+   Product photography is shot on pure white, so cards stay white and the
+   page warms up around them with milk and blush grounds; pastel "candy"
+   tints echo the garments themselves (lilac, mint, butter, peach, sky).
+
+   Every value is a CSS variable so components never invent a colour.
+   ========================================================================== */
+
+:root {
+  /* --- Text ------------------------------------------------------------ */
+  --brand-ink: #1e1a1b;          /* the logo's line colour */
+  --brand-muted-ink: #6b5f61;
+  --brand-faint-ink: #9d8f91;
+
+  /* --- Logo palette ---------------------------------------------------- */
+  --brand-cherry: #d6001c;       /* white on it: 5.4:1, AA */
+  --brand-leaf: #64a70b;         /* decoration and badges, never small text */
+  --brand-leaf-deep: #3d6b05;    /* leaf for text on light grounds, 6:1 */
+  /* Legacy token names the shared components use. */
+  --brand-rose: #d6001c;
+  --brand-coral: #ffb3bd;        /* cherry blossom: accents on dark bands */
+  --brand-ivory: #fffaf5;
+  --brand-tint: #fff0f1;         /* blush: header band, soft highlights */
+
+  /* --- Brand ----------------------------------------------------------- */
+  --brand-primary: #d6001c;
+  --brand-primary-hover: #b30018;
+  --brand-secondary: #1e1a1b;    /* dark pills, top bar: the logo ink */
+  --brand-accent: #64a70b;
+
+  /* --- Candy tints (section and tile grounds) -------------------------- */
+  --candy-blush: #ffe4e8;
+  --candy-peach: #ffe6d8;
+  --candy-butter: #fff3c4;
+  --candy-mint: #e0f2d6;
+  --candy-sky: #ddeeff;
+  --candy-lilac: #ece4ff;
+
+  /* --- Semantic -------------------------------------------------------- */
+  --brand-rating: #f0a500;
+  --brand-success: #3d7a0a;
+  --brand-discount: #d6001c;
+  --brand-urgent: #c2410c;
+  --brand-danger: #c81e1e;
+  --brand-warning: #a85d00;
+  --brand-danger-surface: #fff1f1;
+  --brand-danger-border: #fbd5d5;
+  --brand-warning-surface: #fff7e6;
+  --brand-warning-border: #f8e2b8;
+
+  /* --- Surfaces -------------------------------------------------------- */
+  --brand-surface: #ffffff;      /* cards sit seamless with white-backdrop photos */
+  --brand-subtle: #fff8f3;       /* milk: the page's warm ground */
+  --brand-muted: #fdf0e8;        /* cream */
+  --brand-border: #f1e5df;
+  --brand-border-strong: #e2cfc7;
+
+  /* --- Radius: soft, like the logo's rounded letters ------------------- */
+  --brand-radius: 12px;
+  --brand-radius-sm: 8px;
+  --brand-radius-lg: 18px;
+  --brand-radius-xl: 28px;
+  --brand-radius-full: 9999px;
+
+  /* --- Type ------------------------------------------------------------ */
+  --font-heading: var(--font-display), 'Georgia', serif;
+  --font-body: var(--font-text), system-ui, sans-serif;
+  --font-wordmark: var(--font-display), 'Georgia', serif;
+
+  /* --- Spacing --------------------------------------------------------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+
+  /* --- Elevation ------------------------------------------------------- */
+  --shadow-raised: 0 10px 30px -12px rgba(122, 10, 25, 0.25);
+
+  /* --- Cherry ramp (numeric steps used by dark bands) ------------------ */
+  --brand-50: #fff1f2;
+  --brand-100: #ffe1e4;
+  --brand-200: #ffc7cd;
+  --brand-300: #ff9ca7;
+  --brand-400: #ff6274;
+  --brand-500: #f52f45;
+  --brand-600: #d6001c;
+  --brand-700: #b30018;
+  --brand-800: #940518;
+  --brand-900: #7a0a19;
+  --brand-950: #45020a;
+
+  /* --- Admin neutrals and success (remap Tailwind slate / emerald) ----- */
+  --slate-50: #fbf8f6;
+  --slate-100: #f6f1ee;
+  --slate-200: #ebe3df;
+  --slate-300: #d9cdc8;
+  --slate-400: #a8999a;
+  --slate-500: #7d6f71;
+  --slate-600: #5d5153;
+  --slate-700: #463c3e;
+  --slate-800: #2e2627;
+  --slate-900: #1e1a1b;
+  --slate-950: #120f10;
+  --emerald-50: #f3faea;
+  --emerald-100: #e3f3cf;
+  --emerald-200: #c8e7a2;
+  --emerald-300: #a6d66d;
+  --emerald-400: #85c23b;
+  --emerald-500: #64a70b;
+  --emerald-600: #4f8a08;
+  --emerald-700: #3d6b05;
+  --emerald-800: #325607;
+  --emerald-900: #2b490a;
+  --emerald-950: #142803;
+}
+
+@layer base {
+  * {
+    @apply border-brand-border;
+  }
+
+  body {
+    @apply bg-brand-surface font-body text-brand-ink antialiased;
+    /* Defensive: a single mis-sized child should never make the whole page
+       scroll sideways on a phone. Wide content still scrolls in its own
+       overflow-x container. */
+    overflow-x: hidden;
+    /* Negative tracking degrades legibility at the 11-13px sizes product
+       metadata lives at, so body copy ships `letter-spacing: normal`. */
+    letter-spacing: normal;
+    /* 14px, not the browser default of 16px. Marketplace listing pages run
+       a size down from the web default, and the type scale below is built
+       for that density. */
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading font-semibold text-brand-ink;
+    /* Fraunces at its softest, with the playful "wonky" alternates on. */
+    font-variation-settings: "SOFT" 100, "WONK" 1;
+    letter-spacing: -0.01em;
+  }
+
+  ::selection {
+    background-color: var(--brand-primary);
+    color: #ffffff;
+  }
+}
+
+@layer components {
+  /* Deep wine band for the darker homepage sections; type on it is light. */
+  .bg-wine {
+    @apply bg-gradient-to-br from-brand-950 via-brand-900 to-brand-800 text-white;
+  }
+  /* ------------------------------------------------------------------ */
+  /* Action grammar.                                                     */
+  /*                                                                     */
+  /* The marketplace primary action is a solid, full-width, uppercase     */
+  /* label at weight 700 with ~1px tracking - the "ADD TO BAG" pattern.   */
+  /* Tracking and uppercase are what separate a commerce CTA from a SaaS  */
+  /* button. Every colour here is inherited from the brand tokens, so a   */
+  /* client re-theme moves these with it and needs no change.             */
+  /* ------------------------------------------------------------------ */
+  .btn-action {
+    @apply inline-flex items-center justify-center gap-2 rounded-full
+           px-6 py-3.5 text-sm font-medium leading-none
+           transition-colors duration-200
+           disabled:cursor-not-allowed disabled:opacity-40;
+  }
+
+  /* Deep pill: "More products", "Shop by category" - the secondary action
+     that Cedar sets in its deep green, in the Zevaa logo rose. */
+  .btn-pill-dark {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-full bg-brand-secondary
+           px-5 py-2.5 text-sm font-medium leading-none text-brand-ivory
+           transition-colors duration-200 hover:bg-brand-primary-hover;
+  }
+
+  /* Light pill on top of photography. */
+  .btn-pill-light {
+    @apply inline-flex items-center justify-center rounded-full bg-brand-surface
+           px-5 py-2.5 text-sm font-medium leading-none text-brand-ink
+           transition-colors duration-200 hover:bg-brand-secondary hover:text-brand-ivory;
+  }
+
+  /* Storefront section heading: large, light, left-aligned. */
+  .section-title {
+    @apply font-heading text-2xl font-semibold text-brand-ink sm:text-[34px] sm:leading-[1.1];
+    font-variation-settings: "SOFT" 100, "WONK" 1;
+  }
+
+  /* Width and gutters shared by every storefront band. */
+  .store-container {
+    @apply mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-[15px] xl:px-6;
+  }
+
+  /* Primary: solid brand fill. One per view. */
+  .btn-action-primary {
+    @apply btn-action bg-brand-primary text-white hover:bg-brand-primary-hover;
+  }
+
+  /* Secondary: hairline outline on surface. Pairs beside primary. */
+  .btn-action-secondary {
+    @apply btn-action border border-brand-border-strong bg-brand-surface
+           text-brand-ink hover:border-brand-ink;
+  }
+
+  /* Filter and sort chips down the listing rail. Smaller, not uppercase -
+     these are navigation, not commitment. */
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-brand border border-brand-border
+           bg-brand-surface px-3 py-1.5 text-xs font-medium text-brand-ink
+           transition-colors hover:border-brand-ink;
+  }
+  .chip-active {
+    @apply chip border-brand-ink bg-brand-ink text-white;
+  }
+
+  /* Price row. Bold current price, struck MRP, then the saving - read in
+     that order, which is the order shoppers scan. */
+  .price-now {
+    @apply text-[15px] font-bold text-brand-ink;
+  }
+  .price-was {
+    @apply text-[13px] font-normal text-brand-faint-ink line-through;
+  }
+  .price-off {
+    @apply text-[13px] font-bold text-brand-discount;
+  }
+
+  /* Uppercase micro-label above a heading, used across the storefront. */
+  .eyebrow {
+    @apply text-xs font-extrabold uppercase tracking-[0.16em] text-brand-primary;
+  }
+
+  /* The rating chip that sits on a product image. */
+  .rating-chip {
+    @apply inline-flex items-center gap-1 rounded-brand-sm bg-white/95 px-1.5 py-0.5 text-[11px] font-bold text-brand-ink shadow-sm backdrop-blur-sm;
+  }
+
+  /* Horizontal scroller that bleeds to the screen edge on phones — the visual
+     cue that a rail scrolls. */
+  .edge-scroller {
+    @apply -mx-4 overflow-x-auto px-4 sm:-mx-6 sm:px-6 lg:mx-0 lg:overflow-visible lg:px-0;
+    scrollbar-width: none;
+  }
+  .edge-scroller::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Smooth micro-interactions */
+.smooth-transition {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Custom minimal scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--brand-subtle);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--brand-border-strong);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--brand-faint-ink);
+}
+
+/* Respect the user's reduced-motion preference. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

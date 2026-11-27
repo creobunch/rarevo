@@ -1,0 +1,128 @@
+
+> agency-ecommerce-starter@1.0.0 build
+> next build
+
+   â–² Next.js 15.5.26
+   - Environments: .env.local
+
+   Creating an optimized production build ...
+ âœ“ Compiled successfully in 76s
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/79) ...
+   Generating static pages (19/79) 
+   Generating static pages (39/79) 
+   Generating static pages (59/79) 
+ âœ“ Generating static pages (79/79)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                                 Size  First Load JS  Revalidate  Expire
+â”Œ â—‹ /                                    5.88 kB         134 kB          1m      1y
+â”œ â—‹ /_not-found                             1 kB         104 kB
+â”œ â—‹ /about                                 176 B         111 kB
+â”œ Æ’ /account                             1.27 kB         112 kB
+â”œ Æ’ /account/addresses                   3.66 kB         118 kB
+â”œ Æ’ /account/orders                      1.27 kB         112 kB
+â”œ Æ’ /account/orders/[orderNumber]        1.27 kB         112 kB
+â”œ Æ’ /account/profile                     2.72 kB         113 kB
+â”œ Æ’ /account/security                    4.48 kB         114 kB
+â”œ â—‹ /admin                                 172 B         106 kB
+â”œ â—‹ /admin/categories                    4.56 kB         123 kB
+â”œ â—‹ /admin/coupons                        8.6 kB         118 kB
+â”œ â—‹ /admin/enquiries                     4.44 kB         114 kB
+â”œ â—‹ /admin/history                       5.74 kB         116 kB
+â”œ â—‹ /admin/homepage                      4.37 kB         123 kB
+â”œ â—‹ /admin/inventory                     5.55 kB         115 kB
+â”œ â—‹ /admin/media                         3.57 kB         122 kB
+â”œ Æ’ /admin/orders                          172 B         106 kB
+â”œ Æ’ /admin/orders/[id]                   6.65 kB         125 kB
+â”œ Æ’ /admin/products                      8.99 kB         127 kB
+â”œ Æ’ /admin/products/[id]/edit              137 B         136 kB
+â”œ â—‹ /admin/products/import               6.38 kB         120 kB
+â”œ â—‹ /admin/products/new                    137 B         136 kB
+â”œ â—‹ /admin/reviews                       4.87 kB         115 kB
+â”œ â—‹ /admin/settings                      5.75 kB         119 kB
+â”œ Æ’ /api/account/addresses                 225 B         103 kB
+â”œ Æ’ /api/account/addresses/[id]            225 B         103 kB
+â”œ Æ’ /api/account/profile                   225 B         103 kB
+â”œ Æ’ /api/admin/coupons                     433 B         103 kB
+â”œ Æ’ /api/admin/coupons/[id]                433 B         103 kB
+â”œ Æ’ /api/admin/enquiries                   225 B         103 kB
+â”œ Æ’ /api/admin/enquiries/[id]              225 B         103 kB
+â”œ Æ’ /api/admin/history                     433 B         103 kB
+â”œ Æ’ /api/admin/inventory                   433 B         103 kB
+â”œ Æ’ /api/admin/media                       225 B         103 kB
+â”œ Æ’ /api/admin/orders                      225 B         103 kB
+â”œ Æ’ /api/admin/products/[id]/duplicate     433 B         103 kB
+â”œ Æ’ /api/admin/products/bulk               433 B         103 kB
+â”œ Æ’ /api/admin/products/export             225 B         103 kB
+â”œ Æ’ /api/admin/products/import             433 B         103 kB
+â”œ Æ’ /api/admin/products/import/template    225 B         103 kB
+â”œ Æ’ /api/admin/reviews                     433 B         103 kB
+â”œ Æ’ /api/admin/reviews/[id]                433 B         103 kB
+â”œ Æ’ /api/admin/settings                    433 B         103 kB
+â”œ Æ’ /api/assistant                         433 B         103 kB
+â”œ Æ’ /api/auth/change-email                 225 B         103 kB
+â”œ Æ’ /api/auth/change-password              225 B         103 kB
+â”œ Æ’ /api/auth/confirm-email                225 B         103 kB
+â”œ Æ’ /api/auth/forgot-password              225 B         103 kB
+â”œ Æ’ /api/auth/login                        225 B         103 kB
+â”œ Æ’ /api/auth/logout                       225 B         103 kB
+â”œ Æ’ /api/auth/register                     225 B         103 kB
+â”œ Æ’ /api/auth/reset-password               225 B         103 kB
+â”œ Æ’ /api/auth/session                      225 B         103 kB
+â”œ Æ’ /api/cart                              225 B         103 kB
+â”œ Æ’ /api/categories                        433 B         103 kB
+â”œ Æ’ /api/categories/[id]                   433 B         103 kB
+â”œ Æ’ /api/checkout                          433 B         103 kB
+â”œ Æ’ /api/coupons/validate                  225 B         103 kB
+â”œ Æ’ /api/enquiries                         225 B         103 kB
+â”œ Æ’ /api/newsletter                        225 B         103 kB
+â”œ Æ’ /api/notify/back-in-stock              225 B         103 kB
+â”œ Æ’ /api/orders/track                      225 B         103 kB
+â”œ Æ’ /api/payments/razorpay/verify          225 B         103 kB
+â”œ Æ’ /api/payments/stripe/return            225 B         103 kB
+â”œ Æ’ /api/payments/webhook                  225 B         103 kB
+â”œ Æ’ /api/products                          433 B         103 kB
+â”œ Æ’ /api/products/[slug]                   433 B         103 kB
+â”œ Æ’ /api/products/lookup                   225 B         103 kB
+â”œ Æ’ /api/recommendations                   225 B         103 kB
+â”œ Æ’ /api/reviews                           433 B         103 kB
+â”œ â—‹ /apple-icon.png                          0 B            0 B
+â”œ Æ’ /auth/callback                         225 B         103 kB
+â”œ â—‹ /cart                                   7 kB         135 kB
+â”œ Æ’ /categories/[slug]                   1.79 kB         123 kB
+â”œ â—‹ /checkout                            8.24 kB         137 kB
+â”œ Æ’ /checkout/success/[orderNumber]      3.28 kB         114 kB
+â”œ â—‹ /contact                             2.87 kB         113 kB
+â”œ â—‹ /feeds/google-merchant.xml             225 B         103 kB          1h      1y
+â”œ â—‹ /feeds/meta-catalog.csv                225 B         103 kB          1h      1y
+â”œ â—‹ /forgot-password                     4.05 kB         117 kB
+â”œ â—‹ /icon.svg                                0 B            0 B
+â”œ â—‹ /llms.txt                              225 B         103 kB          1h      1y
+â”œ â—‹ /login                               1.37 kB         119 kB
+â”œ â—‹ /manifest.webmanifest                  225 B         103 kB
+â”œ Æ’ /media/[key]                           225 B         103 kB
+â”œ â—‹ /privacy-policy                        168 B         106 kB
+â”œ Æ’ /products                            1.79 kB         123 kB
+â”œ Æ’ /products/[slug]                       14 kB         142 kB
+â”œ â—‹ /refund-policy                         396 B         106 kB          1h      1y
+â”œ â—‹ /register                            1.99 kB         120 kB
+â”œ â—‹ /reset-password                      5.33 kB         119 kB
+â”œ â—‹ /robots.txt                            225 B         103 kB
+â”œ â—‹ /shipping-policy                       396 B         106 kB          1h      1y
+â”œ â—‹ /sitemap.xml                           225 B         103 kB          1h      1y
+â”œ â—‹ /size-guide                            172 B         106 kB
+â”œ â—‹ /terms                                 168 B         106 kB
+â”œ â—‹ /track-order                         5.12 kB         124 kB
+â”” â—‹ /wishlist                            1.66 kB         130 kB
++ First Load JS shared by all             103 kB
+  â”œ chunks/1255-0f12d1d68e0b5948.js      46.4 kB
+  â”œ chunks/4bd1b696-f785427dddbba9fb.js  54.2 kB
+  â”” other shared chunks (total)          2.01 kB
+
+
+â—‹  (Static)   prerendered as static content
+Æ’  (Dynamic)  server-rendered on demand
+
