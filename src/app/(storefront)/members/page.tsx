@@ -45,7 +45,7 @@ export default async function MembersPage() {
       <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Members' lounge", path: "/members" }])} />
 
       <div className="store-container py-8 sm:py-12">
-        <section className="relative isolate grid items-center gap-10 overflow-hidden rounded-brand-xl bg-brand-900 p-6 text-white sm:p-12 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
+        <section className="relative isolate grid items-center gap-10 overflow-hidden rounded-brand-xl bg-brand-500 p-6 text-white sm:p-12 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/brand/rarevo-mark-on-dark.svg"
@@ -92,7 +92,7 @@ export default async function MembersPage() {
           <div className="relative mx-auto w-full max-w-sm">
             <div className="relative aspect-[4/5] overflow-hidden rounded-t-[999px] bg-brand-muted">
               <Image
-                src="/brand/home/members.webp"
+                src="/brand/home/members-photo.webp"
                 alt="A members' collection chair in the Rarevo showroom"
                 fill
                 priority

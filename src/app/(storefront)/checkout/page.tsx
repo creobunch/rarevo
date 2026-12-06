@@ -5,7 +5,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import Script from "next/script";
 import { useRouter } from "next/navigation";
-import { ShieldCheck, CreditCard, Lock, ArrowLeft, AlertCircle } from "lucide-react";
+import { ShieldCheck, CreditCard, Lock, ArrowLeft, AlertCircle, Banknote, Gift } from "lucide-react";
 import { useCart } from "@/features/cart/CartContext";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -36,6 +36,14 @@ const DEMO_MODE = process.env.NEXT_PUBLIC_APP_MODE === "demo";
 const LIVE_PROVIDER: "razorpay" | "stripe" =
   process.env.NEXT_PUBLIC_PAYMENT_PROVIDER === "stripe" ? "stripe" : "razorpay";
 
+// Cash on delivery is offered only when the deployment switches it on; the
+// server applies the same switch and the same ceiling (payment.factory.ts).
+const COD_ENABLED = process.env.NEXT_PUBLIC_PAYMENT_COD_ENABLED === "true";
+const COD_MAX_AMOUNT = (() => {
+  const raw = Number(process.env.NEXT_PUBLIC_PAYMENT_COD_MAX_AMOUNT || "");
+  return Number.isFinite(raw) && raw > 0 ? raw : null;
+})();
+
 const LEAD_TOKEN_KEY = "checkout_lead_token";
 
 export default function CheckoutPage() {
@@ -47,6 +55,9 @@ export default function CheckoutPage() {
     couponCode,
     shippingMethodId,
     setShippingMethodId,
+    setCheckoutContact,
+    removedItems,
+    dismissRemovedItems,
   } = useCart();
 
   // Form State — intentionally empty. Pre-filling real-looking names and
@@ -67,10 +78,26 @@ export default function CheckoutPage() {
   const [country, setCountry] = useState(() => getDefaultCountry().name);
 
   // Options
-  const [paymentProvider, setPaymentProvider] = useState<"razorpay" | "stripe" | "mock">(
+  const [paymentProvider, setPaymentProvider] = useState<"razorpay" | "stripe" | "cod" | "mock">(
     DEMO_MODE ? "mock" : LIVE_PROVIDER
   );
   const [customerNotes, setCustomerNotes] = useState("");
+
+  // Quote offers that depend on who is ordering (free delivery on a first
+  // order) as soon as the shopper has typed who they are. Debounced so the
+  // cart is not recalculated on every keystroke; the server decides again
+  // when the order is placed.
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      const trimmedEmail = email.trim();
+      const trimmedPhone = phone.trim();
+      setCheckoutContact({
+        email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail) ? trimmedEmail : undefined,
+        phone: trimmedPhone.replace(/\D/g, "").length >= 7 ? trimmedPhone : undefined,
+      });
+    }, 600);
+    return () => window.clearTimeout(timer);
+  }, [email, phone, setCheckoutContact]);
 
   // Processing States
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -323,6 +350,14 @@ export default function CheckoutPage() {
         return;
       }
 
+      // Cash on delivery: the order is confirmed and the money is collected at
+      // the door, so there is no gateway to open.
+      if (paymentProvider === "cod") {
+        clearCart();
+        router.push(`/checkout/success/${order.order_number}`);
+        return;
+      }
+
       // Simulated gateway — only reachable when the deployment enables demo mode.
       clearCart();
       router.push(`/checkout/success/${order.order_number}`);
@@ -365,6 +400,19 @@ export default function CheckoutPage() {
         >
           <AlertCircle className="h-5 w-5 flex-shrink-0 text-brand-danger" />
           <span>{errorMessage}</span>
+        </div>
+      )}
+
+      {removedItems.length > 0 && (
+        <div role="status" className="mb-6 flex items-start justify-between gap-3 rounded-brand border border-brand-warning-border bg-brand-warning-surface p-4 text-xs text-brand-ink">
+          <ul className="space-y-1">
+            {removedItems.map((item, i) => (
+              <li key={i}>{item.reason}. It has been removed from your bag.</li>
+            ))}
+          </ul>
+          <button type="button" onClick={dismissRemovedItems} className="flex-shrink-0 font-semibold text-brand-muted-ink hover:text-brand-ink">
+            Dismiss
+          </button>
         </div>
       )}
 
@@ -662,6 +710,15 @@ export default function CheckoutPage() {
                 </div>
               </label>
 
+              {COD_ENABLED && (
+                <CodOption
+                  selected={paymentProvider === "cod"}
+                  onSelect={() => setPaymentProvider("cod")}
+                  total={calculatedCart.total}
+                  currency={currency}
+                />
+              )}
+
               {/*
                 The simulated gateway approves every payment. It is rendered only
                 for demo deployments; the server rejects it otherwise.
@@ -760,13 +817,18 @@ export default function CheckoutPage() {
               )}
 
               <div className="flex justify-between text-brand-muted-ink">
-                <span>Shipping</span>
+                <span>Delivery</span>
                 <span className="font-semibold text-brand-ink">
                   {calculatedCart.shipping.amount === 0
                     ? "FREE"
                     : formatPrice(calculatedCart.shipping.amount, currency)}
                 </span>
               </div>
+              {calculatedCart.shipping.freeReason === "first_order" && (
+                <p className="flex items-center gap-1.5 rounded-brand bg-brand-tint px-3 py-2 text-xs font-medium text-brand-primary">
+                  <Gift className="h-3.5 w-3.5 flex-shrink-0" aria-hidden="true" /> Free delivery on your first order
+                </p>
+              )}
 
               <div className="flex justify-between text-brand-muted-ink">
                 <span>
@@ -817,5 +879,54 @@ export default function CheckoutPage() {
         </div>
       </form>
     </div>
+  );
+}
+
+/**
+ * Cash on delivery, offered beside online payment. Above the store's COD
+ * limit it is shown disabled with the reason, so the shopper knows why rather
+ * than finding the option missing.
+ */
+function CodOption({
+  selected,
+  onSelect,
+  total,
+  currency,
+}: {
+  selected: boolean;
+  onSelect: () => void;
+  total: number;
+  currency?: string;
+}) {
+  const overLimit = COD_MAX_AMOUNT !== null && total > COD_MAX_AMOUNT;
+  return (
+    <label
+      className={`flex flex-wrap items-center justify-between gap-3 p-4 rounded-brand border transition-all ${
+        overLimit ? "cursor-not-allowed opacity-60" : "cursor-pointer"
+      } ${selected && !overLimit ? "border-brand-primary bg-brand-subtle/60 shadow-sm" : "border-brand-border hover:border-brand-border-strong"}`}
+    >
+      <div className="flex items-center gap-3 min-w-0">
+        <input
+          type="radio"
+          name="paymentProvider"
+          value="cod"
+          checked={selected && !overLimit}
+          disabled={overLimit}
+          onChange={onSelect}
+          className="flex-shrink-0"
+        />
+        <div className="min-w-0">
+          <p className="text-sm font-semibold text-brand-ink flex items-center gap-2">
+            <Banknote className="h-4 w-4 text-brand-primary flex-shrink-0" />
+            Cash on delivery
+          </p>
+          <p className="text-xs text-brand-muted-ink">
+            {overLimit
+              ? `Available for orders up to ${formatPrice(COD_MAX_AMOUNT as number, currency)}. Please pay online for this order.`
+              : "Pay when your order is delivered. We will call to confirm the delivery."}
+          </p>
+        </div>
+      </div>
+    </label>
   );
 }

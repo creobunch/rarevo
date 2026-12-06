@@ -195,10 +195,10 @@ export function HeroSlideCanvas({
         ref={editor?.textRef}
         onPointerDown={editor?.onTextPointerDown}
         className={`absolute isolate ${interactive ? "pointer-events-none" : ""} ${
-          mobile ? "flex w-[86cqw] -translate-x-1/2 flex-col items-center text-center" : "flex w-[38cqw] -translate-y-1/2 flex-col items-start"
+          mobile ? "flex w-[86cqw] -translate-x-1/2 flex-col items-center text-center" : "flex w-[28cqw] -translate-y-1/2 flex-col items-start"
         } before:absolute before:-inset-[5cqw] before:-z-10 ${
           light
-            ? "before:bg-[radial-gradient(closest-side,rgb(30_26_27/0.45),transparent)]"
+            ? "before:bg-[radial-gradient(closest-side,rgb(99_122_75/0.55),transparent)]"
             : "before:bg-[radial-gradient(closest-side,rgb(255_253_249/0.7),transparent)]"
         } ${editor?.textClassName ?? ""}`}
         style={
@@ -228,14 +228,14 @@ export function HeroSlideCanvas({
           </p>
         )}
         <h2
-          className={`font-semibold leading-[1.08] tracking-tight ${light ? "text-white" : "text-brand-primary-hover"} ${
-            mobile ? "mt-[1.5cqw] text-[7.2cqw]" : "mt-[0.9cqw] text-[4.1cqw]"
+          className={`font-medium leading-[1.06] tracking-tight ${light ? "text-white" : "text-brand-primary-hover"} ${
+            mobile ? "mt-[1.5cqw] text-[7.2cqw]" : "mt-[0.9cqw] text-[3.5cqw]"
           }`}
         >
           {slide.title}
         </h2>
         {slide.subtitle && !mobile && (
-          <p className={`mt-[1cqw] hidden text-[1.4cqw] md:block ${light ? "text-white/85" : "text-brand-muted-ink"}`}>{slide.subtitle}</p>
+          <p className={`mt-[1cqw] hidden text-[1.3cqw] md:block ${light ? "text-white/85" : "text-brand-muted-ink"}`}>{slide.subtitle}</p>
         )}
         {!mobile && slide.highlights.length > 0 && (
           <ul className="mt-[1.4cqw] hidden flex-wrap gap-[0.6cqw] lg:flex">

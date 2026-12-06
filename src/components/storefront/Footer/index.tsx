@@ -105,7 +105,7 @@ export function Footer({ categories = [] }: FooterProps) {
         </ul>
       </div>
 
-      <div className="relative isolate overflow-hidden rounded-t-[32px] bg-brand-900">
+      <div className="relative isolate overflow-hidden rounded-t-[32px] bg-brand-500">
         <span aria-hidden="true" className="absolute -left-32 -top-40 -z-10 h-96 w-96 rounded-full border border-white/10" />
         <span aria-hidden="true" className="absolute -right-24 top-20 -z-10 h-72 w-72 rounded-full bg-brand-500/20 blur-3xl" />
 

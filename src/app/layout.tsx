@@ -16,19 +16,16 @@ import {
 } from "@/lib/seo/site";
 
 /**
- * Cormorant Garamond for headings: a high-contrast book face that reads as
- * crafted and calm, the way a furniture atelier's catalogue does. Poppins for
- * the interface, the geometric sans of the logo's "premium furniture" line.
- * Both are self-hosted from src/app/fonts (SIL Open Font License), so the
- * build never depends on reaching Google Fonts and there is no layout shift.
+ * Fraunces for headings: a warm, softly rounded serif (its SOFT axis echoes
+ * the rounded "rarevo" wordmark) that reads as crafted and premium. Nunito
+ * for the interface: a rounded sans in the same family of shapes as the logo.
+ * Both are variable fonts self-hosted from src/app/fonts (SIL Open Font
+ * License), so the build never depends on reaching Google Fonts.
  */
 const display = localFont({
   src: [
-    { path: "./fonts/cormorant-garamond-latin-400-normal.woff2", weight: "400", style: "normal" },
-    { path: "./fonts/cormorant-garamond-latin-500-normal.woff2", weight: "500", style: "normal" },
-    { path: "./fonts/cormorant-garamond-latin-500-italic.woff2", weight: "500", style: "italic" },
-    { path: "./fonts/cormorant-garamond-latin-600-normal.woff2", weight: "600", style: "normal" },
-    { path: "./fonts/cormorant-garamond-latin-700-normal.woff2", weight: "700", style: "normal" },
+    { path: "./fonts/fraunces-latin-variable-normal.woff2", weight: "300 800", style: "normal" },
+    { path: "./fonts/fraunces-latin-variable-italic.woff2", weight: "300 800", style: "italic" },
   ],
   variable: "--font-display",
   display: "swap",
@@ -36,11 +33,8 @@ const display = localFont({
 });
 const text = localFont({
   src: [
-    { path: "./fonts/poppins-latin-300-normal.woff2", weight: "300", style: "normal" },
-    { path: "./fonts/poppins-latin-400-normal.woff2", weight: "400", style: "normal" },
-    { path: "./fonts/poppins-latin-500-normal.woff2", weight: "500", style: "normal" },
-    { path: "./fonts/poppins-latin-600-normal.woff2", weight: "600", style: "normal" },
-    { path: "./fonts/poppins-latin-700-normal.woff2", weight: "700", style: "normal" },
+    { path: "./fonts/nunito-latin-variable-normal.woff2", weight: "300 800", style: "normal" },
+    { path: "./fonts/nunito-latin-variable-italic.woff2", weight: "300 800", style: "italic" },
   ],
   variable: "--font-text",
   display: "swap",

@@ -3,6 +3,7 @@ import { Product, ProductVariant } from "../../types/database";
 import { PaginatedResult, ProductFilterParams } from "../../types/commerce";
 import { SupabaseRepository } from "./base.repository";
 import { finiteRange } from "../../lib/catalog/filters";
+import type { PriceWrite } from "../../lib/commerce/pricing-tools";
 import { withDescendantIds } from "../../lib/catalog/categories";
 
 /**
@@ -687,5 +688,33 @@ export class SupabaseProductRepository extends SupabaseRepository implements IPr
     }
 
     return ids.length;
+  }
+
+  async writePrices(writes: PriceWrite[]): Promise<number> {
+    // Supabase has no multi-statement transaction from the client, so each
+    // row is written whole: the CHECK on sale_price < price sees the final row.
+    for (const w of writes) {
+      const row: Record<string, any> = {
+        price: w.price,
+        compare_at_price: w.compare_at_price,
+        sale_price: w.sale_price,
+        updated_at: new Date().toISOString(),
+      };
+      if (w.sale_window) {
+        row.sale_starts_at = w.sale_window.starts_at;
+        row.sale_ends_at = w.sale_window.ends_at;
+      }
+      const { error } = await this.admin().from("products").update(row).eq("id", w.id);
+      if (error) throw new Error(`Price update failed: ${error.message}`);
+      for (const v of w.variants) {
+        const { error: variantError } = await this.admin()
+          .from("product_variants")
+          .update({ price: v.price, compare_at_price: v.compare_at_price, sale_price: v.sale_price })
+          .eq("id", v.id)
+          .eq("product_id", w.id);
+        if (variantError) throw new Error(`Size price update failed: ${variantError.message}`);
+      }
+    }
+    return writes.length;
   }
 }

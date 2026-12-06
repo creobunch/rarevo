@@ -120,6 +120,30 @@ export function freeShippingProgress(
 }
 
 /**
+ * The free-delivery threshold a shopper is actually working towards.
+ *
+ * The cheapest method that offers one, because that is the lowest basket that
+ * unlocks free delivery; a store with no threshold configured returns null and
+ * promises nothing.
+ *
+ * This lives here, rather than being worked out at each call site, because the
+ * cart, the mini-cart and the checkout must all quote the same figure. Three
+ * copies of the same reduction is how one of them ends up a constant that
+ * disagrees with what the server charges.
+ */
+export function cheapestFreeShippingThreshold(
+  methods: Array<{ free_threshold?: number | null }> | undefined | null
+): number | null {
+  if (!methods?.length) return null;
+  return (
+    methods
+      .map((method) => method.free_threshold)
+      .filter((value): value is number => typeof value === "number" && value > 0)
+      .sort((a, b) => a - b)[0] ?? null
+  );
+}
+
+/**
  * Delivery window as a pair of dates rather than "3-5 business days".
  *
  * "Arrives Tue 9 – Thu 11 Sep" removes the mental arithmetic and measurably

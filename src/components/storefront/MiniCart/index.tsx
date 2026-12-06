@@ -2,12 +2,14 @@
 
 import React from "react";
 import Link from "next/link";
-import { Trash2, Plus, Minus, ArrowRight, ShoppingBag, Truck } from "lucide-react";
+import { Trash2, Plus, Minus, ArrowRight, ShoppingBag, X } from "lucide-react";
 import { useCart } from "@/features/cart/CartContext";
 import { Drawer } from "@/components/ui/drawer";
 import { Button } from "@/components/ui/button";
 import { ProductImage } from "../ProductImage";
 import { formatPrice } from "@/lib/config/store.config";
+import { cheapestFreeShippingThreshold } from "@/lib/commerce/merchandising";
+import { FreeShippingBar } from "../FreeShippingBar";
 
 export function MiniCart() {
   const {
@@ -18,35 +20,34 @@ export function MiniCart() {
     removeItem,
     totalItemCount,
     isLoading,
+    removedItems,
+    dismissRemovedItems,
   } = useCart();
 
-  const subtotal = calculatedCart?.subtotal || 0;
-  const freeShippingThreshold = 200;
-  const amountNeededForFreeShipping = Math.max(0, freeShippingThreshold - subtotal);
-  const freeShippingProgress = Math.min(100, (subtotal / freeShippingThreshold) * 100);
+  // The threshold the store actually configured, never a constant: a figure
+  // that disagrees with what the server charges is worse than no bar at all.
+  const freeShippingThreshold = cheapestFreeShippingThreshold(calculatedCart?.availableShippingMethods);
+  const subtotal = (calculatedCart?.subtotal || 0) - (calculatedCart?.discount.amount || 0);
 
   return (
     <Drawer isOpen={isMiniCartOpen} onClose={closeMiniCart} title={`Shopping Bag (${totalItemCount})`}>
       <div className="flex h-full flex-col justify-between">
-        {/* Free Shipping Progress Indicator */}
-        <div className="mb-4 rounded-brand bg-brand-subtle p-3 border border-brand-border">
-          <div className="flex items-center gap-2 text-xs font-semibold text-brand-ink">
-            <Truck className="h-4 w-4 text-brand-primary" />
-            {amountNeededForFreeShipping === 0 ? (
-              <span className="text-brand-primary">You unlocked Free Express Shipping!</span>
-            ) : (
-              <span>
-                Add <span className="font-bold text-brand-ink">{formatPrice(amountNeededForFreeShipping)}</span> more for Free Shipping
-              </span>
-            )}
+        {removedItems.length > 0 && (
+          <div role="status" className="mb-4 flex items-start justify-between gap-3 rounded-brand border border-brand-warning-border bg-brand-warning-surface p-3 text-xs text-brand-ink">
+            <ul className="space-y-1">
+              {removedItems.map((item, i) => (
+                <li key={i}>{item.reason}. It has been removed from your bag.</li>
+              ))}
+            </ul>
+            <button type="button" onClick={dismissRemovedItems} aria-label="Dismiss" className="flex-shrink-0 p-0.5 text-brand-muted-ink hover:text-brand-ink">
+              <X className="h-4 w-4" />
+            </button>
           </div>
-          <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-brand-border">
-            <div
-              className="h-full bg-brand-primary transition-all duration-500 rounded-full"
-              style={{ width: `${freeShippingProgress}%` }}
-            />
-          </div>
-        </div>
+        )}
+
+        {calculatedCart && calculatedCart.items.length > 0 && freeShippingThreshold !== null && (
+          <FreeShippingBar subtotal={subtotal} threshold={freeShippingThreshold} className="mb-4" />
+        )}
 
         {/* Cart Item List */}
         {!calculatedCart || calculatedCart.items.length === 0 ? (
@@ -56,7 +57,7 @@ export function MiniCart() {
             </div>
             <h4 className="text-base font-semibold text-brand-ink">Your bag is empty</h4>
             <p className="mt-1 text-xs text-brand-muted-ink max-w-xs">
-              Explore our artisanal garments and timeless essentials.
+              Explore corner sofas, sofa sets, recliners and chairs from our showroom.
             </p>
             <Button
               variant="outline"

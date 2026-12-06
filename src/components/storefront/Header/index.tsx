@@ -210,7 +210,7 @@ export function Header({ categories = [] }: HeaderProps) {
               type="button"
               onClick={openMiniCart}
               aria-label={`Open bag, ${totalItemCount} items, ${cartTotal}`}
-              className="relative flex h-11 items-center gap-2 rounded-full bg-brand-ink pl-4 pr-5 text-sm font-medium text-white transition-colors hover:bg-brand-primary"
+              className="relative flex h-11 items-center gap-2 rounded-full bg-brand-primary pl-4 pr-5 text-sm font-medium text-white transition-colors hover:bg-brand-primary-hover"
             >
               <ShoppingBag className="h-5 w-5" />
               <span>{cartTotal}</span>
@@ -249,7 +249,7 @@ export function Header({ categories = [] }: HeaderProps) {
               onClick={() => setIsSearchOpen(true)}
               className="flex h-10 w-full items-center justify-between rounded-full bg-brand-subtle px-4 text-sm font-semibold text-brand-muted-ink ring-1 ring-brand-border"
             >
-              Search sofas, beds, tables...
+              Search sofas, recliners, chairs...
               <Search className="h-4 w-4 text-brand-ink" aria-hidden="true" />
             </button>
           </div>
@@ -336,7 +336,7 @@ export function Header({ categories = [] }: HeaderProps) {
             <TabLink href="/account" label="My account" icon={<User className="h-5 w-5" />} />
           </nav>
           {/* Keeps the last of the page clear of the fixed tab bar. */}
-          <div aria-hidden="true" className="order-last h-16 bg-brand-900 lg:hidden" />
+          <div aria-hidden="true" className="order-last h-16 bg-brand-500 lg:hidden" />
         </>
       )}
 

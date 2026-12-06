@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 
 const VALUES = [
   { title: "Fewer, better pieces", body: "We would rather show you one sofa we believe in than ten we don't." },
-  { title: "Craft you can see", body: "Timber, joinery and upholstery are what we look at first, and what we will happily show you." },
+  { title: "Craft you can see", body: "Frames, seating and upholstery are what we look at first, and what we will happily show you." },
   { title: "Made for real homes", body: "Beautiful, yes, but also comfortable, practical and made for everyday life in Kerala." },
   { title: "A person, not a ticket", body: "From the first question to delivery day, you talk to people who know the pieces." },
 ];
@@ -51,7 +51,7 @@ export default function AboutPage() {
           </div>
           <div className="relative mx-auto w-full max-w-sm">
             <div className="relative aspect-[3/4] overflow-hidden rounded-t-[999px] bg-white">
-              <Image src="/brand/home/story.webp" alt={story.image.alt} fill priority sizes="(min-width: 1024px) 30vw, 85vw" className="object-cover" />
+              <Image src="/brand/home/story-photo.webp" alt={story.image.alt} fill priority sizes="(min-width: 1024px) 30vw, 85vw" className="object-cover" />
             </div>
           </div>
         </section>
@@ -74,7 +74,7 @@ export default function AboutPage() {
           </ul>
         </section>
 
-        <section className="grid gap-6 rounded-brand-xl bg-brand-900 p-6 text-white sm:p-12 lg:grid-cols-[1.2fr_1fr] lg:items-center" aria-label="Visit us">
+        <section className="grid gap-6 rounded-brand-xl bg-brand-500 p-6 text-white sm:p-12 lg:grid-cols-[1.2fr_1fr] lg:items-center" aria-label="Visit us">
           <div>
             <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-brand-coral">Visit us</p>
             <h2 className="mt-3 font-heading text-4xl font-medium text-white sm:text-5xl">Come and sit in it first</h2>

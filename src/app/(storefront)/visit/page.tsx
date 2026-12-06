@@ -57,7 +57,7 @@ export default function VisitPage() {
           <div className="relative mx-auto w-full max-w-md">
             <div className="relative aspect-[4/5] overflow-hidden rounded-t-[999px] bg-white">
               <Image
-                src="/brand/home/showroom.webp"
+                src="/brand/home/showroom-photo.webp"
                 alt="The Rarevo showroom, prepared for a private visit"
                 fill
                 priority
@@ -78,7 +78,7 @@ export default function VisitPage() {
           </div>
 
           <aside className="space-y-4 lg:col-span-5">
-            <div className="rounded-brand-xl bg-brand-900 p-6 text-white sm:p-8">
+            <div className="rounded-brand-xl bg-brand-500 p-6 text-white sm:p-8">
               <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-brand-coral">The showroom</p>
               <p className="mt-3 font-heading text-3xl font-medium">Rarevo, Palakkad</p>
               {address && (

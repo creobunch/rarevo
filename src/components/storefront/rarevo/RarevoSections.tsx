@@ -247,7 +247,7 @@ export function CraftStory({ image = defaultHomeDesign().fabricImage }: { image?
           </div>
           <div className="absolute -bottom-5 right-5 rounded-brand-lg bg-white px-5 py-4 shadow-lift ring-1 ring-brand-border sm:right-8">
             <p className="font-heading text-2xl font-medium text-brand-primary">Made to last</p>
-            <p className="text-xs text-brand-muted-ink">Chosen for timber, joinery and comfort</p>
+            <p className="text-xs text-brand-muted-ink">Chosen for frame, fabric and comfort</p>
           </div>
         </div>
         <div>
@@ -283,7 +283,7 @@ export function CraftStory({ image = defaultHomeDesign().fabricImage }: { image?
 export function StoryBand({ image = defaultHomeDesign().storyImage }: { image?: HomeDesign["storyImage"] }) {
   const { story } = rarevoHome;
   return (
-    <section className="relative isolate overflow-hidden rounded-brand-xl bg-brand-900 text-white" aria-labelledby="our-story">
+    <section className="relative isolate overflow-hidden rounded-brand-xl bg-brand-500 text-white" aria-labelledby="our-story">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src="/brand/rarevo-mark-on-dark.svg"

@@ -9,14 +9,29 @@ import { requireAdmin } from "@/lib/auth/session";
  *
  * Tax, branding, currency and payment configuration are deliberately absent:
  * a wrong value there mis-charges every order placed until someone notices, so
- * those stay code changes the development team reviews and can roll back.
+ * those stay code changes the development team reviews and can roll back. VAT
+ * is the sharpest case — whether a store charges it at all depends on its tax
+ * registration, and a store that is not registered must not charge it.
+ *
+ * Delivery promises, the returns window and campaign artwork are a different
+ * matter: they are merchandising decisions a shop runs week to week, and
+ * needing shell access on the server to change a popup is how a campaign
+ * misses its date.
  */
-const CLIENT_EDITABLE_CATEGORIES = ["shipping", "features"] as const;
+const CLIENT_EDITABLE_CATEGORIES = ["shipping", "features", "general", "promo_popup"] as const;
 type EditableCategory = (typeof CLIENT_EDITABLE_CATEGORIES)[number];
 
 function isEditableCategory(value: unknown): value is EditableCategory {
   return CLIENT_EDITABLE_CATEGORIES.includes(value as EditableCategory);
 }
+
+/** What the change log calls each category, and what the entry says. */
+const CATEGORY_LABELS: Record<EditableCategory, { label: string; summary: string }> = {
+  shipping: { label: "Shipping", summary: "Updated shipping rates and thresholds" },
+  features: { label: "Store features", summary: "Updated which store features are switched on" },
+  general: { label: "Returns and dispatch", summary: "Updated the returns window and dispatch timing" },
+  promo_popup: { label: "Entry offer popup", summary: "Updated the entry offer popup" },
+};
 
 export async function GET() {
   const auth = await requireAdmin();
@@ -88,12 +103,9 @@ export async function PUT(request: NextRequest) {
       await ChangeLogService.record({
         entityType: "settings",
         entityId: category,
-        entityLabel: category === "shipping" ? "Shipping" : "Store features",
+        entityLabel: CATEGORY_LABELS[category].label,
         action: "update",
-        summary:
-          category === "shipping"
-            ? "Updated shipping rates and thresholds"
-            : "Updated which store features are switched on",
+        summary: CATEGORY_LABELS[category].summary,
         before,
         after,
         actor: auth.user,

@@ -84,6 +84,14 @@ export interface CartCalculationResult {
     methodId?: string;
     title: string;
     amount: number;
+    /** True when nothing is charged for delivery on this basket. */
+    isFree?: boolean;
+    /**
+     * Why delivery is free, so the storefront can name the promise that
+     * applied: the basket threshold, a first-order welcome offer, or a method
+     * that never charges.
+     */
+    freeReason?: "threshold" | "first_order" | "no_charge" | null;
   };
   /**
    * Shipping options as configured on the server. The storefront must render
@@ -106,6 +114,12 @@ export interface CartCalculationResult {
   currency: string;
   isValid: boolean;
   validationErrors: string[];
+  /**
+   * Lines that could not be priced at all (sold out, unpublished, variant
+   * deleted). They are left out of `items`, so the client removes them from
+   * the bag and tells the shopper why.
+   */
+  unavailableItems: { productId: string; variantId: string | null; reason: string }[];
 }
 
 export interface CheckoutInput {
@@ -115,7 +129,7 @@ export interface CheckoutInput {
   billingAddress: Omit<Address, "id" | "user_id" | "is_default" | "created_at" | "updated_at">;
   shippingMethodId: string;
   couponCode?: string;
-  paymentProvider: "razorpay" | "stripe" | "mock";
+  paymentProvider: "razorpay" | "stripe" | "paypal" | "cod" | "mock";
   customerNotes?: string;
   cartItems: {
     productId: string;
@@ -137,4 +151,13 @@ export interface ApiResponse<T = any> {
     message: string;
     details?: any;
   } | null;
+}
+
+/** A shipping method as configured by the merchant, resolved on the server. */
+export interface DeliveryOption {
+  id: string;
+  name: string;
+  rate: number;
+  estimated_days?: string;
+  free_threshold?: number;
 }

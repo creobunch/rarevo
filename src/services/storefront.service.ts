@@ -2,7 +2,7 @@ import { RepositoryFactory } from "@/repositories/repository.factory";
 import { SettingsService } from "@/services/settings.service";
 import { ShippingService } from "@/services/shipping.service";
 import { formatPrice } from "@/lib/config/store.config";
-import type { DeliveryOption } from "@/components/storefront/DeliveryEstimate";
+import type { DeliveryOption } from "@/types/commerce";
 
 /**
  * Storefront-wide commerce facts, assembled once per page.
@@ -25,6 +25,12 @@ export interface StorefrontCommerceInfo {
   offers: StorefrontOffer[];
   /** Cart subtotal that unlocks free delivery, when any method offers it. */
   freeShippingThreshold: number | null;
+  /**
+   * True when the store pays for delivery on a shopper's first order. The
+   * product page can promise it before anyone has identified themselves; the
+   * charge itself is decided on the server at checkout.
+   */
+  firstOrderFreeDelivery: boolean;
 }
 
 export class StorefrontService {
@@ -75,12 +81,14 @@ export class StorefrontService {
 
   /** Everything the product page and cart need in order to make real claims. */
   static async getCommerceInfo(): Promise<StorefrontCommerceInfo> {
-    const [methods, taxSettings, generalSettings, offers] = await Promise.all([
-      ShippingService.getShippingMethods(),
-      SettingsService.getSettingCategory("tax"),
-      SettingsService.getSettingCategory("general"),
-      this.getPublicOffers(),
-    ]);
+    const [methods, taxSettings, generalSettings, offers, firstOrderFreeDelivery] =
+      await Promise.all([
+        ShippingService.getShippingMethods(),
+        SettingsService.getSettingCategory("tax"),
+        SettingsService.getSettingCategory("general"),
+        this.getPublicOffers(),
+        ShippingService.isFirstOrderFreeDeliveryEnabled(),
+      ]);
 
     const shippingOptions: DeliveryOption[] = methods.map((method) => ({
       id: method.id,
@@ -109,6 +117,7 @@ export class StorefrontService {
         : undefined,
       offers,
       freeShippingThreshold: thresholds.length > 0 ? Math.min(...thresholds) : null,
+      firstOrderFreeDelivery,
     };
   }
 }

@@ -86,7 +86,7 @@ export function heroSlidesToDesign(slides: HeroSlide[]): DesignSlide[] {
     highlights: slide.copy?.highlights ?? [],
     ctaText: slide.ctaText,
     href: slide.href,
-    tone: "dark",
+    tone: slide.tone === "light" ? "light" : "dark",
     desktop: { ...frame(slide.artwork.desktop.src), textX: parseFloat(slide.artwork.desktop.cta.left) || 5, textY: 50 },
     mobile: { ...frame(slide.artwork.mobile.src), textX: 50, textY: parseFloat(slide.artwork.mobile.cta.top) || 30 },
   }));

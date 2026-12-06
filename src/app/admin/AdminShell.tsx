@@ -26,6 +26,7 @@ import {
   UserCog,
   LogOut,
   Crown,
+  BadgePercent,
 } from "lucide-react";
 
 export function AdminShell({ children }: { children: React.ReactNode }) {
@@ -54,6 +55,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
     { name: "Inventory", href: "/admin/inventory", icon: Archive },
     { name: "Orders", href: "/admin/orders", icon: ShoppingCart },
     { name: "Abandoned Checkouts", href: "/admin/abandoned-checkouts", icon: ShoppingBag },
+    { name: "Offers & Prices", href: "/admin/pricing", icon: BadgePercent },
     { name: "Coupons", href: "/admin/coupons", icon: Tag },
     { name: "Reviews", href: "/admin/reviews", icon: MessageSquare },
     { name: "Enquiries & Visits", href: "/admin/enquiries", icon: Inbox },

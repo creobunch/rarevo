@@ -335,7 +335,7 @@ export interface OrderStatusHistory {
 export interface Payment {
   id: string;
   order_id: string;
-  payment_provider: string; // 'razorpay' | 'stripe' | 'manual'
+  payment_provider: string; // 'razorpay' | 'stripe' | 'paypal' | 'manual'
   provider_order_id?: string | null;
   transaction_id?: string | null;
   amount: number;

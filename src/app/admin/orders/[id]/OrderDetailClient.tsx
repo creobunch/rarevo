@@ -19,6 +19,30 @@ export function OrderDetailClient({ initialOrder }: { initialOrder: Order }) {
   const [isUpdating, setIsUpdating] = useState(false);
   const [message, setMessage] = useState("");
 
+  const codPayment = order.payments?.find((p) => p.payment_provider === "cod");
+  const cashPending = Boolean(codPayment && codPayment.status !== "captured");
+
+  const handleCashReceived = async () => {
+    if (!window.confirm(`Record that the cash for order #${order.order_number} has been received?`)) return;
+    setIsUpdating(true);
+    setMessage("");
+    try {
+      const res = await fetch("/api/admin/orders", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ orderId: order.id, action: "cash_received" }),
+      });
+      const data = await res.json();
+      if (!data.success) throw new Error(data.error?.message || "Could not record the payment.");
+      setOrder(data.data);
+      setMessage("Cash payment recorded.");
+    } catch (e: any) {
+      setMessage(`Failed: ${e.message}`);
+    } finally {
+      setIsUpdating(false);
+    }
+  };
+
   const handleUpdateStatus = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsUpdating(true);
@@ -78,8 +102,14 @@ export function OrderDetailClient({ initialOrder }: { initialOrder: Order }) {
           </div>
           <p className="text-xs text-slate-400 mt-0.5">
             Placed on {new Date(order.created_at).toLocaleString()}
+            {codPayment ? ` · Cash on delivery · ${cashPending ? "cash not yet received" : "cash received"}` : ""}
           </p>
         </div>
+        {cashPending && (
+          <Button type="button" onClick={handleCashReceived} isLoading={isUpdating} className="gap-1.5">
+            <Check className="h-4 w-4" /> Mark cash received
+          </Button>
+        )}
       </div>
 
       {message && (

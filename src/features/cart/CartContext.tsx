@@ -38,6 +38,16 @@ interface CartContextType {
   applyCoupon: (code: string) => Promise<boolean>;
   removeCoupon: () => void;
   refreshCart: () => Promise<void>;
+  /**
+   * The shopper's email and phone as typed into checkout. Sent with the cart
+   * calculation only so offers that depend on who is ordering ("free delivery
+   * on your first order") are quoted before the order is placed; the server
+   * checks them again when the order is created.
+   */
+  setCheckoutContact: (contact: { email?: string; phone?: string }) => void;
+  /** Lines the server could not price (sold out, unpublished), already taken out of the bag. */
+  removedItems: { name?: string; reason: string }[];
+  dismissRemovedItems: () => void;
 }
 
 const CartContext = createContext<CartContextType | null>(null);
@@ -53,6 +63,13 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const [isMiniCartOpen, setIsMiniCartOpen] = useState<boolean>(false);
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [isInitialized, setIsInitialized] = useState<boolean>(false);
+  const [checkoutContact, setCheckoutContactState] = useState<{ email?: string; phone?: string }>({});
+  const [removedItems, setRemovedItems] = useState<{ name?: string; reason: string }[]>([]);
+  const setCheckoutContact = React.useCallback((contact: { email?: string; phone?: string }) => {
+    setCheckoutContactState((prev) =>
+      prev.email === contact.email && prev.phone === contact.phone ? prev : { email: contact.email, phone: contact.phone }
+    );
+  }, []);
 
   // Load cart from localStorage on mount
   useEffect(() => {
@@ -87,18 +104,30 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
           // Without this the server prices the default method while the UI
           // shows the selected one, so the displayed total is wrong.
           shippingMethodId: shippingMethodId || undefined,
+          contact: checkoutContact.email || checkoutContact.phone ? checkoutContact : undefined,
         }),
       });
       const data = await res.json();
       if (data.success) {
         setCalculatedCart(data.data);
+        // Lines the server cannot sell at all are taken out of the bag, and the
+        // shopper is told which and why, rather than meeting a stock error for
+        // something they can no longer see or remove.
+        const unavailable: { productId: string; variantId: string | null; reason: string }[] =
+          data.data.unavailableItems || [];
+        if (unavailable.length > 0) {
+          const gone = (i: CartItemKey) =>
+            unavailable.some((u) => u.productId === i.productId && (u.variantId || null) === (i.variantId || null));
+          setRemovedItems((prev) => [...prev, ...unavailable.map((u) => ({ reason: u.reason }))]);
+          setItems((prev) => prev.filter((i) => !gone(i)));
+        }
       }
     } catch (err) {
       console.error("Failed to calculate cart from API", err);
     } finally {
       setIsLoading(false);
     }
-  }, [items, couponCode, shippingMethodId]);
+  }, [items, couponCode, shippingMethodId, checkoutContact]);
 
   // Save to localStorage and trigger server calculation
   useEffect(() => {
@@ -109,7 +138,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       console.error("Failed to save local cart", e);
     }
     refreshCart();
-  }, [items, couponCode, shippingMethodId, isInitialized, refreshCart]);
+  }, [items, couponCode, shippingMethodId, checkoutContact, isInitialized, refreshCart]);
 
   const addItem = (
     productId: string,
@@ -247,6 +276,9 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         applyCoupon,
         removeCoupon,
         refreshCart,
+        setCheckoutContact,
+        removedItems,
+        dismissRemovedItems: () => setRemovedItems([]),
       }}
     >
       {children}

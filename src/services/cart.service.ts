@@ -18,6 +18,19 @@ export interface CartItemInput {
   quantity: number;
 }
 
+/**
+ * Contact details as typed into the checkout form.
+ *
+ * Delivery promises that depend on who is ordering ("free on your first
+ * order") need an identity before an order exists, and a guest has none until
+ * they type one. Carrying it here keeps the figure the shopper sees and the
+ * figure the server charges identical.
+ */
+export interface CartContact {
+  email?: string | null;
+  phone?: string | null;
+}
+
 /** Upper bound for a single cart line, guards against absurd quantities. */
 const MAX_QUANTITY_PER_LINE = 999;
 
@@ -30,10 +43,17 @@ export class CartService {
     items: CartItemInput[],
     couponCode?: string,
     shippingMethodId?: string,
-    userId?: string
+    userId?: string,
+    /**
+     * Who the shopper says they are, as typed into checkout. Used only to
+     * decide whether a welcome offer applies — never to attribute the order,
+     * which is resolved from the session cookie alone.
+     */
+    contact?: CartContact
   ): Promise<CartCalculationResult> {
     const calculatedItems: CartCalculationResult["items"] = [];
     const validationErrors: string[] = [];
+    const unavailableItems: CartCalculationResult["unavailableItems"] = [];
     let subtotal = 0;
     let listSubtotal = 0;
     const productIds: string[] = [];
@@ -67,7 +87,9 @@ export class CartService {
       // A product scheduled for a future launch is `active` but not yet
       // purchasable, so status alone is no longer the visibility test.
       if (!product || !isPublished(product)) {
-        validationErrors.push(`An item in your cart is no longer available`);
+        const reason = `An item in your cart is no longer available`;
+        validationErrors.push(reason);
+        unavailableItems.push({ productId: item.productId, variantId: item.variantId || null, reason });
         continue;
       }
 
@@ -84,7 +106,9 @@ export class CartService {
         : null;
 
       if (item.variantId && !variant) {
-        validationErrors.push(`Selected variant for "${product.name}" is no longer available`);
+        const reason = `Selected variant for "${product.name}" is no longer available`;
+        validationErrors.push(reason);
+        unavailableItems.push({ productId: item.productId, variantId: item.variantId, reason });
         continue;
       }
 
@@ -95,7 +119,12 @@ export class CartService {
       const availability = checkAvailability(product, variant, quantity, product.name);
 
       if (!availability.purchasable) {
-        validationErrors.push(availability.reason || `"${product.name}" is unavailable.`);
+        const reason = availability.reason || `"${product.name}" is unavailable.`;
+        validationErrors.push(reason);
+        // Reported separately so the client can take the line out of the bag.
+        // These lines are not in `items`, so without this the shopper sees a
+        // stock error for something they cannot find, and cannot remove.
+        unavailableItems.push({ productId: item.productId, variantId: item.variantId || null, reason });
         continue;
       }
 
@@ -164,11 +193,14 @@ export class CartService {
     // is how a checkout loses its credibility.
     const needsShipping = cartRequiresShipping(shippableLines);
     const shippingCalc = needsShipping
-      ? await ShippingService.calculateShipping(subtotalAfterDiscount, shippingMethodId)
+      ? await ShippingService.calculateShipping(subtotalAfterDiscount, shippingMethodId, {
+          isFirstOrder: await this.isFirstOrder(userId, contact),
+        })
       : {
           selectedMethod: { id: "no-shipping", name: "No delivery required", rate: 0 },
           shippingAmount: 0,
           isFree: true,
+          freeReason: "no_charge" as const,
           availableMethods: [],
         };
 
@@ -194,6 +226,8 @@ export class CartService {
         methodId: shippingCalc.selectedMethod.id,
         title: shippingCalc.selectedMethod.name,
         amount: shippingCalc.shippingAmount,
+        isFree: shippingCalc.isFree,
+        freeReason: shippingCalc.freeReason,
       },
       availableShippingMethods: shippingCalc.availableMethods,
       tax: {
@@ -205,7 +239,36 @@ export class CartService {
       currency: getDefaultCurrency(),
       isValid: validationErrors.length === 0,
       validationErrors,
+      unavailableItems,
     };
+  }
+
+  /**
+   * Is this a first order, for the purpose of a welcome offer?
+   *
+   * Checked only when the store actually runs one, so an ordinary store pays
+   * no database round-trip for it. Signed-in shoppers are matched on their
+   * account; guests on the email or phone they typed. With no identity at all
+   * — the cart page, before checkout — the answer is no, so the cart quotes
+   * the normal rate and the offer appears once the shopper is identifiable
+   * rather than appearing and then vanishing.
+   */
+  private static async isFirstOrder(userId?: string, contact?: CartContact): Promise<boolean> {
+    if (!userId && !contact?.email?.trim() && !contact?.phone?.trim()) return false;
+    if (!(await ShippingService.isFirstOrderFreeDeliveryEnabled())) return false;
+
+    try {
+      const orderRepo = RepositoryFactory.getOrderRepository();
+      return !(await orderRepo.hasPreviousOrder({
+        userId: userId || null,
+        email: contact?.email || null,
+        phone: contact?.phone || null,
+      }));
+    } catch (error) {
+      // Fail closed: the normal delivery rate is quoted if we cannot tell.
+      console.error("[cart] first-order check failed:", error);
+      return false;
+    }
   }
 
   /**

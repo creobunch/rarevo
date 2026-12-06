@@ -67,6 +67,7 @@ const config: Config = {
           coral: "var(--brand-coral, #ffb3bd)",
           ivory: "var(--brand-ivory, #fffaf5)",
           tint: "var(--brand-tint, #fff0f1)",
+          sage: "var(--brand-sage, #79915c)",
 
           // Surfaces
           surface: "var(--brand-surface, #ffffff)",

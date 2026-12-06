@@ -164,6 +164,21 @@ export class SupabaseOrderRepository extends SupabaseRepository implements IOrde
       .eq('id', paymentId);
 
     if (error) throw new Error("Failed to update payment status");
+
+    // Keep the order's own payment status in step (see the MySQL repository).
+    if (["pending", "authorized", "captured", "failed", "refunded", "partially_refunded"].includes(status)) {
+      const { data: payment } = await this.serviceClient("system-no-session")
+        .from('payments')
+        .select('order_id')
+        .eq('id', paymentId)
+        .single();
+      if (payment?.order_id) {
+        await this.serviceClient("system-no-session")
+          .from('orders')
+          .update({ payment_status: status, updated_at: new Date().toISOString() })
+          .eq('id', payment.order_id);
+      }
+    }
   }
 
   /** Refunds are an admin action; `refunds` has no anon policy by design. */
@@ -209,6 +224,43 @@ export class SupabaseOrderRepository extends SupabaseRepository implements IOrde
       .is("user_id", null)
       .select("id");
     return error ? 0 : data?.length ?? 0;
+  }
+
+  /**
+   * Has this shopper ordered before, under any identity this order could carry?
+   *
+   * Runs through the service client because a guest has no session: the lookup
+   * returns nothing but a boolean, so it cannot leak another customer's order.
+   */
+  async hasPreviousOrder(identity: { userId?: string | null; email?: string | null; phone?: string | null }): Promise<boolean> {
+    const filters: string[] = [];
+
+    if (identity.userId) filters.push(`user_id.eq.${identity.userId}`);
+
+    const email = identity.email?.trim().toLowerCase();
+    if (email) filters.push(`guest_email.ilike.${email.replace(/[%_,()]/g, "")}`);
+
+    const phone = identity.phone?.trim();
+    if (phone && phone.replace(/\D/g, "").length >= 7) {
+      filters.push(`guest_phone.eq.${phone.replace(/[,()]/g, "")}`);
+    }
+
+    // No identity to match on means nothing is known yet, so nothing is claimed.
+    if (filters.length === 0) return false;
+
+    const { data, error } = await this.serviceClient("system-no-session")
+      .from("orders")
+      .select("id")
+      .or(filters.join(","))
+      .limit(1);
+
+    if (error) {
+      // Fail closed: a failed lookup must not hand out a welcome offer, so the
+      // shopper is treated as a returning one and pays the normal rate.
+      console.error("[orders] first-order lookup failed:", error.message);
+      return true;
+    }
+    return (data?.length ?? 0) > 0;
   }
 
   async attachGuestOrdersByEmail(email: string, userId: string): Promise<number> {

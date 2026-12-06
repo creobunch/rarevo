@@ -29,7 +29,7 @@ export const revalidate = 60; // ISR revalidation
 export const metadata: Metadata = {
   title: { absolute: "Rarevo | Premium Furniture Showroom in Palakkad, Kerala" },
   description:
-    "Rarevo is a premium furniture showroom in Palakkad, Kerala. Shop sofas, armchairs, beds, dining tables and more online, book a private showroom visit, or join the members' lounge.",
+    "Rarevo is a premium furniture showroom in Palakkad, Kerala. Shop corner sofas, sofa sets, recliners and accent chairs online, book a private showroom visit, or join the members' lounge.",
   alternates: { canonical: canonicalUrl("/") },
 };
 
@@ -94,11 +94,11 @@ export default async function HomePage() {
         <VipSplit cards={design.split} />
 
         <ProductRail
-          title="For the living room"
-          subtitle="Sofas, lounge chairs and tables to gather around"
-          products={publicPieces(inCategory("living-room"))}
-          href="/categories/living-room"
-          hrefLabel="All living"
+          title="Corner sofas"
+          subtitle="Generous L-shaped seating for the whole family"
+          products={publicPieces(inCategory("corner-sofas"))}
+          href="/categories/corner-sofas"
+          hrefLabel="All corner sofas"
         />
 
         <EditorialBanner banner={design.banner} />
@@ -106,9 +106,9 @@ export default async function HomePage() {
         <CraftStory image={design.fabricImage} />
 
         <ProductRail
-          title="Bedroom and dining"
-          subtitle="Beds, wardrobes and tables in solid timber"
-          products={[...publicPieces(inCategory("bedroom")).slice(0, 5), ...publicPieces(inCategory("dining")).slice(0, 5)]}
+          title="Recliners and sofa sets"
+          subtitle="Sink in, or furnish the whole room at once"
+          products={[...publicPieces(inCategory("recliners")).slice(0, 5), ...publicPieces(inCategory("sofa-sets")).slice(0, 5)]}
           href="/products"
           hrefLabel="Shop all"
         />
