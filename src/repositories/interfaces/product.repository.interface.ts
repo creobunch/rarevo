@@ -1,4 +1,5 @@
 import { Product, ProductVariant } from "../../types/database";
+import type { PriceWrite } from "../../lib/commerce/pricing-tools";
 import { PaginatedResult as CommercePaginatedResult, ProductFilterParams as CommerceProductFilterParams } from "../../types/commerce";
 
 /** A merchant-curated relation between two products, used by recommendations. */
@@ -31,6 +32,11 @@ export interface IProductRepository {
   duplicate(id: string, overrides?: { name?: string; sku?: string }): Promise<Product | null>;
   /** Apply one change to many products; returns how many were affected. */
   bulkUpdate(ids: string[], changes: BulkProductChanges): Promise<number>;
+  /**
+   * Write computed prices (see lib/commerce/pricing-tools), products and their
+   * sizes together, all or nothing.
+   */
+  writePrices(writes: PriceWrite[]): Promise<number>;
   /** Merchant-curated related / upsell products, for the admin editor. */
   getRelations(productId: string): Promise<ProductRelation[]>;
 }

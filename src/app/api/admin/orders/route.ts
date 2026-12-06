@@ -25,9 +25,12 @@ export async function PUT(request: NextRequest) {
 
   try {
     const body = await request.json();
-    const { orderId, status, notes, changedBy } = body;
+    const { orderId, status, notes, changedBy, action } = body;
 
-    const updated = await OrderService.updateOrderStatus(orderId, status, notes, changedBy);
+    const updated =
+      action === "cash_received"
+        ? await OrderService.recordCashReceived(orderId, auth.user.email)
+        : await OrderService.updateOrderStatus(orderId, status, notes, changedBy);
     if (!updated) {
       return NextResponse.json(
         { success: false, error: { code: "ORDER_NOT_FOUND", message: "Order not found" } },

@@ -123,6 +123,18 @@ export class MockProductRepository implements IProductRepository {
   async delete(id: string): Promise<boolean> { return true; }
   async duplicate(id: string): Promise<Product | null> { throw new Error("Mock not implemented"); }
   async bulkUpdate(ids: string[]): Promise<number> { return ids.length; }
+  async writePrices(writes: Array<{ id: string; price: number; compare_at_price: number | null; sale_price: number | null; variants: Array<{ id: string; price: number; compare_at_price: number | null; sale_price: number | null }> }>): Promise<number> {
+    for (const w of writes) {
+      const product = mockData.products.find(p => p.id === w.id);
+      if (!product) continue;
+      Object.assign(product, { price: w.price, compare_at_price: w.compare_at_price, sale_price: w.sale_price });
+      for (const v of w.variants) {
+        const variant = product.variants?.find(x => x.id === v.id);
+        if (variant) Object.assign(variant, { price: v.price, compare_at_price: v.compare_at_price, sale_price: v.sale_price });
+      }
+    }
+    return writes.length;
+  }
   async getRelations(): Promise<Array<{ related_product_id: string; relation_type: string; display_order: number }>> {
     return [];
   }
@@ -412,6 +424,17 @@ export class MockOrderRepository implements IOrderRepository {
   }
   async findAllAdmin(searchQuery?: string, status?: string): Promise<any> {
     return { items: mockData.orders, total: mockData.orders.length, page: 1, limit: 10, totalPages: 1 };
+  }
+  async hasPreviousOrder(identity: { userId?: string | null; email?: string | null; phone?: string | null }): Promise<boolean> {
+    const email = identity.email?.trim().toLowerCase();
+    const digits = (identity.phone || "").replace(/\D/g, "");
+    return mockData.orders.some(
+      (order) =>
+        (identity.userId && order.user_id === identity.userId) ||
+        (email && order.guest_email?.trim().toLowerCase() === email) ||
+        (digits.length >= 7 &&
+          (order.guest_phone || "").replace(/\D/g, "").endsWith(digits.slice(-9)))
+    );
   }
   async attachGuestOrders(orderIds: string[], userId: string): Promise<number> {
     let n = 0;

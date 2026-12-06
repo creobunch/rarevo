@@ -5,6 +5,7 @@ import {
   AdminChangeLogEntry,
   User,
 } from "@/types/database";
+import { PricingService } from "@/services/pricing.service";
 import { ProductService } from "@/services/product.service";
 import { CategoryService } from "@/services/category.service";
 import { CouponService } from "@/services/coupon.service";
@@ -134,6 +135,12 @@ export class ChangeLogService {
 
         const before = entry.before_state;
         if (!before) throw new Error("This change has no earlier version to restore.");
+
+        // A change from Offers & Prices: put every product's prices back.
+        if (Array.isArray((before as any).pricing)) {
+          const restored = await PricingService.restore((before as any).pricing);
+          return `Put the earlier prices back on ${restored} products.`;
+        }
 
         if (entry.action === "delete") {
           const recreated = await ProductService.createProduct(before as any);

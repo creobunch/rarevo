@@ -3,6 +3,7 @@ import { Product, ProductVariant } from "../../types/database";
 import { PaginatedResult, ProductFilterParams } from "../../types/commerce";
 import { buildSet, execute, newId, query, queryOne, toJson, transaction, type Queryable } from "../../lib/db/mysql";
 import { hydrateProducts, mapVariantRow } from "./product-rows";
+import type { PriceWrite } from "../../lib/commerce/pricing-tools";
 import { finiteRange } from "../../lib/catalog/filters";
 
 /**
@@ -383,6 +384,40 @@ export class MySqlProductRepository implements IProductRepository {
       }
     });
     return ids.length;
+  }
+
+  async writePrices(writes: PriceWrite[]): Promise<number> {
+    if (writes.length === 0) return 0;
+    const toSqlDate = (value: string | null) =>
+      value ? new Date(value).toISOString().slice(0, 23).replace("T", " ") : null;
+
+    await transaction(async (conn) => {
+      for (const w of writes) {
+        // One statement per row: MySQL checks sale_price < price after the
+        // whole row is updated, so the columns can move together.
+        if (w.sale_window) {
+          await execute(
+            `UPDATE products SET price = ?, compare_at_price = ?, sale_price = ?, sale_starts_at = ?, sale_ends_at = ? WHERE id = ?`,
+            [w.price, w.compare_at_price, w.sale_price, toSqlDate(w.sale_window.starts_at), toSqlDate(w.sale_window.ends_at), w.id],
+            conn
+          );
+        } else {
+          await execute(
+            `UPDATE products SET price = ?, compare_at_price = ?, sale_price = ? WHERE id = ?`,
+            [w.price, w.compare_at_price, w.sale_price, w.id],
+            conn
+          );
+        }
+        for (const v of w.variants) {
+          await execute(
+            `UPDATE product_variants SET price = ?, compare_at_price = ?, sale_price = ? WHERE id = ? AND product_id = ?`,
+            [v.price, v.compare_at_price, v.sale_price, v.id, w.id],
+            conn
+          );
+        }
+      }
+    });
+    return writes.length;
   }
 }
 

@@ -2,6 +2,9 @@ import { IOrderRepository } from "../interfaces/order.repository.interface";
 import { Order, OrderItem, OrderStatus, OrderStatusHistory, Payment, Refund } from "../../types/database";
 import { execute, isDuplicateKeyError, newId, parseJson, query, queryOne, toJson, transaction } from "../../lib/db/mysql";
 
+/** Payment record states that are also valid order payment states. */
+const ORDER_PAYMENT_STATUSES = new Set(["pending", "authorized", "captured", "failed", "refunded", "partially_refunded"]);
+
 /**
  * Orders with their items, payments and status history attached.
  *
@@ -164,6 +167,14 @@ export class MySqlOrderRepository implements IOrderRepository {
       [status, providerOrderId || null, transactionId || null, paymentId]
     );
     if (result.affectedRows === 0) throw new Error("Failed to update payment status");
+    // Keep the order's own payment status in step, so order lists and the
+    // receipt show "captured" once the money is in (cash on delivery included).
+    if (ORDER_PAYMENT_STATUSES.has(status)) {
+      await execute(
+        "UPDATE orders o JOIN payments p ON p.order_id = o.id SET o.payment_status = ? WHERE p.id = ?",
+        [status, paymentId]
+      );
+    }
   }
 
   async createRefund(refund: Omit<Refund, "id" | "created_at">): Promise<Refund> {
@@ -199,6 +210,48 @@ export class MySqlOrderRepository implements IOrderRepository {
     if (orderIds.length === 0) return 0;
     const result = await execute("UPDATE orders SET user_id = ? WHERE id IN (?) AND user_id IS NULL", [userId, orderIds]);
     return result.affectedRows;
+  }
+
+  /**
+   * Has this shopper ordered before, under any identity this order could carry?
+   *
+   * The phone comparison strips formatting on both sides and matches the last
+   * nine digits, because the same customer types "+971 56 557 5999",
+   * "0565575999" and "565575999" on different visits and a welcome offer that
+   * can be re-claimed by reformatting a phone number is not an offer, it is a
+   * leak.
+   */
+  async hasPreviousOrder(identity: { userId?: string | null; email?: string | null; phone?: string | null }): Promise<boolean> {
+    const where: string[] = [];
+    const params: unknown[] = [];
+
+    if (identity.userId) {
+      where.push("user_id = ?");
+      params.push(identity.userId);
+    }
+
+    const email = identity.email?.trim().toLowerCase();
+    if (email) {
+      where.push("LOWER(guest_email) = ?");
+      params.push(email);
+    }
+
+    const digits = (identity.phone || "").replace(/\D/g, "");
+    if (digits.length >= 7) {
+      where.push(
+        "REPLACE(REPLACE(REPLACE(REPLACE(COALESCE(guest_phone, ''), ' ', ''), '-', ''), '+', ''), '(', '') LIKE ?"
+      );
+      params.push(`%${digits.slice(-9)}`);
+    }
+
+    // No identity to match on means nothing is known yet, so nothing is claimed.
+    if (where.length === 0) return false;
+
+    const row = await queryOne(
+      `SELECT 1 AS found FROM orders WHERE ${where.join(" OR ")} LIMIT 1`,
+      params
+    );
+    return Boolean(row);
   }
 
   async attachGuestOrdersByEmail(email: string, userId: string): Promise<number> {

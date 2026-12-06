@@ -3,7 +3,7 @@ import { HomepageSection } from "@/types/database";
 import {
   DEFAULT_STORE_FEATURES,
   type StoreFeatures,
-} from "@/features/settings/StoreFeaturesContext";
+} from "@/lib/config/store-features";
 
 export class SettingsService {
   /**

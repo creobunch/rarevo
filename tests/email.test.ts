@@ -4,7 +4,15 @@ import { EmailService } from "../src/services/email.service";
 import { RepositoryFactory } from "../src/repositories/repository.factory";
 import type { Order } from "../src/types/database";
 
-const ENV_KEYS = ["EMAIL_PROVIDER", "SMTP_HOST", "SMTP_USER", "SMTP_PASSWORD", "NODE_ENV", "APP_MODE"] as const;
+const ENV_KEYS = [
+  "EMAIL_PROVIDER",
+  "SMTP_HOST",
+  "SMTP_USER",
+  "SMTP_PASSWORD",
+  "NODE_ENV",
+  "APP_MODE",
+  "NEXT_PUBLIC_STORE_EMAIL",
+] as const;
 const saved = Object.fromEntries(ENV_KEYS.map((k) => [k, process.env[k]]));
 const env = process.env as Record<string, string | undefined>;
 
@@ -57,6 +65,38 @@ describe("EmailService", () => {
     expect(mail.html).toContain("AED");
     expect(mail.html).not.toContain("$");
     expect(mail.html).toContain("&lt;b&gt;Sam&lt;/b&gt;");
+  });
+
+  it("alerts the shop with the customer's details and a link to Admin", async () => {
+    env.NEXT_PUBLIC_STORE_EMAIL = "shop@example.test";
+    const send = vi.fn(async () => true);
+    vi.spyOn(EmailFactory, "getProvider").mockReturnValue({ sendEmail: send });
+
+    await EmailService.sendNewOrderAlert(
+      order({
+        id: "o1",
+        guest_email: "buyer@example.test",
+        payment_status: "pending",
+        payments: [{ payment_provider: "cod" }],
+      } as Partial<Order>)
+    );
+
+    const mail = (send.mock.calls[0] as unknown as [{ to: string; subject: string; html: string }])[0];
+    expect(mail.to).toBe("shop@example.test");
+    expect(mail.subject).toContain("ORD-1");
+    expect(mail.html).toContain("buyer@example.test");
+    expect(mail.html).toContain("cod (pending)");
+    expect(mail.html).toContain("/admin/orders/o1");
+    // The staff copy is built from customer-supplied text too.
+    expect(mail.html).toContain("&lt;b&gt;Sam&lt;/b&gt;");
+  });
+
+  it("skips the shop alert when the store has no address of its own", async () => {
+    delete env.NEXT_PUBLIC_STORE_EMAIL;
+    const send = vi.fn(async () => true);
+    vi.spyOn(EmailFactory, "getProvider").mockReturnValue({ sendEmail: send });
+    expect(await EmailService.sendNewOrderAlert(order({ id: "o2" }))).toBe(false);
+    expect(send).not.toHaveBeenCalled();
   });
 
   it("sends nothing when there is no address", async () => {

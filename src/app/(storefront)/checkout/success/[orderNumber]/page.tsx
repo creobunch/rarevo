@@ -28,6 +28,9 @@ export default async function OrderSuccessPage({ params }: OrderSuccessPageProps
     notFound();
   }
 
+  // Cash on delivery: confirmed, with the money owed at the door.
+  const cashOnDelivery = (order.payments || []).some((payment) => payment.payment_provider === "cod");
+
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20">
       {order.payment_status === "captured" && <ClearCart />}
@@ -64,7 +67,9 @@ export default async function OrderSuccessPage({ params }: OrderSuccessPageProps
         <p className="text-sm text-brand-muted-ink max-w-md mx-auto">
           We have emailed your receipt to{" "}
           <span className="font-semibold text-brand-ink">{order.guest_email || "your email address"}</span>.
-          Your order is being prepared and you will get tracking details as soon as it ships.
+          {cashOnDelivery
+            ? "You will pay in cash when your order is delivered. We will call you to confirm the delivery."
+            : "Your order is being prepared and you will get tracking details as soon as it ships."}
         </p>
       </div>
 
@@ -89,7 +94,7 @@ export default async function OrderSuccessPage({ params }: OrderSuccessPageProps
           <div>
             <span className="text-xs text-brand-faint-ink uppercase font-semibold">Payment Status</span>
             <p className="text-sm font-bold text-brand-primary uppercase tracking-wider">
-              {order.payment_status}
+              {cashOnDelivery && order.payment_status !== "captured" ? "Cash on delivery" : order.payment_status}
             </p>
           </div>
         </div>

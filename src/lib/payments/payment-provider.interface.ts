@@ -78,7 +78,14 @@ export interface PaymentProvider {
   refundPayment(params: RefundPaymentParams): Promise<PaymentRefundResult>;
 
   /**
-   * Verify and process an incoming webhook payload
+   * Verify and process an incoming webhook payload.
+   *
+   * `headers` carries the request's headers (lowercased names) for gateways
+   * whose signature spans several headers, such as PayPal.
    */
-  handleWebhook(rawBody: string, signature: string): Promise<WebhookResult>;
+  handleWebhook(
+    rawBody: string,
+    signature: string,
+    headers?: Record<string, string>
+  ): Promise<WebhookResult>;
 }

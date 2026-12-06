@@ -7,6 +7,7 @@ import {
   priceBreakdown,
   salesProof,
   stockSignal,
+  cheapestFreeShippingThreshold,
 } from "../src/lib/commerce/merchandising";
 
 describe("priceBreakdown", () => {
@@ -263,5 +264,32 @@ describe("formatDeliveryWindow", () => {
 
     expect(formatDeliveryWindow(window, "en-GB", "Asia/Dubai")).toMatch(/Thu.*8.*Jan/);
     expect(formatDeliveryWindow(window, "en-GB", "Pacific/Honolulu")).toMatch(/Wed.*7.*Jan/);
+  });
+});
+
+describe("cheapestFreeShippingThreshold", () => {
+  it("returns the lowest basket that unlocks free delivery", () => {
+    expect(
+      cheapestFreeShippingThreshold([
+        { free_threshold: 500 },
+        { free_threshold: 200 },
+        { free_threshold: 1000 },
+      ])
+    ).toBe(200);
+  });
+
+  it("promises nothing when no method offers free delivery", () => {
+    // The store this guards against is one with no shipping configured: a
+    // hardcoded figure here told every shopper they were AED 121 from free
+    // delivery that the checkout had never agreed to.
+    expect(cheapestFreeShippingThreshold([{ free_threshold: null }])).toBe(null);
+    expect(cheapestFreeShippingThreshold([{}])).toBe(null);
+    expect(cheapestFreeShippingThreshold([])).toBe(null);
+    expect(cheapestFreeShippingThreshold(undefined)).toBe(null);
+  });
+
+  it("ignores a zero or negative threshold rather than treating it as free", () => {
+    expect(cheapestFreeShippingThreshold([{ free_threshold: 0 }, { free_threshold: 150 }])).toBe(150);
+    expect(cheapestFreeShippingThreshold([{ free_threshold: -5 }])).toBe(null);
   });
 });

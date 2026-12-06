@@ -29,6 +29,7 @@ export default function AdminSettingsPage() {
   const [defaultFlatRate, setDefaultFlatRate] = useState("");
   const [freeShippingThreshold, setFreeShippingThreshold] = useState("");
   const [shippingEnabled, setShippingEnabled] = useState(true);
+  const [firstOrderFree, setFirstOrderFree] = useState(false);
 
   const [features, setFeatures] = useState<FeatureFlags>({
     guest_checkout_enabled: true,
@@ -70,6 +71,7 @@ export default function AdminSettingsPage() {
       setDefaultFlatRate(String(shipping.default_flat_rate ?? ""));
       setFreeShippingThreshold(String(shipping.free_shipping_threshold ?? ""));
       setShippingEnabled(shipping.enabled !== false);
+      setFirstOrderFree(shipping.first_order_free_delivery === true);
 
       const flags = data.data.settings?.features || {};
       setFeatures({
@@ -123,6 +125,7 @@ export default function AdminSettingsPage() {
           category: "shipping",
           data: {
             enabled: shippingEnabled,
+            first_order_free_delivery: firstOrderFree,
             default_flat_rate: Number(defaultFlatRate) || 0,
             free_shipping_threshold: Number(freeShippingThreshold) || 0,
             zones: zones.map((z) => ({
@@ -253,6 +256,22 @@ export default function AdminSettingsPage() {
             onChange={(e) => setShippingEnabled(e.target.checked)}
           />
           Charge for shipping (unticking makes every order ship free)
+        </label>
+
+        <label className="flex items-start gap-2 text-xs font-semibold text-slate-800">
+          <input
+            type="checkbox"
+            className="mt-0.5"
+            checked={firstOrderFree}
+            onChange={(e) => setFirstOrderFree(e.target.checked)}
+          />
+          <span>
+            Free delivery on a customer&apos;s first order
+            <span className="block font-normal text-slate-500">
+              Checked at checkout against the customer&apos;s account, email and phone, so it applies once per customer.
+              The product page shows the offer while this is on.
+            </span>
+          </span>
         </label>
 
         <div className="space-y-3 border-t border-slate-100 pt-4">

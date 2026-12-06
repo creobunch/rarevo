@@ -7,16 +7,17 @@ export async function POST(request: NextRequest) {
   try {
     const rawBody = await request.text();
     // One endpoint serves every gateway; the signature header names the sender.
-    const stripeSignature = request.headers.get("stripe-signature");
+    const headers = Object.fromEntries(request.headers);
+    const stripeSignature = headers["stripe-signature"];
     const providerName = stripeSignature ? "stripe" : "razorpay";
-    const signature = stripeSignature || request.headers.get("x-razorpay-signature") || "";
+    const signature = stripeSignature || headers["x-razorpay-signature"] || "";
     const provider = PaymentFactory.getProvider(providerName);
 
-    const webhookResult = await provider.handleWebhook(rawBody, signature);
+    const webhookResult = await provider.handleWebhook(rawBody, signature, headers);
 
     if (webhookResult.isHandled && webhookResult.orderId) {
       const eventId =
-        (providerName === "stripe" ? webhookResult.rawPayload?.eventId : webhookResult.paymentId) ||
+        (providerName === "razorpay" ? webhookResult.paymentId : webhookResult.rawPayload?.eventId) ||
         `${webhookResult.orderId}_${Date.now()}`;
 
       // Idempotency: a gateway retry of an event we already handled is a no-op.
@@ -37,7 +38,8 @@ export async function POST(request: NextRequest) {
           webhookResult.paymentId || "webhook_captured",
           `${providerName}_webhook`,
           undefined,
-          // Stripe events carry the Checkout Session id: bind it to the order.
+          // Stripe events carry the Checkout Session id, which binds the event
+          // to the order.
           providerName === "stripe" ? webhookResult.paymentId : undefined
         );
       }

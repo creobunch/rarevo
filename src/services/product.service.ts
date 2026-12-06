@@ -1,3 +1,4 @@
+import { PricingService } from "@/services/pricing.service";
 import { RepositoryFactory } from "@/repositories/repository.factory";
 import type {
   BulkProductChanges,
@@ -276,8 +277,16 @@ export class ProductService {
       );
     }
 
+    // Price changes go through the pricing tools so every size moves too: the
+    // cart charges the size's price, so a product-only change never reached it.
+    const rest: BulkProductChanges = { ...changes };
+    delete rest.price_change_percent;
+    if (Number.isFinite(percent) && percent !== 0) {
+      await PricingService.adjustPrices(clean, percent);
+    }
     const repo = RepositoryFactory.getProductRepository();
-    return await repo.bulkUpdate(clean, changes);
+    if (Object.values(rest).every((value) => value === undefined)) return clean.length;
+    return await repo.bulkUpdate(clean, rest);
   }
 
   /** Admin: the curated related / upsell products of one product. */

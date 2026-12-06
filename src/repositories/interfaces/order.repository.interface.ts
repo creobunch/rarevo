@@ -19,6 +19,15 @@ export interface IOrderRepository {
    * Returns how many were attached.
    */
   attachGuestOrders(orderIds: string[], userId: string): Promise<number>;
+  /**
+   * Has this shopper ordered before?
+   *
+   * Used by welcome offers ("first order ships free"), so it must match on
+   * every identity an order can carry: the account, the guest email, or the
+   * guest phone. Any one of them hitting a prior order means this is not a
+   * first order.
+   */
+  hasPreviousOrder(identity: { userId?: string | null; email?: string | null; phone?: string | null }): Promise<boolean>;
   /** Attach every guest order placed with this email (the caller proved it owns the inbox). */
   attachGuestOrdersByEmail(email: string, userId: string): Promise<number>;
 }

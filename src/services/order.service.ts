@@ -1,4 +1,4 @@
-import { PaymentFactory } from "@/lib/payments/payment.factory";
+import { PaymentFactory, cashOnDeliveryMaxAmount } from "@/lib/payments/payment.factory";
 import { RepositoryFactory } from "@/repositories/repository.factory";
 import { CheckoutInput, OrderCreationResult } from "@/types/commerce";
 import { Order, OrderItem, OrderStatus, OrderStatusHistory, Payment, PaymentStatus } from "@/types/database";
@@ -28,22 +28,6 @@ export class OrderService {
    * Orchestrate Order creation with strict server-side validation and stock reservation
    */
   static async createOrder(input: CheckoutInput, userId?: string): Promise<OrderCreationResult> {
-    // 1. Recalculate everything on the server
-    const cartCalc = await CartService.calculateCart(
-      input.cartItems,
-      input.couponCode,
-      input.shippingMethodId,
-      userId
-    );
-
-    if (!cartCalc.isValid || cartCalc.items.length === 0) {
-      throw new Error(
-        `Checkout validation failed: ${cartCalc.validationErrors.join(", ") || "No items in cart"}`
-      );
-    }
-
-    const orderNumber = generateOrderNumber();
-
     // Signed-in customers may not resubmit their email in the checkout form.
     let customerAccountEmail: string | undefined;
     if (userId) {
@@ -55,6 +39,37 @@ export class OrderService {
     if (!contactEmail) {
       throw new Error("A contact email address is required to place an order");
     }
+
+    // 1. Recalculate everything on the server.
+    //
+    // The contact details go in because delivery can depend on who is
+    // ordering — a first-order welcome offer, for instance — and this call is
+    // the authoritative one: whatever it returns is what the customer is
+    // charged, whatever the browser was showing.
+    const cartCalc = await CartService.calculateCart(
+      input.cartItems,
+      input.couponCode,
+      input.shippingMethodId,
+      userId,
+      { email: contactEmail, phone: input.guestPhone || input.shippingAddress?.phone || null }
+    );
+
+    if (!cartCalc.isValid || cartCalc.items.length === 0) {
+      throw new Error(
+        `Checkout validation failed: ${cartCalc.validationErrors.join(", ") || "No items in cart"}`
+      );
+    }
+
+    // Cash on delivery can be capped by order value. Checked before any stock
+    // is reserved, so a refused COD order leaves nothing held.
+    if (String(input.paymentProvider || "").toLowerCase() === "cod") {
+      const codLimit = cashOnDeliveryMaxAmount();
+      if (codLimit !== null && cartCalc.total > codLimit) {
+        throw new Error("Cash on delivery is not available for an order of this value. Please choose online payment.");
+      }
+    }
+
+    const orderNumber = generateOrderNumber();
 
     const inventoryRepo = RepositoryFactory.getInventoryRepository();
 
@@ -89,12 +104,22 @@ export class OrderService {
       attributes_snapshot: item.attributes || {},
     }));
 
+    // 5. Resolve the payment method before the order is written.
+    //
+    // Cash on delivery owes money rather than waiting for it, so a COD order
+    // is `confirmed` from the start with its payment left `pending` — staff
+    // mark it captured once the courier hands over the cash. Treating it as
+    // "pending" like an unfinished card payment would leave every real order
+    // looking abandoned.
+    const paymentProvider = PaymentFactory.getProvider(input.paymentProvider);
+    const collectsOnDelivery = paymentProvider.name === "cod";
+
     const newOrderPayload = {
       order_number: orderNumber,
       user_id: userId || null,
       guest_email: input.guestEmail?.trim() || (userId ? null : contactEmail),
       guest_phone: input.guestPhone || null,
-      status: "pending" as OrderStatus,
+      status: (collectsOnDelivery ? "confirmed" : "pending") as OrderStatus,
       payment_status: "pending" as PaymentStatus,
       subtotal: cartCalc.subtotal,
       discount_amount: cartCalc.discount.amount,
@@ -118,8 +143,7 @@ export class OrderService {
     const orderRepo = RepositoryFactory.getOrderRepository();
     const newOrder = await orderRepo.createOrder(newOrderPayload, orderItems);
 
-    // 7. Initialize Payment Gateway Provider
-    const paymentProvider = PaymentFactory.getProvider(input.paymentProvider);
+    // 7. Initialise the payment record for the chosen method.
     const customerName = `${input.shippingAddress.first_name} ${input.shippingAddress.last_name}`.trim();
     const customerEmail = contactEmail;
 
@@ -151,6 +175,10 @@ export class OrderService {
     // Trigger transactional email notification asynchronously
     EmailService.sendOrderConfirmation(newOrder).catch((e) =>
       console.error("[EmailService Error]", e)
+    );
+    // ...and tell the shop, so staff do not have to watch the Admin page.
+    EmailService.sendNewOrderAlert(newOrder).catch((e) =>
+      console.error("[EmailService Error] new order alert:", e)
     );
 
     return {
@@ -205,6 +233,27 @@ export class OrderService {
       await repo.updatePaymentStatus(payment.id, "captured", payment.provider_order_id || undefined, transactionId);
     }
 
+    return await repo.findById(order.id);
+  }
+
+  /**
+   * Admin: record that a cash-on-delivery order has been paid at the door.
+   *
+   * Only for COD payments, and only once: card and UPI payments are captured
+   * by their gateway's verified callback, never by hand.
+   */
+  static async recordCashReceived(orderId: string, changedBy?: string): Promise<Order | null> {
+    const repo = RepositoryFactory.getOrderRepository();
+    const order = (await repo.findById(orderId)) || (await repo.findByOrderNumber(orderId));
+    if (!order) return null;
+    const payments = order.payments?.length ? order.payments : await repo.getOrderPayments(order.id);
+    const cod = payments?.find((p) => p.payment_provider === "cod");
+    if (!cod) throw new Error("This order was not placed with cash on delivery.");
+    if (cod.status === "captured") return order;
+
+    // The lifecycle status is left as it is (the courier flow moves it on);
+    // the payment record carries who recorded the cash and when.
+    await repo.updatePaymentStatus(cod.id, "captured", undefined, `cash_${order.order_number}${changedBy ? `_by_${changedBy}` : ""}`.slice(0, 190));
     return await repo.findById(order.id);
   }
 

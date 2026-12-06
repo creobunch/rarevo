@@ -9,6 +9,7 @@ import { useRouter } from "next/navigation";
 import {
   Check,
   ChevronRight,
+  Gift,
   Heart,
   Minus,
   Plus,
@@ -45,6 +46,8 @@ export interface StorefrontCommerceInfo {
   nonWorkingDays?: number[];
   /** Live public offers, shown as a promotions list. */
   offers: { code: string; description: string }[];
+  /** The store pays for delivery on a shopper's first order (decided again at checkout). */
+  firstOrderFreeDelivery?: boolean;
 }
 
 export interface ProductDetailClientProps {
@@ -563,6 +566,11 @@ export function ProductDetailClient({ product, stats, commerce }: ProductDetailC
               nonWorkingDays={commerce.nonWorkingDays}
               returnWindowDays={commerce.returnWindowDays}
             />
+            {commerce.firstOrderFreeDelivery && (
+              <p className="flex items-center gap-2 rounded-brand bg-brand-tint px-4 py-3 text-sm font-medium text-brand-primary">
+                <Gift className="h-4 w-4 flex-shrink-0" aria-hidden="true" /> Free delivery on your first Rarevo order
+              </p>
+            )}
 
             {/* Details */}
             <div className="divide-y divide-brand-border border-t border-brand-border">

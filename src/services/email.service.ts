@@ -3,7 +3,7 @@ import { EmailFactory } from "@/lib/email/email.factory";
 import { escapeHtml } from "@/lib/email/html";
 import { formatPrice, getStoreDisplayName } from "@/lib/config/store.config";
 import { RepositoryFactory } from "@/repositories/repository.factory";
-import { absoluteUrl } from "@/lib/seo/site";
+import { absoluteUrl, getStoreContact } from "@/lib/seo/site";
 
 /**
  * Where an order's emails go: the guest's address, or the account's.
@@ -32,6 +32,20 @@ function itemsTable(order: Order): string {
   return `<table cellpadding="4">${rows}</table>`;
 }
 
+/** "stripe (pending)", or just the payment status when nothing is recorded yet. */
+function paymentLabel(order: Order): string {
+  const provider = order.payments?.[0]?.payment_provider;
+  return provider ? `${provider} (${order.payment_status})` : order.payment_status;
+}
+
+function detailRows(rows: [string, string | null | undefined][]): string {
+  const cells = rows
+    .filter(([, value]) => value !== null && value !== undefined && value !== "")
+    .map(([label, value]) => `<tr><th align="left">${label}</th><td>${escapeHtml(String(value))}</td></tr>`)
+    .join("");
+  return `<table cellpadding="4">${cells}</table>`;
+}
+
 export class EmailService {
   /**
    * Send Order Confirmation Email
@@ -50,6 +64,48 @@ export class EmailService {
         ${itemsTable(order)}
         <p>Total: ${escapeHtml(formatPrice(Number(order.total_amount), order.currency, { plain: true }))}</p>
         <p><a href="${trackUrl(order)}">Track your order</a> any time with your order number and this email address. No account or password needed.</p>
+      `,
+    });
+  }
+
+  /**
+   * Tell the shop that an order has come in.
+   *
+   * The customer's own copy is sendOrderConfirmation; this is the staff copy,
+   * so it carries what is needed to pack and call — the contact details, the
+   * address, how it was paid — and a link straight to the order in Admin.
+   *
+   * It goes to the store's own address (NEXT_PUBLIC_STORE_EMAIL). A store that
+   * has not set one simply gets no alert: the order itself and the customer's
+   * confirmation matter more than the staff copy, so this never fails loudly.
+   */
+  static async sendNewOrderAlert(order: Order): Promise<boolean> {
+    const to = getStoreContact().email;
+    if (!to) return false;
+
+    const address = order.shipping_address;
+    const total = formatPrice(Number(order.total_amount), order.currency, { plain: true });
+    const place = [address.address_1, address.address_2, address.city, address.state, address.country]
+      .filter(Boolean)
+      .join(", ");
+
+    return EmailFactory.getProvider().sendEmail({
+      to,
+      subject: `New order #${order.order_number} - ${total}`,
+      html: `
+        <h1>New order #${escapeHtml(order.order_number)}</h1>
+        ${detailRows([
+          ["Customer", `${address.first_name} ${address.last_name}`.trim()],
+          ["Email", order.guest_email ?? (await recipientFor(order))],
+          ["Phone", address.phone || order.guest_phone],
+          ["Total", total],
+          ["Payment", paymentLabel(order)],
+          ["Delivery", order.shipping_method?.title],
+          ["Address", place],
+          ["Notes", order.customer_notes],
+        ])}
+        ${itemsTable(order)}
+        <p><a href="${absoluteUrl(`/admin/orders/${order.id}`)}">Open this order in Admin</a></p>
       `,
     });
   }
