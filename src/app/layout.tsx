@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Poppins } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { ThemeProvider } from "@/theme/ThemeProvider";
 import { CartProvider } from "@/features/cart/CartContext";
@@ -19,17 +19,33 @@ import {
  * Cormorant Garamond for headings: a high-contrast book face that reads as
  * crafted and calm, the way a furniture atelier's catalogue does. Poppins for
  * the interface, the geometric sans of the logo's "premium furniture" line.
- * Both are self-hosted by next/font, so there is no layout shift and no
- * request to Google at run time.
+ * Both are self-hosted from src/app/fonts (SIL Open Font License), so the
+ * build never depends on reaching Google Fonts and there is no layout shift.
  */
-const display = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
+const display = localFont({
+  src: [
+    { path: "./fonts/cormorant-garamond-latin-400-normal.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/cormorant-garamond-latin-500-normal.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/cormorant-garamond-latin-500-italic.woff2", weight: "500", style: "italic" },
+    { path: "./fonts/cormorant-garamond-latin-600-normal.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/cormorant-garamond-latin-700-normal.woff2", weight: "700", style: "normal" },
+  ],
   variable: "--font-display",
   display: "swap",
+  fallback: ["Georgia", "serif"],
 });
-const text = Poppins({ subsets: ["latin"], weight: ["300", "400", "500", "600", "700"], variable: "--font-text", display: "swap" });
+const text = localFont({
+  src: [
+    { path: "./fonts/poppins-latin-300-normal.woff2", weight: "300", style: "normal" },
+    { path: "./fonts/poppins-latin-400-normal.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/poppins-latin-500-normal.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/poppins-latin-600-normal.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/poppins-latin-700-normal.woff2", weight: "700", style: "normal" },
+  ],
+  variable: "--font-text",
+  display: "swap",
+  fallback: ["system-ui", "sans-serif"],
+});
 
 const storeName = getStoreDisplayName();
 const storeTagline = getStoreTagline();
