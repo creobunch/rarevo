@@ -210,7 +210,7 @@ export function Header({ categories = [] }: HeaderProps) {
               type="button"
               onClick={openMiniCart}
               aria-label={`Open bag, ${totalItemCount} items, ${cartTotal}`}
-              className="relative flex h-11 items-center gap-2 rounded-full bg-brand-primary pl-4 pr-5 text-sm font-medium text-white transition-colors hover:bg-brand-primary"
+              className="relative flex h-11 items-center gap-2 rounded-full bg-brand-primary pl-4 pr-5 text-sm font-medium text-white transition-colors hover:bg-brand-primary-hover"
             >
               <ShoppingBag className="h-5 w-5" />
               <span>{cartTotal}</span>
