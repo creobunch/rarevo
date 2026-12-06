@@ -42,71 +42,76 @@
    ========================================================================== */
 
 /* ==========================================================================
-   LITTLE CHERRIES DESIGN TOKENS
+   RAREVO DESIGN TOKENS
 
-   Taken from the logo artwork: cherry red (Pantone 2035 C, #D6001C), leaf
-   green (Pantone 369 C, #64A70B) and the warm black of the hand-drawn line.
-   Product photography is shot on pure white, so cards stay white and the
-   page warms up around them with milk and blush grounds; pastel "candy"
-   tints echo the garments themselves (lilac, mint, butter, peach, sky).
+   Taken from the logo: sage green #79915C. Sage itself is a decoration and
+   brand colour (3.4:1 on white, so never small text); the deep sage below
+   carries text and primary actions at AA. Grounds are warm linen and oat,
+   the colours of a quiet showroom, so product photography and timber tones
+   sit naturally on them. A walnut accent stands in for the wood.
 
-   Every value is a CSS variable so components never invent a colour.
+   Token names are shared with the engine's components (candy-*, coral,
+   cherry...), so their values are remapped here rather than renamed.
    ========================================================================== */
 
 :root {
   /* --- Text ------------------------------------------------------------ */
-  --brand-ink: #1e1a1b;          /* the logo's line colour */
-  --brand-muted-ink: #6b5f61;
-  --brand-faint-ink: #9d8f91;
+  --brand-ink: #232820;          /* warm charcoal with a green cast */
+  --brand-muted-ink: #5f665a;
+  --brand-faint-ink: #8d9387;
 
   /* --- Logo palette ---------------------------------------------------- */
-  --brand-cherry: #d6001c;       /* white on it: 5.4:1, AA */
-  --brand-leaf: #64a70b;         /* decoration and badges, never small text */
-  --brand-leaf-deep: #3d6b05;    /* leaf for text on light grounds, 6:1 */
+  --brand-sage: #79915c;         /* the logo colour: marks, rules, decoration */
+  --brand-sage-deep: #4a5e37;    /* text and fills on light grounds, 7:1 */
+  --brand-sage-mist: #e7ecdf;
+  --brand-walnut: #7a5a40;       /* timber accent */
   /* Legacy token names the shared components use. */
-  --brand-rose: #d6001c;
-  --brand-coral: #ffb3bd;        /* cherry blossom: accents on dark bands */
-  --brand-ivory: #fffaf5;
-  --brand-tint: #fff0f1;         /* blush: header band, soft highlights */
+  --brand-cherry: #4a5e37;
+  --brand-leaf: #79915c;
+  --brand-leaf-deep: #4a5e37;
+  --brand-rose: #4a5e37;
+  --brand-coral: #c9d7b5;        /* light sage: accents on dark bands */
+  --brand-ivory: #f7f4ee;        /* linen */
+  --brand-tint: #eef1e8;         /* sage wash: hovers, soft highlights */
 
   /* --- Brand ----------------------------------------------------------- */
-  --brand-primary: #d6001c;
-  --brand-primary-hover: #b30018;
-  --brand-secondary: #1e1a1b;    /* dark pills, top bar: the logo ink */
-  --brand-accent: #64a70b;
+  --brand-primary: #4a5e37;
+  --brand-primary-hover: #3a4a2b;
+  --brand-secondary: #232820;
+  --brand-accent: #79915c;
 
-  /* --- Candy tints (section and tile grounds) -------------------------- */
-  --candy-blush: #ffe4e8;
-  --candy-peach: #ffe6d8;
-  --candy-butter: #fff3c4;
-  --candy-mint: #e0f2d6;
-  --candy-sky: #ddeeff;
-  --candy-lilac: #ece4ff;
+  /* --- Natural tints (section and tile grounds) ------------------------ */
+  --candy-blush: #f1e9df;        /* oat */
+  --candy-peach: #efe3d6;        /* clay */
+  --candy-butter: #f3eedf;       /* sand */
+  --candy-mint: #e7ecdf;         /* sage mist */
+  --candy-sky: #e8ebe8;          /* stone */
+  --candy-lilac: #ebe7e2;        /* greige */
 
   /* --- Semantic -------------------------------------------------------- */
-  --brand-rating: #f0a500;
-  --brand-success: #3d7a0a;
-  --brand-discount: #d6001c;
-  --brand-urgent: #c2410c;
-  --brand-danger: #c81e1e;
-  --brand-warning: #a85d00;
-  --brand-danger-surface: #fff1f1;
-  --brand-danger-border: #fbd5d5;
-  --brand-warning-surface: #fff7e6;
-  --brand-warning-border: #f8e2b8;
+  --brand-rating: #b8862b;
+  --brand-success: #3f6b3a;
+  --brand-discount: #a4512b;     /* terracotta */
+  --brand-urgent: #a4512b;
+  --brand-danger: #b42f2f;
+  --brand-warning: #9a6200;
+  --brand-danger-surface: #fbf0ef;
+  --brand-danger-border: #f1d3d0;
+  --brand-warning-surface: #fbf5e7;
+  --brand-warning-border: #efe0bb;
 
   /* --- Surfaces -------------------------------------------------------- */
-  --brand-surface: #ffffff;      /* cards sit seamless with white-backdrop photos */
-  --brand-subtle: #fff8f3;       /* milk: the page's warm ground */
-  --brand-muted: #fdf0e8;        /* cream */
-  --brand-border: #f1e5df;
-  --brand-border-strong: #e2cfc7;
+  --brand-surface: #ffffff;
+  --brand-subtle: #f7f4ee;       /* linen: the page's warm ground */
+  --brand-muted: #efeae1;
+  --brand-border: #e6e0d5;
+  --brand-border-strong: #d3cbbd;
 
-  /* --- Radius: soft, like the logo's rounded letters ------------------- */
-  --brand-radius: 12px;
-  --brand-radius-sm: 8px;
-  --brand-radius-lg: 18px;
-  --brand-radius-xl: 28px;
+  /* --- Radius: calm and architectural ---------------------------------- */
+  --brand-radius: 6px;
+  --brand-radius-sm: 4px;
+  --brand-radius-lg: 10px;
+  --brand-radius-xl: 16px;
   --brand-radius-full: 9999px;
 
   /* --- Type ------------------------------------------------------------ */
@@ -125,44 +130,44 @@
   --space-10: 40px;
 
   /* --- Elevation ------------------------------------------------------- */
-  --shadow-raised: 0 10px 30px -12px rgba(122, 10, 25, 0.25);
+  --shadow-raised: 0 18px 40px -22px rgba(35, 40, 32, 0.35);
 
-  /* --- Cherry ramp (numeric steps used by dark bands) ------------------ */
-  --brand-50: #fff1f2;
-  --brand-100: #ffe1e4;
-  --brand-200: #ffc7cd;
-  --brand-300: #ff9ca7;
-  --brand-400: #ff6274;
-  --brand-500: #f52f45;
-  --brand-600: #d6001c;
-  --brand-700: #b30018;
-  --brand-800: #940518;
-  --brand-900: #7a0a19;
-  --brand-950: #45020a;
+  /* --- Sage ramp (numeric steps used by dark bands) -------------------- */
+  --brand-50: #f4f6f0;
+  --brand-100: #e7ecdf;
+  --brand-200: #d0dbc0;
+  --brand-300: #b2c39a;
+  --brand-400: #94aa77;
+  --brand-500: #79915c;
+  --brand-600: #5f7547;
+  --brand-700: #4a5e37;
+  --brand-800: #3a4a2b;
+  --brand-900: #2c3822;
+  --brand-950: #1b2315;
 
   /* --- Admin neutrals and success (remap Tailwind slate / emerald) ----- */
-  --slate-50: #fbf8f6;
-  --slate-100: #f6f1ee;
-  --slate-200: #ebe3df;
-  --slate-300: #d9cdc8;
-  --slate-400: #a8999a;
-  --slate-500: #7d6f71;
-  --slate-600: #5d5153;
-  --slate-700: #463c3e;
-  --slate-800: #2e2627;
-  --slate-900: #1e1a1b;
-  --slate-950: #120f10;
-  --emerald-50: #f3faea;
-  --emerald-100: #e3f3cf;
-  --emerald-200: #c8e7a2;
-  --emerald-300: #a6d66d;
-  --emerald-400: #85c23b;
-  --emerald-500: #64a70b;
-  --emerald-600: #4f8a08;
-  --emerald-700: #3d6b05;
-  --emerald-800: #325607;
-  --emerald-900: #2b490a;
-  --emerald-950: #142803;
+  --slate-50: #f9f8f5;
+  --slate-100: #f3f1ec;
+  --slate-200: #e6e2da;
+  --slate-300: #d1ccc1;
+  --slate-400: #a19c91;
+  --slate-500: #767268;
+  --slate-600: #5a574f;
+  --slate-700: #44423b;
+  --slate-800: #2e2d28;
+  --slate-900: #232820;
+  --slate-950: #141612;
+  --emerald-50: #f4f6f0;
+  --emerald-100: #e7ecdf;
+  --emerald-200: #d0dbc0;
+  --emerald-300: #b2c39a;
+  --emerald-400: #94aa77;
+  --emerald-500: #79915c;
+  --emerald-600: #5f7547;
+  --emerald-700: #4a5e37;
+  --emerald-800: #3a4a2b;
+  --emerald-900: #2c3822;
+  --emerald-950: #1b2315;
 }
 
 @layer base {
@@ -171,7 +176,7 @@
   }
 
   body {
-    @apply bg-brand-surface font-body text-brand-ink antialiased;
+    @apply bg-brand-ivory font-body text-brand-ink antialiased;
     /* Defensive: a single mis-sized child should never make the whole page
        scroll sideways on a phone. Wide content still scrolls in its own
        overflow-x container. */
@@ -188,9 +193,8 @@
 
   h1, h2, h3, h4, h5, h6 {
     @apply font-heading font-semibold text-brand-ink;
-    /* Fraunces at its softest, with the playful "wonky" alternates on. */
-    font-variation-settings: "SOFT" 100, "WONK" 1;
-    letter-spacing: -0.01em;
+    font-weight: 500;
+    letter-spacing: -0.005em;
   }
 
   ::selection {
@@ -237,8 +241,7 @@
 
   /* Storefront section heading: large, light, left-aligned. */
   .section-title {
-    @apply font-heading text-2xl font-semibold text-brand-ink sm:text-[34px] sm:leading-[1.1];
-    font-variation-settings: "SOFT" 100, "WONK" 1;
+    @apply font-heading text-[30px] font-medium leading-[1.08] text-brand-ink sm:text-[44px] sm:leading-[1.04];
   }
 
   /* Width and gutters shared by every storefront band. */
@@ -282,7 +285,7 @@
 
   /* Uppercase micro-label above a heading, used across the storefront. */
   .eyebrow {
-    @apply text-xs font-extrabold uppercase tracking-[0.16em] text-brand-primary;
+    @apply text-[11px] font-medium uppercase tracking-[0.24em] text-brand-primary;
   }
 
   /* The rating chip that sits on a product image. */

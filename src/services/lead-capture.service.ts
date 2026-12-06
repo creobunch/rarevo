@@ -43,7 +43,7 @@ const optionalText = (max: number) =>
     .transform((value) => value || null);
 
 export const enquirySchema = z.object({
-  type: z.enum(["contact", "product_request", "stock", "wholesale"]),
+  type: z.enum(["contact", "product_request", "stock", "wholesale", "visit", "membership"]),
   name: z.string().trim().min(1, "Enter your name").max(120),
   email: emailSchema,
   phone: optionalText(40),
@@ -52,6 +52,23 @@ export const enquirySchema = z.object({
   productName: optionalText(255),
   quantity: z.coerce.number().int().min(1).max(100000).optional().nullable(),
   message: optionalText(4000),
+  /** Private showroom visit: preferred day (YYYY-MM-DD, today or later) and time slot. */
+  visitDate: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/, "Choose a date")
+    .optional()
+    .nullable()
+    .transform((value) => value || null),
+  visitTime: optionalText(40),
+}).superRefine((data, ctx) => {
+  if (data.type !== "visit") return;
+  if (!data.visitDate) {
+    ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["visitDate"], message: "Choose a date for your visit" });
+    return;
+  }
+  const today = new Date().toISOString().slice(0, 10);
+  if (data.visitDate < today) ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["visitDate"], message: "Choose a date from today onwards" });
+  if (!data.phone) ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["phone"], message: "Enter a phone number so we can confirm your visit" });
 });
 
 const ENQUIRY_LABEL: Record<EnquiryType, string> = {
@@ -59,6 +76,8 @@ const ENQUIRY_LABEL: Record<EnquiryType, string> = {
   product_request: "Product request",
   stock: "Out-of-stock enquiry",
   wholesale: "Wholesale enquiry",
+  visit: "Private showroom visit request",
+  membership: "VIP membership request",
 };
 
 export class LeadCaptureService {
@@ -140,6 +159,8 @@ export class LeadCaptureService {
       product_name: productName,
       quantity: data.quantity ?? null,
       message: data.message,
+      visit_date: data.type === "visit" ? data.visitDate : null,
+      visit_time: data.type === "visit" ? data.visitTime : null,
     });
 
     const contact = getStoreContact();
@@ -153,6 +174,8 @@ export class LeadCaptureService {
       ["Product", productName],
       ["Product page", productSlug ? absoluteUrl(`/products/${productSlug}`) : null],
       ["Quantity", data.quantity],
+      ["Preferred visit date", data.type === "visit" ? data.visitDate : null],
+      ["Preferred time", data.type === "visit" ? data.visitTime : null],
       ["Message", data.message],
     ];
     try {

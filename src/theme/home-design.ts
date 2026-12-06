@@ -4,7 +4,7 @@
  * Every picture is a "frame": the image plus where it is centred (focus, in
  * % of the image) and how far it is zoomed in. Hero text blocks carry their
  * own position (in % of the banner), so the merchant can drag them clear of
- * the photo's subject. Defaults are the hand-built content in kids.content.ts;
+ * the photo's subject. Defaults are the hand-built content in rarevo.content.ts;
  * a store that never opens the designer looks exactly as it did.
  *
  * Shared by the storefront, the admin canvas and the API (validation), so it
@@ -12,7 +12,7 @@
  */
 import { z } from "zod";
 import type React from "react";
-import { kidsHome } from "./kids.content";
+import { rarevoHome } from "./rarevo.content";
 import type { HeroSlide } from "./theme.config";
 
 export interface ImageFrame {
@@ -95,35 +95,35 @@ export function heroSlidesToDesign(slides: HeroSlide[]): DesignSlide[] {
 export function defaultHomeDesign(): HomeDesign {
   return {
     version: 1,
-    slides: heroSlidesToDesign(kidsHome.slides),
-    ticker: [...kidsHome.ticker],
+    slides: heroSlidesToDesign(rarevoHome.slides),
+    ticker: [...rarevoHome.ticker],
     banner: {
       enabled: true,
-      eyebrow: kidsHome.banner.eyebrow,
-      title: kidsHome.banner.title,
-      body: kidsHome.banner.body,
-      ctaLabel: kidsHome.banner.cta.label,
-      href: kidsHome.banner.cta.href,
-      alt: kidsHome.banner.image.alt,
-      desktop: frame(kidsHome.banner.image.desktop),
-      mobile: frame(kidsHome.banner.image.mobile),
+      eyebrow: rarevoHome.banner.eyebrow,
+      title: rarevoHome.banner.title,
+      body: rarevoHome.banner.body,
+      ctaLabel: rarevoHome.banner.cta.label,
+      href: rarevoHome.banner.cta.href,
+      alt: rarevoHome.banner.image.alt,
+      desktop: frame(rarevoHome.banner.image.desktop),
+      mobile: frame(rarevoHome.banner.image.mobile),
     },
-    split: kidsHome.split.map((card) => ({
+    split: rarevoHome.split.map((card) => ({
       eyebrow: card.eyebrow,
       title: card.title,
       cta: card.cta,
       href: card.href,
       alt: card.alt,
-      image: frame(card.image, 50, 0),
+      image: frame(card.image, 50, 50),
     })),
-    categories: kidsHome.categories.items.map((item) => ({
+    categories: rarevoHome.rooms.items.map((item) => ({
       slug: item.slug,
       label: item.label,
       note: item.note,
-      image: frame(item.image, 50, 0),
+      image: frame(item.image, 50, 60),
     })),
-    fabricImage: frame(kidsHome.fabric.image.src),
-    storyImage: frame(kidsHome.story.image.src, 50, 0),
+    fabricImage: frame(rarevoHome.craft.image.src),
+    storyImage: frame(rarevoHome.story.image.src, 50, 50),
   };
 }
 

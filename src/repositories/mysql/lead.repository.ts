@@ -88,11 +88,12 @@ export class MySqlLeadRepository implements ILeadRepository {
 
   async createEnquiry(input: NewEnquiry): Promise<void> {
     await execute(
-      `INSERT INTO enquiries (id, type, name, email, phone, company, product_id, product_name, quantity, message)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      `INSERT INTO enquiries (id, type, name, email, phone, company, product_id, product_name, quantity, message, visit_date, visit_time)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       [
         newId(), input.type, input.name, input.email, input.phone ?? null, input.company ?? null,
         input.product_id ?? null, input.product_name ?? null, input.quantity ?? null, input.message ?? null,
+        input.visit_date ?? null, input.visit_time ?? null,
       ]
     );
   }

@@ -22,6 +22,10 @@ export interface EnquiryFormProps {
   successText?: string;
   /** Pre-fill, e.g. from a search that found nothing. */
   defaultProductName?: string;
+  defaultMessage?: string;
+  /** Pre-fill for a signed-in customer. */
+  defaultName?: string;
+  defaultEmail?: string;
 }
 
 const textareaClass =
@@ -43,8 +47,11 @@ export function EnquiryForm({
   messagePlaceholder = "How can we help?",
   submitLabel = "Send message",
   successTitle = "Message sent",
-  successText = "Thank you. Our team will get back to you within one working day.",
+  successText = "Thank you. Our team will get back to you soon.",
   defaultProductName = "",
+  defaultMessage,
+  defaultName,
+  defaultEmail,
 }: EnquiryFormProps) {
   const [status, setStatus] = useState<"idle" | "saving" | "done">("idle");
   const [error, setError] = useState("");
@@ -115,7 +122,7 @@ export function EnquiryForm({
         />
       )}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <Input id={id("name")} name="name" label="Your name" autoComplete="name" required maxLength={120} />
+        <Input id={id("name")} name="name" label="Your name" autoComplete="name" required maxLength={120} defaultValue={defaultName} />
         <Input
           id={id("email")}
           name="email"
@@ -125,6 +132,7 @@ export function EnquiryForm({
           inputMode="email"
           required
           maxLength={254}
+          defaultValue={defaultEmail}
         />
         <Input
           id={id("phone")}
@@ -150,6 +158,7 @@ export function EnquiryForm({
           rows={4}
           maxLength={4000}
           required={type === "contact" || type === "wholesale"}
+          defaultValue={defaultMessage}
           placeholder={messagePlaceholder}
           className={textareaClass}
         />

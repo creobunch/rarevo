@@ -18,6 +18,16 @@ import { connect, root } from "./lib/mysql-env.mjs";
 
 const migrationsDir = join(root, "db", "migrations");
 
+// `--if-enabled` runs from the build (npm "prebuild"): it migrates only when
+// the deployment opts in with AUTO_MIGRATE=true and uses MySQL, so a local or
+// CI build without a database is never blocked by this step.
+if (process.argv.includes("--if-enabled")) {
+  if (process.env.AUTO_MIGRATE !== "true" || (process.env.DB_PROVIDER || "").toLowerCase() !== "mysql") {
+    console.log("Skipping database migrations (set AUTO_MIGRATE=true and DB_PROVIDER=mysql to run them on build).");
+    process.exit(0);
+  }
+}
+
 const conn = await connect({ multipleStatements: true });
 try {
   await conn.query(`CREATE TABLE IF NOT EXISTS schema_migrations (

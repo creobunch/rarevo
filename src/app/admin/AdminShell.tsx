@@ -25,6 +25,7 @@ import {
   Mail,
   UserCog,
   LogOut,
+  Crown,
 } from "lucide-react";
 
 export function AdminShell({ children }: { children: React.ReactNode }) {
@@ -55,7 +56,8 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
     { name: "Abandoned Checkouts", href: "/admin/abandoned-checkouts", icon: ShoppingBag },
     { name: "Coupons", href: "/admin/coupons", icon: Tag },
     { name: "Reviews", href: "/admin/reviews", icon: MessageSquare },
-    { name: "Enquiries", href: "/admin/enquiries", icon: Inbox },
+    { name: "Enquiries & Visits", href: "/admin/enquiries", icon: Inbox },
+    { name: "VIP Members", href: "/admin/members", icon: Crown },
     { name: "Newsletter", href: "/admin/newsletter", icon: Mail },
     { name: "Homepage Designer", href: "/admin/homepage/designer", icon: Palette },
     { name: "Media Library", href: "/admin/media", icon: ImageIcon },
@@ -70,7 +72,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
       <div className="lg:hidden flex items-center justify-between bg-slate-900 text-white px-4 py-3 border-b border-slate-800">
         <div className="flex items-center gap-2 font-bold font-heading text-lg">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/little-cherries-mark-on-dark.svg" alt="" aria-hidden="true" className="h-6 w-6 flex-shrink-0" />
+          <img src="/brand/rarevo-mark-on-dark.svg" alt="" aria-hidden="true" className="h-6 w-6 flex-shrink-0" />
           <span className="truncate">{theme.brand.name}</span>
         </div>
         <button

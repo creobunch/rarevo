@@ -62,6 +62,9 @@ export function getPool(): Pool {
         if (field.type === "DATETIME" || field.type === "TIMESTAMP") {
           return datetimeToIso(field.string());
         }
+        // A calendar day stays "YYYY-MM-DD": as a JS Date it would shift with
+        // the server's time zone.
+        if (field.type === "DATE") return field.string();
         return next();
       },
     });

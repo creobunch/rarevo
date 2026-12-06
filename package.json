@@ -5,6 +5,7 @@
   "description": "Production-ready, modular, multi-client reusable e-commerce engine",
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node scripts/db-migrate-mysql.mjs --if-enabled",
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",

@@ -81,6 +81,32 @@ export class SupabaseUserRepository extends SupabaseRepository implements IUserR
     return (data as User) || null;
   }
 
+  async listCustomers(filter: { search?: string; vipOnly?: boolean; limit?: number } = {}): Promise<User[]> {
+    let request = this.serviceClient("admin-authorised")
+      .from("users")
+      .select("*")
+      .order("is_vip", { ascending: false })
+      .order("created_at", { ascending: false })
+      .limit(Math.min(filter.limit ?? 200, 500));
+    if (filter.vipOnly) request = request.eq("is_vip", true);
+    if (filter.search?.trim()) {
+      const term = filter.search.trim().replace(/[%_,()]/g, " ");
+      request = request.or(`email.ilike.%${term}%,name.ilike.%${term}%,phone.ilike.%${term}%`);
+    }
+    const { data, error } = await request;
+    if (error) throw new Error(`Failed to list customers: ${error.message}`);
+    return (data || []) as User[];
+  }
+
+  async setVip(userId: string, isVip: boolean): Promise<boolean> {
+    const { data, error } = await this.serviceClient("admin-authorised")
+      .from("users")
+      .update({ is_vip: isVip, updated_at: new Date().toISOString() })
+      .eq("id", userId)
+      .select("id");
+    return !error && (data?.length ?? 0) > 0;
+  }
+
   // Role changes are privileged by definition and must never be reachable
   // through a customer session.
   async updateRole(userId: string, role: UserRole): Promise<void> {

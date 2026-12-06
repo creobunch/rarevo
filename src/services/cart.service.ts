@@ -1,4 +1,5 @@
 import { RepositoryFactory } from "@/repositories/repository.factory";
+import { isMembersOnly, isVipMember } from "@/lib/commerce/members";
 import { getDefaultCurrency } from "@/lib/config/store.config";
 import { CartCalculationResult } from "@/types/commerce";
 import { CouponService } from "./coupon.service";
@@ -40,6 +41,15 @@ export class CartService {
     const shippableLines: Array<{ requires_shipping?: boolean | null }> = [];
 
     const productRepo = RepositoryFactory.getProductRepository();
+    // Resolved at most once, and only if the cart holds a members' piece.
+    let memberAccess: boolean | undefined;
+    const canBuyMembersOnly = async () => {
+      if (memberAccess === undefined) {
+        const user = userId ? await RepositoryFactory.getUserRepository().findByIdAsService(userId) : null;
+        memberAccess = isVipMember(user);
+      }
+      return memberAccess;
+    };
 
     for (const item of items) {
       // Quantity is client supplied: coerce to a sane positive integer before
@@ -58,6 +68,12 @@ export class CartService {
       // purchasable, so status alone is no longer the visibility test.
       if (!product || !isPublished(product)) {
         validationErrors.push(`An item in your cart is no longer available`);
+        continue;
+      }
+
+      // The members' collection is visible to all but sold only to VIPs.
+      if (isMembersOnly(product) && !(await canBuyMembersOnly())) {
+        validationErrors.push(`"${product.name}" is from the members' collection. Sign in as a Rarevo VIP member to buy it.`);
         continue;
       }
 

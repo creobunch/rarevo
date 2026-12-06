@@ -16,7 +16,7 @@ import {
   Youtube,
 } from "lucide-react";
 import { useTheme } from "@/theme/ThemeProvider";
-import { CottonIcon, DeliveryIcon, IconBadge, SecureIcon, SizeIcon } from "@/components/storefront/kids/PremiumIcons";
+import { CalendarCheck, Crown, Gem, Lock } from "lucide-react";
 import { useConsent } from "@/features/consent/ConsentContext";
 import { NewsletterSignup } from "@/components/storefront/NewsletterSignup";
 import { getStoreContact, whatsappHref } from "@/lib/seo/site";
@@ -34,17 +34,19 @@ const HELP_LINKS = [
 
 const COMPANY_LINKS = [
   { label: "Our story", href: "/about" },
-  { label: "Size guide", href: "/size-guide" },
+  { label: "Book a private visit", href: "/visit" },
+  { label: "Members' lounge", href: "/members" },
+  { label: "Furniture care guide", href: "/care-guide" },
   { label: "Terms & conditions", href: "/terms" },
   { label: "Privacy policy", href: "/privacy-policy" },
 ];
 
 /** Promises every store on this template keeps: each links to the page that backs it. */
 const PROMISES = [
-  { icon: CottonIcon, title: "100% cotton", text: "Soft and breathable for little skin", href: "/about" },
-  { icon: SizeIcon, title: "Ages 2 to 8", text: "Five sizes, with a size guide", href: "/size-guide" },
-  { icon: DeliveryIcon, title: "UAE delivery", text: "Follow your order to the door", href: "/track-order" },
-  { icon: SecureIcon, title: "Secure checkout", text: "Encrypted payment, every order", href: "/refund-policy" },
+  { icon: Gem, title: "Premium pieces", text: "Chosen for craft and comfort", href: "/about" },
+  { icon: CalendarCheck, title: "Private visits", text: "Our Palakkad showroom, by appointment", href: "/visit" },
+  { icon: Crown, title: "Members' lounge", text: "The members' collection for VIPs", href: "/members" },
+  { icon: Lock, title: "Secure checkout", text: "Encrypted payment, every order", href: "/refund-policy" },
 ];
 
 /** An icon for a social profile URL, by its host. */
@@ -68,7 +70,7 @@ export function Footer({ categories = [] }: FooterProps) {
   const { theme } = useTheme();
   const { reopen } = useConsent();
 
-  const { email, salesEmail, phone, whatsapp, addressLocality: city, addressCountry: country, socialProfiles } = getStoreContact();
+  const { email, salesEmail, phone, whatsapp, addressLocality: city, addressRegion: region, socialProfiles } = getStoreContact();
 
   const trackingConfigured = Boolean(
     process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID ||
@@ -90,9 +92,9 @@ export function Footer({ categories = [] }: FooterProps) {
                 href={href}
                 className="group flex h-full items-center gap-3 rounded-brand-lg bg-brand-surface p-3.5 ring-1 ring-brand-border transition-shadow hover:shadow-lift sm:p-4"
               >
-                <IconBadge>
-                  <Icon />
-                </IconBadge>
+                <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-brand-tint text-brand-primary">
+                  <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
+                </span>
                 <span>
                   <span className="block text-sm font-semibold text-brand-ink">{title}</span>
                   <span className="hidden text-xs text-brand-muted-ink sm:block">{text}</span>
@@ -103,17 +105,17 @@ export function Footer({ categories = [] }: FooterProps) {
         </ul>
       </div>
 
-      <div className="relative isolate overflow-hidden rounded-t-[40px] bg-brand-ink">
+      <div className="relative isolate overflow-hidden rounded-t-[32px] bg-brand-900">
         <span aria-hidden="true" className="absolute -left-32 -top-40 -z-10 h-96 w-96 rounded-full border border-white/10" />
-        <span aria-hidden="true" className="absolute -right-24 top-20 -z-10 h-72 w-72 rounded-full bg-brand-primary/25 blur-3xl" />
+        <span aria-hidden="true" className="absolute -right-24 top-20 -z-10 h-72 w-72 rounded-full bg-brand-500/20 blur-3xl" />
 
         <div className="store-container pt-10 lg:pt-14">
           {/* Newsletter card. */}
           <div className="grid items-center gap-5 rounded-brand-lg bg-white/[0.06] p-6 ring-1 ring-white/10 backdrop-blur sm:p-8 lg:grid-cols-[1fr_minmax(0,460px)] lg:gap-10">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-coral">Join the Little Cherries club</p>
-              <h3 className="mt-1.5 text-2xl font-semibold leading-tight text-white sm:text-3xl">New prints and offers, first</h3>
-              <p className="mt-1.5 text-sm text-white/70">One email when a new collection lands. Unsubscribe any time.</p>
+              <p className="text-xs font-medium uppercase tracking-[0.2em] text-brand-coral">The Rarevo letter</p>
+              <h3 className="mt-1.5 text-[28px] font-medium leading-tight text-white sm:text-4xl">New pieces, first</h3>
+              <p className="mt-1.5 text-sm text-white/70">One email when new pieces arrive in the showroom. Unsubscribe any time.</p>
             </div>
             <NewsletterSignup source="footer" />
           </div>
@@ -124,7 +126,7 @@ export function Footer({ categories = [] }: FooterProps) {
               <Link href="/" aria-label={`${theme.brand.name} home`} className="inline-block">
                 {theme.brand.logoOnDarkUrl ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={theme.brand.logoOnDarkUrl} alt={theme.brand.name} width={190} height={106} className="h-20 w-auto" />
+                  <img src={theme.brand.logoOnDarkUrl} alt={theme.brand.name} width={150} height={108} className="h-24 w-auto" />
                 ) : (
                   <span className="font-wordmark text-3xl font-semibold">{theme.brand.name}</span>
                 )}
@@ -154,7 +156,7 @@ export function Footer({ categories = [] }: FooterProps) {
               </address>
               {salesEmail && salesEmail !== email && (
                 <p className="text-sm text-white/70">
-                  Wholesale and bulk orders:{" "}
+                  Projects and bulk orders:{" "}
                   <a href={`mailto:${salesEmail}`} className="text-white underline-offset-2 hover:underline">
                     {salesEmail}
                   </a>
@@ -163,7 +165,7 @@ export function Footer({ categories = [] }: FooterProps) {
               {city && (
                 <p className="flex items-center gap-1.5 text-sm text-white/70">
                   <MapPin className="h-4 w-4" aria-hidden="true" />
-                  {[city, country].filter(Boolean).join(", ")}
+                  {[city, region].filter(Boolean).join(", ")}
                 </p>
               )}
               {socialProfiles.length > 0 && (
@@ -238,7 +240,7 @@ export function Footer({ categories = [] }: FooterProps) {
         {/* The store's name as a watermark across the foot. */}
         <p
           aria-hidden="true"
-          className="pointer-events-none select-none whitespace-nowrap text-center font-wordmark text-[13vw] font-semibold leading-[0.8] text-white/[0.05] lg:text-[11rem]"
+          className="pointer-events-none select-none whitespace-nowrap text-center font-wordmark text-[16vw] font-medium lowercase leading-[0.8] text-white/[0.05] lg:text-[13rem]"
         >
           {theme.brand.name}
         </p>
@@ -256,12 +258,12 @@ export function Footer({ categories = [] }: FooterProps) {
               <span>
                 Site by{" "}
                 <a
-                  href="https://webbranding.ae"
+                  href="https://creobunch.com"
                   target="_blank"
                   rel="noopener"
-                  className="text-white underline underline-offset-2 transition-colors hover:text-[#a855f7]"
+                  className="text-white underline underline-offset-2 transition-colors hover:text-brand-coral"
                 >
-                  Web Branding
+                  Creobunch
                 </a>
               </span>
             </p>
