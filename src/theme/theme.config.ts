@@ -418,7 +418,7 @@ export const defaultThemeConfig: ThemeConfig = {
       subtitle: "Furniture from our Palakkad showroom, delivered to your home.",
       ctaText: "Explore the collection",
       href: "/products",
-      image: "/brand/hero/corner-sage-desktop.webp",
+      image: "/brand/hero/corner-banner-desktop.webp",
       imageAlt: "A Rarevo living room",
     },
     ticker: [

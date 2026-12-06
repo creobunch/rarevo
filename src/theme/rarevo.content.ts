@@ -15,17 +15,16 @@ import type { HeroSlide } from "@/theme/theme.config";
 export type Tint = "blush" | "peach" | "butter" | "mint" | "sky" | "lilac";
 
 const slide = (
-  key: "corner" | "recliners" | "sets",
+  key: "corner" | "chairs" | "recliners" | "sets",
   copy: { label: string; href: string; ctaText: string; eyebrow: string; title: string; subtitle: string; highlights: string[] }
 ): HeroSlide => ({
-  tone: "light",
   label: copy.label,
   href: copy.href,
   ctaText: copy.ctaText,
   copy: { eyebrow: copy.eyebrow, title: copy.title, subtitle: copy.subtitle, highlights: copy.highlights },
   artwork: {
-    desktop: { src: `/brand/hero/${key}-sage-desktop.webp`, width: 1672, height: 790, cta: { left: "6%", top: "50%" } },
-    mobile: { src: `/brand/hero/${key}-sage-mobile.webp`, width: 1024, height: 1365, cta: { left: "50%", top: "30%" } },
+    desktop: { src: `/brand/hero/${key}-banner-desktop.webp`, width: 1672, height: 790, cta: { left: "4%", top: "50%" } },
+    mobile: { src: `/brand/hero/${key}-banner-mobile.webp`, width: 1024, height: 1365, cta: { left: "50%", top: "30%" } },
   },
 });
 
@@ -39,10 +38,19 @@ export const rarevoHome = {
       label: "Corner sofas",
       href: "/categories/corner-sofas",
       ctaText: "Explore corner sofas",
-      eyebrow: "The Rarevo collection",
+      eyebrow: "Corner sofas",
       title: "Rare pieces, made to stay",
-      subtitle: "Corner sofas on wood and plywood frames, with high-density foam and pocket-spring seating.",
+      subtitle: "L-shaped sofas on wood and plywood frames, with high-density foam and pocket-spring seating.",
       highlights: ["Premium furniture", "From our Palakkad showroom"],
+    }),
+    slide("chairs", {
+      label: "Accent chairs",
+      href: "/categories/accent-chairs",
+      ctaText: "Explore accent chairs",
+      eyebrow: "Accent chairs",
+      title: "A chair worth the corner",
+      subtitle: "Wing, shell and lounge chairs in rich, high-quality fabrics.",
+      highlights: ["Statement colours", "See them in our showroom"],
     }),
     slide("recliners", {
       label: "Recliners",
@@ -51,7 +59,7 @@ export const rarevoHome = {
       eyebrow: "Recliners",
       title: "Sink in, stay a while",
       subtitle: "Single recliners and 3+1+1 recliner sets, made for long evenings at home.",
-      highlights: ["Single seats and sets", "See them in our showroom"],
+      highlights: ["Single seats and sets", "Book a private visit"],
     }),
     slide("sets", {
       label: "Sofa sets",
@@ -59,7 +67,7 @@ export const rarevoHome = {
       ctaText: "Explore sofa sets",
       eyebrow: "Sofa sets",
       title: "The whole room, together",
-      subtitle: "3+1+1, 3+2 and 2+2 sets, from carved wood classics to clean modern lines.",
+      subtitle: "3+1+1, 3+2 and 2+2 sets, from carved wood classics to cane and walnut.",
       highlights: ["Made to match", "Book a private visit"],
     }),
   ] as HeroSlide[],
