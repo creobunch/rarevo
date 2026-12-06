@@ -5,6 +5,8 @@ import { ArrowRight, Armchair, CalendarCheck, Crown, Gem, MessageCircle, Plus, S
 import { defaultHomeDesign, frameStyle, type HomeDesign } from "@/theme/home-design";
 import { rarevoHome, type Tint } from "@/theme/rarevo.content";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { WhatsAppIcon } from "@/components/storefront/WhatsAppIcon";
+import { getStoreContact, whatsappHref } from "@/lib/seo/site";
 import { faqJsonLd } from "@/lib/seo/structured-data";
 
 /* -------------------------------------------------------------------------- */
@@ -234,10 +236,11 @@ export function EditorialBanner({ banner = defaultHomeDesign().banner }: { banne
 /* Craft                                                                      */
 /* -------------------------------------------------------------------------- */
 
-const CRAFT_ICONS = [Armchair, Gem, CalendarCheck, MessageCircle];
+const CRAFT_ICONS = [Armchair, Gem, MessageCircle, Sparkle];
 
 export function CraftStory({ image = defaultHomeDesign().fabricImage }: { image?: HomeDesign["fabricImage"] }) {
   const { craft } = rarevoHome;
+  const { whatsapp } = getStoreContact();
   return (
     <section className="py-12 sm:py-20" aria-labelledby="craft-story">
       <div className="relative isolate overflow-hidden rounded-brand-xl bg-candy-mint px-5 py-10 sm:px-10 sm:py-14 lg:px-14 lg:py-16">
@@ -268,11 +271,11 @@ export function CraftStory({ image = defaultHomeDesign().fabricImage }: { image?
             </div>
             <div className="absolute right-3 top-8 flex items-center gap-2.5 rounded-full bg-white/95 py-2 pl-2 pr-4 shadow-lift ring-1 ring-brand-border backdrop-blur sm:right-6">
               <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-primary text-white">
-                <CalendarCheck className="h-4 w-4" aria-hidden="true" />
+                <Gem className="h-4 w-4" aria-hidden="true" />
               </span>
               <span className="leading-tight">
-                <span className="block text-[13px] font-semibold text-brand-ink">See it in person</span>
-                <span className="block text-[11px] text-brand-muted-ink">Palakkad showroom</span>
+                <span className="block text-[13px] font-semibold text-brand-ink">Premium furniture</span>
+                <span className="block text-[11px] text-brand-muted-ink">From Palakkad</span>
               </span>
             </div>
           </div>
@@ -306,9 +309,16 @@ export function CraftStory({ image = defaultHomeDesign().fabricImage }: { image?
               })}
             </ol>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/visit" className="btn-pill-dark gap-2 px-6 py-3.5">
-                <CalendarCheck className="h-4 w-4" aria-hidden="true" /> Book a private visit
-              </Link>
+              {whatsapp && (
+                <a
+                  href={whatsappHref(whatsapp, "Hi Rarevo, I'd like to know more about your furniture.")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-pill-dark gap-2 px-6 py-3.5"
+                >
+                  <WhatsAppIcon className="h-4 w-4" /> Chat on WhatsApp
+                </a>
+              )}
               <Link href="/products" className="btn-pill-light gap-2 px-6 py-3.5 ring-1 ring-brand-border">
                 Explore the collection <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>

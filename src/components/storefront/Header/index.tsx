@@ -23,6 +23,8 @@ import { useStoreFeatures } from "@/features/settings/StoreFeaturesContext";
 import { useTheme } from "@/theme/ThemeProvider";
 import { formatPrice } from "@/lib/config/store.config";
 import { SearchModal } from "../SearchModal";
+import { WhatsAppIcon } from "../WhatsAppIcon";
+import { whatsappHref } from "@/lib/seo/site";
 
 export interface MenuCategory {
   /** Matches `MenuBrand.categoryIds`. Without it the category lists no brands. */
@@ -68,6 +70,10 @@ export function Header({ categories = [] }: HeaderProps) {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const menus = useMenuState();
   const pathname = usePathname();
+  const whatsappNumber = process.env.NEXT_PUBLIC_STORE_WHATSAPP?.trim();
+  const whatsappLink = whatsappNumber
+    ? whatsappHref(whatsappNumber, "Hi Rarevo, I'd like to know more about your furniture.")
+    : "/contact";
   const isActive = (prefix: string) => pathname === prefix || (pathname ?? "").startsWith(prefix + "/");
 
   // Close the drawer on navigation, otherwise it stays open over the new page.
@@ -323,20 +329,18 @@ export function Header({ categories = [] }: HeaderProps) {
                   Search
                 </button>
               )}
-              <Link
-                href="/visit"
-                aria-label="Book a private visit"
+              <a
+                href={whatsappLink}
+                target={whatsappNumber ? "_blank" : undefined}
+                rel={whatsappNumber ? "noopener noreferrer" : undefined}
+                aria-label="Chat with Rarevo on WhatsApp"
                 className="group flex flex-col items-center gap-1 pb-0.5 text-[10.5px] font-semibold text-brand-primary"
               >
-                <span
-                  className={`-mt-7 flex h-[58px] w-[58px] items-center justify-center rounded-full bg-brand-primary text-white shadow-[0_10px_24px_-8px_rgba(99,122,75,0.9)] ring-[5px] ring-brand-ivory transition-transform duration-200 group-active:scale-95 ${
-                    isActive("/visit") ? "bg-brand-primary-hover" : ""
-                  }`}
-                >
-                  <CalendarCheck className="h-6 w-6" aria-hidden="true" />
+                <span className="-mt-7 flex h-[58px] w-[58px] items-center justify-center rounded-full bg-brand-primary text-white shadow-[0_10px_24px_-8px_rgba(99,122,75,0.9)] ring-[5px] ring-brand-ivory transition-transform duration-200 group-active:scale-95">
+                  <WhatsAppIcon className="h-7 w-7" />
                 </span>
-                Visit
-              </Link>
+                WhatsApp
+              </a>
               <button type="button" onClick={openMiniCart} aria-label={`Bag, ${totalItemCount} items`} className={tabClass(false)}>
                 <span className={tabIconClass(false)}>
                   <span className="relative">

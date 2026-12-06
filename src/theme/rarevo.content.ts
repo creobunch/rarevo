@@ -136,7 +136,7 @@ export const rarevoHome = {
     points: [
       { title: "Built to sit in", text: "Wood and plywood frames, high-density foam and pocket-spring seating." },
       { title: "Made to last", text: "Designs chosen to outlive trends, not follow them." },
-      { title: "See it in person", text: "Book a private visit and experience a piece before it comes home." },
+      { title: "Quick answers on WhatsApp", text: "Send a photo of your room and we will suggest pieces, sizes and fabrics." },
       { title: "Personal service", text: "Help choosing sizes, finishes and fabrics, from first look to delivery." },
     ],
   },
