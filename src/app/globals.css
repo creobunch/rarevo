@@ -56,32 +56,29 @@
 
 :root {
   /* --- Text ------------------------------------------------------------ */
-  --brand-ink: #1f2a1b;          /* deep forest: headings and body */
-  --brand-muted-ink: #59614f;
+  --brand-ink: #2b2e28;          /* warm charcoal: headings and body */
+  --brand-muted-ink: #5d6158;
   --brand-faint-ink: #8d9387;
 
   /* --- Logo palette ---------------------------------------------------- */
   --brand-sage: #79915c;         /* the logo colour: marks, rules, decoration */
   --brand-sage-deep: #4d6438;    /* text and fills on light grounds */
   --brand-sage-mist: #e4ead9;
-  --brand-forest: #243020;       /* deep bands, hero panel, footer */
-  --brand-brass: #b08a4f;        /* premium accent: hairlines, stars, icons */
-  --brand-brass-deep: #866636;   /* brass text on light grounds, 4.9:1 */
-  --brand-brass-light: #dcc49a;  /* brass on dark bands */
+  --brand-sage-button: #637a4b;  /* the logo green one step deeper: white text reads at 4.8:1 */
   --brand-walnut: #7a5a40;       /* timber accent */
   /* Legacy token names the shared components use. */
-  --brand-cherry: #2f4124;
+  --brand-cherry: #637a4b;
   --brand-leaf: #79915c;
   --brand-leaf-deep: #4d6438;
-  --brand-rose: #2f4124;
-  --brand-coral: #dcc49a;        /* light brass: accents on dark bands */
+  --brand-rose: #637a4b;
+  --brand-coral: #eef2e6;        /* pale sage: accents on green bands */
   --brand-ivory: #fbf8f2;        /* ivory */
   --brand-tint: #edf1e6;         /* sage wash: hovers, soft highlights */
 
   /* --- Brand ----------------------------------------------------------- */
-  --brand-primary: #2f4124;
-  --brand-primary-hover: #223019;
-  --brand-secondary: #1f2a1b;
+  --brand-primary: #637a4b;
+  --brand-primary-hover: #55693f;
+  --brand-secondary: #637a4b;
   --brand-accent: #79915c;
 
   /* --- Natural tints (section and tile grounds) ------------------------ */
@@ -93,7 +90,7 @@
   --candy-lilac: #ebe7e2;        /* greige */
 
   /* --- Semantic -------------------------------------------------------- */
-  --brand-rating: #b08a4f;
+  --brand-rating: #b8862b;
   --brand-success: #3f6b3a;
   --brand-discount: #a4512b;     /* terracotta */
   --brand-urgent: #a4512b;
@@ -296,7 +293,7 @@
 
   /* Uppercase micro-label above a heading, used across the storefront. */
   .eyebrow {
-    @apply text-[11px] font-bold uppercase tracking-[0.24em] text-brand-brass-deep;
+    @apply text-[11px] font-bold uppercase tracking-[0.24em] text-brand-leaf-deep;
   }
 
   /* The rating chip that sits on a product image. */

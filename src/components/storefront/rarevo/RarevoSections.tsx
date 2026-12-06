@@ -283,7 +283,7 @@ export function CraftStory({ image = defaultHomeDesign().fabricImage }: { image?
 export function StoryBand({ image = defaultHomeDesign().storyImage }: { image?: HomeDesign["storyImage"] }) {
   const { story } = rarevoHome;
   return (
-    <section className="relative isolate overflow-hidden rounded-brand-xl bg-brand-900 text-white" aria-labelledby="our-story">
+    <section className="relative isolate overflow-hidden rounded-brand-xl bg-brand-500 text-white" aria-labelledby="our-story">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src="/brand/rarevo-mark-on-dark.svg"

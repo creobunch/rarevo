@@ -24,8 +24,8 @@ const slide = (
   ctaText: copy.ctaText,
   copy: { eyebrow: copy.eyebrow, title: copy.title, subtitle: copy.subtitle, highlights: copy.highlights },
   artwork: {
-    desktop: { src: `/brand/hero/${key}-desktop.webp`, width: 1672, height: 790, cta: { left: "6%", top: "50%" } },
-    mobile: { src: `/brand/hero/${key}-mobile.webp`, width: 1024, height: 1365, cta: { left: "50%", top: "30%" } },
+    desktop: { src: `/brand/hero/${key}-sage-desktop.webp`, width: 1672, height: 790, cta: { left: "6%", top: "50%" } },
+    mobile: { src: `/brand/hero/${key}-sage-mobile.webp`, width: 1024, height: 1365, cta: { left: "50%", top: "30%" } },
   },
 });
 

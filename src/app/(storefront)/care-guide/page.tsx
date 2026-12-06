@@ -119,7 +119,7 @@ export default function CareGuidePage() {
               </ul>
             </section>
           ))}
-          <section className="flex flex-col justify-between rounded-brand-xl bg-brand-900 p-6 text-white sm:p-8">
+          <section className="flex flex-col justify-between rounded-brand-xl bg-brand-500 p-6 text-white sm:p-8">
             <div>
               <h2 className="font-heading text-3xl font-medium text-white">Not sure what to use?</h2>
               {FAQ.map((item) => (

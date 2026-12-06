@@ -74,7 +74,7 @@ export default function AboutPage() {
           </ul>
         </section>
 
-        <section className="grid gap-6 rounded-brand-xl bg-brand-900 p-6 text-white sm:p-12 lg:grid-cols-[1.2fr_1fr] lg:items-center" aria-label="Visit us">
+        <section className="grid gap-6 rounded-brand-xl bg-brand-500 p-6 text-white sm:p-12 lg:grid-cols-[1.2fr_1fr] lg:items-center" aria-label="Visit us">
           <div>
             <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-brand-coral">Visit us</p>
             <h2 className="mt-3 font-heading text-4xl font-medium text-white sm:text-5xl">Come and sit in it first</h2>

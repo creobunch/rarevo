@@ -198,7 +198,7 @@ export function HeroSlideCanvas({
           mobile ? "flex w-[86cqw] -translate-x-1/2 flex-col items-center text-center" : "flex w-[38cqw] -translate-y-1/2 flex-col items-start"
         } before:absolute before:-inset-[5cqw] before:-z-10 ${
           light
-            ? "before:bg-[radial-gradient(closest-side,rgb(30_26_27/0.45),transparent)]"
+            ? "before:bg-[radial-gradient(closest-side,rgb(99_122_75/0.55),transparent)]"
             : "before:bg-[radial-gradient(closest-side,rgb(255_253_249/0.7),transparent)]"
         } ${editor?.textClassName ?? ""}`}
         style={

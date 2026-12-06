@@ -50,7 +50,7 @@ export function filterLanding(query: CatalogQuery, logos: Record<string, string>
 
 /** Colourways for the drawn banner; `dark` ones take light type. */
 const TONES = [
-  { bg: "from-brand-950 via-brand-900 to-brand-700", dark: true },
+  { bg: "from-brand-600 via-brand-500 to-brand-400", dark: true },
   { bg: "from-brand-primary-hover via-brand-primary to-brand-coral", dark: true },
   { bg: "from-brand-50 via-brand-tint to-brand-100", dark: false },
   { bg: "from-brand-800 via-brand-600 to-brand-400", dark: true },
