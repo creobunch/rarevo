@@ -24,7 +24,7 @@ const slide = (
   copy: { eyebrow: copy.eyebrow, title: copy.title, subtitle: copy.subtitle, highlights: copy.highlights },
   artwork: {
     desktop: { src: `/brand/hero/${key}-banner-desktop.webp`, width: 1672, height: 790, cta: { left: "4%", top: "50%" } },
-    mobile: { src: `/brand/hero/${key}-banner-mobile.webp`, width: 1024, height: 1365, cta: { left: "50%", top: "30%" } },
+    mobile: { src: `/brand/hero/${key}-phone.webp`, width: 1024, height: 1365, cta: { left: "50%", top: "30%" } },
   },
 });
 
