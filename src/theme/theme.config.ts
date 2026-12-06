@@ -338,39 +338,38 @@ export interface ThemeConfig {
 }
 
 /**
- * Little Cherries theme.
+ * Rarevo theme: a premium furniture showroom from Palakkad, online.
  *
- * Colours come from the logo artwork (cherry red Pantone 2035 C, leaf green
- * Pantone 369 C, the warm black line) and mirror the tokens in globals.css,
- * which ThemeProvider re-applies at runtime, so the two must stay in step.
+ * Colours come from the logo (sage #79915C) and mirror the tokens in
+ * globals.css, which ThemeProvider re-applies at runtime, so the two must stay
+ * in step. Sage is decorative; the deep sage carries text and actions at AA.
  *
- * The homepage itself is composed in src/app/(storefront)/page.tsx from the
- * kids-wear sections in src/components/storefront/kids/; its copy lives in
- * src/theme/kids.content.ts. The `home` block below only feeds the shared
- * header (ticker) and the engine's optional sections, which this store leaves
- * switched off.
+ * The homepage is composed in src/app/(storefront)/page.tsx from the sections
+ * in src/components/storefront/rarevo/; its copy lives in
+ * src/theme/rarevo.content.ts. The `home` block below only feeds the shared
+ * header (ticker) and the engine's optional sections, which stay off.
  */
 export const defaultThemeConfig: ThemeConfig = {
   brand: {
-    name: process.env.NEXT_PUBLIC_STORE_NAME || "Little Cherries",
-    tagline: process.env.NEXT_PUBLIC_STORE_TAGLINE || "Premium Kids Wear",
-    logoUrl: "/brand/little-cherries-logo.svg",
-    logoOnDarkUrl: "/brand/little-cherries-logo-on-dark.svg",
-    faviconUrl: "/brand/little-cherries-mark.svg",
+    name: process.env.NEXT_PUBLIC_STORE_NAME || "Rarevo",
+    tagline: process.env.NEXT_PUBLIC_STORE_TAGLINE || "Premium Furniture",
+    logoUrl: "/brand/rarevo-logo.svg",
+    logoOnDarkUrl: "/brand/rarevo-logo-stacked-on-dark.svg",
+    faviconUrl: "/brand/rarevo-mark.svg",
   },
   colors: {
-    primary: "#d6001c",
-    secondary: "#1e1a1b",
-    accent: "#64a70b",
-    ink: "#1e1a1b",
-    mutedInk: "#6b5f61",
+    primary: "#4a5e37",
+    secondary: "#232820",
+    accent: "#79915c",
+    ink: "#232820",
+    mutedInk: "#5f665a",
     surface: "#ffffff",
-    subtle: "#fff8f3",
-    muted: "#fdf0e8",
-    border: "#f1e5df",
-    rating: "#f0a500",
-    discount: "#d6001c",
-    urgent: "#c2410c",
+    subtle: "#f7f4ee",
+    muted: "#efeae1",
+    border: "#e6e0d5",
+    rating: "#b8862b",
+    discount: "#a4512b",
+    urgent: "#a4512b",
   },
   typography: {
     fontHeading: "var(--font-display), Georgia, serif",
@@ -378,57 +377,56 @@ export const defaultThemeConfig: ThemeConfig = {
     fontWordmark: "var(--font-display), Georgia, serif",
   },
   navigation: [
-    { label: "New in", href: "/products?sort=newest" },
-    { label: "Shop by age", href: "/#age" },
+    { label: "Members", href: "/members" },
+    { label: "Visit the showroom", href: "/visit" },
   ],
   topBarLinks: [
+    { label: "Book a private visit", href: "/visit" },
+    { label: "Members' lounge", href: "/members" },
     { label: "Track order", href: "/track-order" },
-    { label: "Size guide", href: "/size-guide" },
-    { label: "Our story", href: "/about" },
     { label: "Contact", href: "/contact" },
   ],
   search: {
-    placeholder: "Search dresses, co-ord sets, polo sets...",
-    suggestions: ["Dress", "Co-ord set", "Polo set", "Cargo set", "Dino", "T-shirt"],
+    placeholder: "Search sofas, beds, dining tables...",
+    suggestions: ["Sofa", "Armchair", "Bed", "Dining table", "Teak", "Desk"],
   },
   brandLogos: {},
   catalog: {
     banners: [
-      { match: { category: "girls" }, eyebrow: "For little girls", title: "Twirl-ready dresses", subtitle: "Soft 100% cotton frocks with bows, prints and pockets of joy" },
-      { match: { category: "dresses" }, eyebrow: "Girls' dresses", title: "Made for twirling", subtitle: "Breathable cotton frocks in prints they will want to wear every day" },
-      { match: { category: "boys" }, eyebrow: "For little boys", title: "Ready for every adventure", subtitle: "Tees, polo sets and cargo sets in soft, breathable cotton" },
-      { match: { category: "t-shirts" }, eyebrow: "Boys' T-shirts", title: "Tees with a story", subtitle: "Bright, characterful prints on 100% cotton" },
-      { match: { category: "polo-sets" }, eyebrow: "Polo & cargo shorts", title: "Smart, easy sets", subtitle: "A polo and matching cargo shorts, coordinated for you" },
-      { match: { category: "cargo-sets" }, eyebrow: "Full-sleeve tee & cargo pants", title: "Cosy cargo sets", subtitle: "Two-piece sets for play days, outings and everything between" },
-      { match: { category: "unisex" }, eyebrow: "For every little one", title: "Made to be shared", subtitle: "Co-ord sets that suit girls and boys alike" },
-      { match: { category: "co-ord-sets" }, eyebrow: "Unisex co-ord sets", title: "Matching from top to toe", subtitle: "All-over prints, drop shoulders and shorts in soft cotton" },
-      { match: { sort: "newest" }, eyebrow: "Just landed", title: "New in", subtitle: "The latest Little Cherries pieces" },
-      { match: {}, eyebrow: "Premium kids wear, ages 2 to 8", title: "Comfort that looks this cute", subtitle: "100% cotton outfits, delivered across the UAE" },
+      { match: { category: "living-room" }, eyebrow: "Living room", title: "Rooms made for gathering", subtitle: "Sofas, lounge chairs and tables chosen to be lived with for years" },
+      { match: { category: "sofas" }, eyebrow: "Sofas", title: "Sit down, stay longer", subtitle: "Deep seats, honest frames and upholstery that ages well" },
+      { match: { category: "armchairs" }, eyebrow: "Armchairs", title: "A chair for every corner", subtitle: "Lounge, swivel and easy chairs with a quiet presence" },
+      { match: { category: "bedroom" }, eyebrow: "Bedroom", title: "Calm, restful bedrooms", subtitle: "Beds, bedside tables and wardrobes in solid timber and soft upholstery" },
+      { match: { category: "dining" }, eyebrow: "Dining", title: "Tables worth gathering around", subtitle: "Dining tables, chairs and sideboards for long meals and longer conversations" },
+      { match: { category: "workspace" }, eyebrow: "Workspace", title: "A study that works beautifully", subtitle: "Desks, chairs and bookcases for focused, comfortable hours" },
+      { match: { category: "decor-lighting" }, eyebrow: "Decor & lighting", title: "The finishing touches", subtitle: "Lamps and mirrors that complete a room" },
+      { match: { sort: "newest" }, eyebrow: "Just arrived", title: "New in the showroom", subtitle: "The latest pieces to reach Rarevo" },
+      { match: {}, eyebrow: "Premium furniture", title: "Rare pieces, made to last", subtitle: "Furniture from our Palakkad showroom, delivered to your home" },
     ],
   },
   home: {
     hero: {
-      eyebrow: "Premium kids wear",
-      title: "Where comfort meets cute",
-      subtitle: "Soft, breathable 100% cotton outfits for ages 2 to 8.",
-      ctaText: "Shop the collection",
+      eyebrow: "Premium furniture",
+      title: "Rare pieces, made to last",
+      subtitle: "Furniture from our Palakkad showroom, delivered to your home.",
+      ctaText: "Explore the collection",
       href: "/products",
-      image: "/brand/hero-1.webp",
-      imageAlt: "Children wearing Little Cherries outfits",
+      image: "/brand/hero/living-desktop.webp",
+      imageAlt: "A Rarevo living room",
     },
     ticker: [
-      "100% cotton, soft on little skin",
-      "Sizes for ages 2 to 8",
-      "Delivery across the UAE",
-      "Sizing help on WhatsApp",
+      "Premium furniture from our Palakkad showroom",
+      "Private showroom visits by appointment",
+      "Members' collection for Rarevo VIPs",
+      "Secure online payment",
     ],
     duo: [
-      { title: "Girls", ctaText: "Shop girls", href: "/categories/girls", image: "/brand/girls.webp" },
-      { title: "Boys", ctaText: "Shop boys", href: "/categories/boys", image: "/brand/boys.webp" },
+      { title: "Living room", ctaText: "Shop living", href: "/categories/living-room", image: "/brand/rooms/living.webp" },
+      { title: "Bedroom", ctaText: "Shop bedroom", href: "/categories/bedroom", image: "/brand/rooms/bedroom.webp" },
     ],
   },
   styling: {
-    borderRadius: "12px",
+    borderRadius: "6px",
     productCardVariant: "luxury",
     headerSticky: true,
     announcementBar: {

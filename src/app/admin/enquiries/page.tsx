@@ -2,7 +2,7 @@
 
 import { Select } from "@/components/ui/select";
 import React, { useCallback, useEffect, useState } from "react";
-import { Inbox, Mail, Phone } from "lucide-react";
+import { CalendarDays, Inbox, Mail, Phone } from "lucide-react";
 import type { Enquiry, EnquiryStatus, EnquiryType } from "@/types/database";
 import { Badge } from "@/components/ui/badge";
 
@@ -18,6 +18,8 @@ const TYPE_LABEL: Record<EnquiryType, string> = {
   product_request: "Product request",
   stock: "Out of stock",
   wholesale: "Wholesale",
+  visit: "Showroom visit",
+  membership: "VIP membership",
 };
 
 /** Customer enquiries from the storefront forms, worked as one inbox. */
@@ -58,9 +60,9 @@ export default function AdminEnquiriesPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900">Enquiries</h1>
+        <h1 className="text-2xl font-bold text-slate-900">Enquiries &amp; Visits</h1>
         <p className="text-sm text-slate-500">
-          Contact messages, product requests, out-of-stock and wholesale enquiries from the storefront.
+          Showroom visit requests, VIP membership requests, contact messages and product enquiries from the storefront.
         </p>
       </div>
 
@@ -113,6 +115,22 @@ export default function AdminEnquiriesPage() {
                     <p className="text-sm text-slate-700">
                       {e.product_name}
                       {e.quantity ? ` · quantity ${e.quantity}` : ""}
+                    </p>
+                  )}
+                  {e.type === "visit" && e.visit_date && (
+                    <p className="inline-flex items-center gap-1.5 rounded-md bg-emerald-50 px-2 py-1 text-sm font-medium text-emerald-800">
+                      <CalendarDays className="h-3.5 w-3.5" />
+                      {new Date(`${e.visit_date}T00:00:00`).toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short", year: "numeric" })}
+                      {e.visit_time ? ` · ${e.visit_time}` : ""}
+                    </p>
+                  )}
+                  {e.type === "membership" && (
+                    <p className="text-sm text-slate-600">
+                      To grant membership, find the customer in{" "}
+                      <a href={`/admin/members?search=${encodeURIComponent(e.email)}`} className="font-medium text-emerald-700 underline">
+                        VIP Members
+                      </a>
+                      .
                     </p>
                   )}
                   {e.message && <p className="whitespace-pre-line text-sm text-slate-600">{e.message}</p>}

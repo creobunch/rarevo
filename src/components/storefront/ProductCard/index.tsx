@@ -2,7 +2,8 @@
 
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
-import { Check, Heart, ShoppingBag, Star } from "lucide-react";
+import { Check, Crown, Heart, ShoppingBag, Star } from "lucide-react";
+import { isMembersOnly } from "@/lib/commerce/members";
 import { useCart } from "@/features/cart/CartContext";
 import { useWishlist } from "@/features/wishlist/WishlistContext";
 import { useStoreFeatures } from "@/features/settings/StoreFeaturesContext";
@@ -84,6 +85,7 @@ export function ProductCard({
   const scarcity = stockSignal(product);
   const proof = salesProof(stats);
   const soldOut = product.stock_quantity === 0;
+  const membersOnly = isMembersOnly(product);
 
   const isFavorite = isInWishlist(product.id);
   // The selected colour's own photograph wins, so changing colour changes the
@@ -229,6 +231,10 @@ export function ProductCard({
             <span className="rounded-full bg-brand-surface px-3 py-1 text-2xs font-semibold uppercase tracking-wider text-brand-ink shadow-subtle">
               Sold out
             </span>
+          ) : membersOnly ? (
+            <span className="inline-flex items-center gap-1 rounded-full bg-brand-secondary px-2.5 py-1 text-2xs font-medium uppercase tracking-wider text-brand-ivory">
+              <Crown className="h-3 w-3" aria-hidden="true" /> Members
+            </span>
           ) : (
             badge && (
               <span
@@ -271,7 +277,7 @@ export function ProductCard({
 
       <div className="flex flex-1 flex-col p-3 sm:p-4">
         {/* Two lines reserved so sizes and prices line up across a row. */}
-        <h3 className="line-clamp-2 min-h-[2.5em] text-[13px] leading-snug text-brand-ink sm:text-sm">
+        <h3 className="line-clamp-2 min-h-[2.5em] font-heading text-[17px] font-medium leading-tight text-brand-ink sm:text-lg">
           <Link href={`/products/${product.slug}`} className="transition-colors hover:text-brand-primary">
             {product.name}
           </Link>
@@ -324,6 +330,14 @@ export function ProductCard({
           )}
         </div>
 
+        {membersOnly ? (
+          <Link
+            href={`/products/${product.slug}`}
+            className="mt-3 flex h-9 w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-brand-secondary px-2 text-[12px] font-medium text-brand-ink transition-colors hover:bg-brand-secondary hover:text-brand-ivory sm:h-10 sm:px-3 sm:text-[13px]"
+          >
+            <Crown className="h-4 w-4 shrink-0" aria-hidden="true" /> Members&apos; collection
+          </Link>
+        ) : (
         <button
           onClick={handleQuickAdd}
           disabled={soldOut}
@@ -341,6 +355,7 @@ export function ProductCard({
             </>
           )}
         </button>
+        )}
       </div>
     </div>
   );

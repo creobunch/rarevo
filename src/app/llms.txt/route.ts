@@ -37,7 +37,7 @@ export async function GET() {
     `${name} is an online store with ${items.length} products${brands.length ? ` from ${brands.length} brands` : ""}.`,
     families.length
       ? "Every product page lists price, availability, concentration, size and, for fragrances, the scent family and note pyramid."
-      : "Every product page lists price, availability by size, fabric and what is included.",
+      : "Every product page lists price, availability by size, materials, finish, dimensions and care.",
     "",
     "## Shop",
     link("All products", "/products"),
@@ -47,7 +47,9 @@ export async function GET() {
     ...(brands.length ? ["## Brands", brands.join(", "), ""] : []),
     "## Help",
     link("Contact us", "/contact"),
-    link("Size guide", "/size-guide", "sizes, ages and typical heights"),
+    link("Book a private showroom visit", "/visit", "visit the Palakkad showroom by appointment"),
+    link("Members' lounge", "/members", "the members' collection for Rarevo VIPs"),
+    link("Furniture care guide", "/care-guide", "caring for timber, upholstery, leather and stone"),
     link("About us", "/about"),
     link("Track an order", "/track-order"),
     link("Shipping policy", "/shipping-policy"),

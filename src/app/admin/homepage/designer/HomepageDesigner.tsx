@@ -228,17 +228,17 @@ export function HomepageDesigner() {
     { selection: { kind: "ticker" }, label: "Promise strip", hint: "Scrolling lines under the hero" },
     ...design.categories.map((tile, index) => ({
       selection: { kind: "tile", index } as Selection,
-      label: `Style tile: ${tile.label}`,
-      hint: "Shop by style",
+      label: `Room tile: ${tile.label}`,
+      hint: "Shop by room",
     })),
     ...design.split.map((card, index) => ({
       selection: { kind: "split", index } as Selection,
       label: `${card.eyebrow || "Card"}: ${card.title}`,
-      hint: "Girls / boys cards",
+      hint: "Showroom visit / members cards",
     })),
     { selection: { kind: "banner" }, label: `Wide banner: ${design.banner.title}`, hint: "Mid-page photo banner", hidden: !design.banner.enabled },
-    { selection: { kind: "fabric" }, label: "Fabric photo", hint: "Why parents choose us" },
-    { selection: { kind: "story" }, label: "Story photo", hint: "Our philosophy" },
+    { selection: { kind: "fabric" }, label: "Craft photo", hint: "Why Rarevo" },
+    { selection: { kind: "story" }, label: "Story photo", hint: "Our story" },
   ];
 
   const selectedSlide = selection.kind === "slide" ? design.slides[selection.index] : null;
@@ -825,7 +825,7 @@ function OtherInspector({
     case "fabric":
       return (
         <>
-          <p className="text-sm font-bold text-slate-900">Fabric photo</p>
+          <p className="text-sm font-bold text-slate-900">Craft photo</p>
           {frameControls(design.fabricImage, (patch, c) => update((d) => ({ ...d, fabricImage: { ...d.fabricImage, ...patch } }), c))}
           {defaults && <ResetButton onClick={() => update((d) => ({ ...d, fabricImage: defaults.fabricImage }))} />}
         </>
@@ -914,7 +914,9 @@ function LinkField({ value, links, onChange }: { value: string; links: { label: 
       { label: "Best sellers", href: "/products?sort=bestselling" },
       ...links,
       { label: "Our story", href: "/about" },
-      { label: "Size guide", href: "/size-guide" },
+      { label: "Book a private visit", href: "/visit" },
+      { label: "Members' lounge", href: "/members" },
+      { label: "Care guide", href: "/care-guide" },
       { label: "Contact", href: "/contact" },
     ],
     [links]

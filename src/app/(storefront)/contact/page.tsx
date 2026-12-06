@@ -9,7 +9,7 @@ import { EnquiryForm } from "@/components/storefront/EnquiryForm";
 
 export const metadata: Metadata = {
   title: "Contact us",
-  description: `Questions about a fragrance, an order or a delivery? Message ${getStoreDisplayName()} on WhatsApp or email and we will help.`,
+  description: `Questions about a piece, an order or a delivery? Message ${getStoreDisplayName()} on WhatsApp or email, or book a private showroom visit.`,
   alternates: { canonical: canonicalUrl("/contact") },
 };
 
@@ -33,7 +33,7 @@ export default function ContactPage() {
     channels.push({
       icon: MessageCircle,
       title: "WhatsApp",
-      body: "Fastest for sizing help or a question about your order.",
+      body: "Fastest for help choosing a piece, a size or a finish, or a question about your order.",
       href: whatsappHref(contact.whatsapp),
       label: "Chat with us",
       external: true,
@@ -51,8 +51,8 @@ export default function ContactPage() {
   if (contact.salesEmail && contact.salesEmail !== contact.email) {
     channels.push({
       icon: Building2,
-      title: "Wholesale & bulk orders",
-      body: "Retailers, corporate gifting and sourcing requests.",
+      title: "Projects & bulk orders",
+      body: "Interior designers, architects, offices and hospitality projects.",
       href: `mailto:${contact.salesEmail}`,
       label: contact.salesEmail,
     });
@@ -86,10 +86,13 @@ export default function ContactPage() {
       />
       <div className="store-container py-10 sm:py-16">
         <div className="mx-auto mb-10 max-w-xl text-center sm:mb-14">
-          <h1 className="font-heading text-3xl font-medium text-brand-ink sm:text-4xl">Contact us</h1>
+          <h1 className="font-heading text-4xl font-medium text-brand-ink sm:text-5xl">Contact us</h1>
           <p className="mt-3 text-sm text-brand-muted-ink sm:text-base">
-            Questions about a fragrance, an order or a delivery? Reach us on any channel below, or send a message and we
-            will reply within one working day.
+            Questions about a piece, an order or a delivery? Reach us on any channel below, send a message, or{" "}
+            <a href="/visit" className="font-medium text-brand-primary underline-offset-4 hover:underline">
+              book a private showroom visit
+            </a>
+            .
           </p>
         </div>
 

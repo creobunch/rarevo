@@ -4,6 +4,9 @@ import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
+  CalendarCheck,
+  Crown,
+  MessageCircle,
   ChevronDown,
   ChevronRight,
   Heart,
@@ -50,11 +53,11 @@ export interface HeaderProps {
 }
 
 /**
- * Storefront header: an ink utility bar with the store's promises, then the
- * logo, one menu per audience (Girls, Boys, Unisex, from the live category
- * tree) with style tiles and age shortcuts, and search, account, wishlist and
- * the bag on the right. Phones get a compact bar with a full-width search
- * field and a bottom tab bar.
+ * Storefront header: a deep utility bar with the showroom's promises and VIP
+ * links, then the logo, one menu per room (Living, Bedroom, Dining..., from
+ * the live category tree) with piece tiles and the showroom services, and
+ * search, account, wishlist and the bag on the right. Phones get a compact bar
+ * with a full-width search field and a bottom tab bar.
  */
 export function Header({ categories = [] }: HeaderProps) {
   const { theme } = useTheme();
@@ -95,11 +98,10 @@ export function Header({ categories = [] }: HeaderProps) {
     { label: c.name, href: `/categories/${c.slug}` },
     ...(c.subcategories ?? []).map((sub) => ({ label: sub.name, href: `/categories/${sub.slug}`, nested: true })),
   ]);
-  const extraNav = (theme.navigation ?? []).filter((link) => link.href !== "/products");
 
   const cartTotal = formatPrice(calculatedCart?.subtotal ?? 0);
   const navButtonClass =
-    "inline-flex h-10 items-center gap-1 whitespace-nowrap rounded-full px-3 xl:px-4 text-[15px] font-bold text-brand-ink transition-colors hover:bg-brand-tint hover:text-brand-primary aria-expanded:bg-brand-tint aria-expanded:text-brand-primary";
+    "inline-flex h-10 items-center gap-1 whitespace-nowrap rounded-full px-2.5 xl:px-3.5 text-[14px] font-medium text-brand-ink transition-colors hover:bg-brand-tint hover:text-brand-primary aria-expanded:bg-brand-tint aria-expanded:text-brand-primary";
   const iconButtonClass =
     "flex h-11 w-11 items-center justify-center rounded-full text-brand-ink transition-colors hover:bg-brand-tint hover:text-brand-primary";
 
@@ -112,9 +114,9 @@ export function Header({ categories = [] }: HeaderProps) {
         <img
           src={theme.brand.logoUrl}
           alt={theme.brand.name}
-          width={190}
-          height={106}
-          className="h-11 w-auto sm:h-12 lg:h-[60px]"
+          width={200}
+          height={48}
+          className="h-8 w-auto sm:h-9 lg:h-11"
         />
       ) : (
         <span className="font-wordmark text-2xl font-semibold tracking-wide text-brand-primary">
@@ -131,7 +133,7 @@ export function Header({ categories = [] }: HeaderProps) {
         <div className="store-container flex h-10 items-center justify-between gap-4 text-xs font-semibold">
           <p className="flex items-center gap-2 truncate opacity-90">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/brand/little-cherries-mark-on-dark.svg" alt="" aria-hidden="true" className="h-5 w-5" />
+            <img src="/brand/rarevo-mark-on-dark.svg" alt="" aria-hidden="true" className="h-4 w-auto" />
             {theme.home.ticker.slice(0, 3).join("  ·  ")}
           </p>
           <nav aria-label="Utility" className="flex items-center divide-x divide-brand-ivory/30">
@@ -175,15 +177,12 @@ export function Header({ categories = [] }: HeaderProps) {
                 label={category.name}
                 buttonClassName={navButtonClass}
               >
-                {(close) => <AudiencePanel category={category} onNavigate={close} />}
+                {(close) => <RoomPanel category={category} onNavigate={close} />}
               </MegaMenu>
             ))}
-            {extraNav.map((link) => (
-              <Link key={link.href} href={link.href} className={navButtonClass}>
-                {link.label}
-              </Link>
-            ))}
-            <Link href="/products" className={navButtonClass}>
+            {/* The VIP links live in the utility bar above; the main row stays
+                for the rooms, so it never crowds at laptop widths. */}
+            <Link href="/products" className={`${navButtonClass} hidden xl:inline-flex`}>
               Shop all
             </Link>
           </nav>
@@ -193,10 +192,10 @@ export function Header({ categories = [] }: HeaderProps) {
               type="button"
               onClick={() => setIsSearchOpen(true)}
               aria-label="Search for products"
-              className="flex h-11 items-center gap-2 rounded-full bg-brand-subtle px-4 text-sm font-semibold text-brand-muted-ink ring-1 ring-brand-border transition-colors hover:ring-brand-ink xl:w-56"
+              className="flex h-11 items-center gap-2 rounded-full bg-brand-subtle px-4 text-sm font-medium text-brand-muted-ink ring-1 ring-brand-border transition-colors hover:ring-brand-ink 2xl:w-52"
             >
               <Search className="h-4 w-4 flex-shrink-0 text-brand-ink" aria-hidden="true" />
-              <span className="hidden truncate xl:inline">Search styles</span>
+              <span className="hidden truncate 2xl:inline">Search furniture</span>
             </button>
             <Link href="/account" aria-label="My account" className={iconButtonClass}>
               <User className="h-5 w-5" />
@@ -211,7 +210,7 @@ export function Header({ categories = [] }: HeaderProps) {
               type="button"
               onClick={openMiniCart}
               aria-label={`Open bag, ${totalItemCount} items, ${cartTotal}`}
-              className="relative flex h-11 items-center gap-2 rounded-full bg-brand-ink pl-4 pr-5 text-sm font-extrabold text-white transition-colors hover:bg-brand-primary"
+              className="relative flex h-11 items-center gap-2 rounded-full bg-brand-ink pl-4 pr-5 text-sm font-medium text-white transition-colors hover:bg-brand-primary"
             >
               <ShoppingBag className="h-5 w-5" />
               <span>{cartTotal}</span>
@@ -250,7 +249,7 @@ export function Header({ categories = [] }: HeaderProps) {
               onClick={() => setIsSearchOpen(true)}
               className="flex h-10 w-full items-center justify-between rounded-full bg-brand-subtle px-4 text-sm font-semibold text-brand-muted-ink ring-1 ring-brand-border"
             >
-              Search dresses, sets, tees...
+              Search sofas, beds, tables...
               <Search className="h-4 w-4 text-brand-ink" aria-hidden="true" />
             </button>
           </div>
@@ -281,14 +280,17 @@ export function Header({ categories = [] }: HeaderProps) {
                 <X className="h-6 w-6" />
               </button>
             </div>
-            <DrawerGroup title="Shop" links={[...categoryLinks, { label: "Shop all", href: "/products" }]} />
+            <DrawerGroup title="Shop by room" links={[...categoryLinks, { label: "Shop all", href: "/products" }]} />
             <div className="border-b border-brand-border px-5 py-4">
-              <p className="mb-2 text-xs font-bold uppercase tracking-wider text-brand-faint-ink">Shop by age</p>
-              <AgeChips />
+              <p className="mb-3 text-xs font-medium uppercase tracking-wider text-brand-faint-ink">Rarevo VIP</p>
+              <ServiceLinks />
             </div>
             <DrawerGroup
               title="Help"
-              links={[...extraNav, ...theme.topBarLinks, { label: "My account", href: "/account" }]}
+              links={[
+                ...theme.topBarLinks.filter((link) => !["/visit", "/members"].includes(link.href)),
+                { label: "My account", href: "/account" },
+              ]}
             />
           </nav>
         </div>
@@ -334,7 +336,7 @@ export function Header({ categories = [] }: HeaderProps) {
             <TabLink href="/account" label="My account" icon={<User className="h-5 w-5" />} />
           </nav>
           {/* Keeps the last of the page clear of the fixed tab bar. */}
-          <div aria-hidden="true" className="order-last h-16 bg-brand-ink lg:hidden" />
+          <div aria-hidden="true" className="order-last h-16 bg-brand-900 lg:hidden" />
         </>
       )}
 
@@ -404,27 +406,26 @@ function DrawerGroup({
 }
 
 
-/** Age shortcuts: each is a size filter, on one audience or the whole catalogue. */
-const AGES = [
-  { value: "2-3Y", label: "2–3 yrs" },
-  { value: "3-4Y", label: "3–4 yrs" },
-  { value: "4-5Y", label: "4–5 yrs" },
-  { value: "5-6Y", label: "5–6 yrs" },
-  { value: "7-8Y", label: "7–8 yrs" },
+/** The showroom's personal services, linked from every menu. */
+const SERVICES = [
+  { icon: CalendarCheck, label: "Book a private visit", note: "See and feel a piece in our Palakkad showroom", href: "/visit" },
+  { icon: Crown, label: "The members' lounge", note: "The members' collection for Rarevo VIPs", href: "/members" },
+  { icon: MessageCircle, label: "Help choosing", note: "Sizes, finishes and fabrics, with our team", href: "/contact" },
 ];
 
-function AgeChips({ categorySlug, onNavigate }: { categorySlug?: string; onNavigate?: () => void }) {
-  const base = categorySlug ? `/categories/${categorySlug}` : "/products";
+function ServiceLinks({ onNavigate }: { onNavigate?: () => void }) {
   return (
-    <ul className="flex flex-wrap gap-2">
-      {AGES.map((age) => (
-        <li key={age.value}>
-          <Link
-            href={`${base}?size=${encodeURIComponent(age.value)}`}
-            onClick={onNavigate}
-            className="inline-flex rounded-full bg-white px-3.5 py-2 text-sm font-bold text-brand-ink ring-1 ring-brand-border transition-colors hover:bg-brand-ink hover:text-white"
-          >
-            {age.label}
+    <ul className="space-y-1">
+      {SERVICES.map(({ icon: Icon, label, note, href }) => (
+        <li key={href}>
+          <Link href={href} onClick={onNavigate} className="group flex items-start gap-3 rounded-brand p-2 -mx-2 transition-colors hover:bg-brand-tint">
+            <span className="mt-0.5 flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-white text-brand-primary ring-1 ring-brand-border">
+              <Icon className="h-4 w-4" aria-hidden="true" />
+            </span>
+            <span>
+              <span className="block text-sm font-medium text-brand-ink group-hover:text-brand-primary">{label}</span>
+              <span className="block text-xs text-brand-muted-ink">{note}</span>
+            </span>
           </Link>
         </li>
       ))}
@@ -438,33 +439,21 @@ function leaves(category: MenuCategory): MenuCategory[] {
   return children.length === 0 ? [category] : children.flatMap(leaves);
 }
 
-const TILE_GROUNDS = ["bg-candy-blush", "bg-candy-sky", "bg-candy-mint", "bg-candy-lilac", "bg-candy-butter"];
+const TILE_GROUNDS = ["bg-candy-mint", "bg-candy-blush", "bg-candy-butter", "bg-candy-sky", "bg-candy-peach"];
 
 /**
- * Each audience's feature card: a styled banner whose left side is left empty
- * for the copy. An audience without one falls back to its category photo.
+ * One room's menu (Living, Bedroom, Dining...): its kinds of piece as picture
+ * tiles, a feature card for the room that takes whatever width the tiles
+ * leave, then the showroom's personal services.
  */
-const FEATURES: Record<string, { line: string; image?: string }> = {
-  girls: { line: "Twirl-ready frocks in soft, breathable cotton", image: "/brand/menu/girls.webp" },
-  boys: { line: "Polos, cargos and tees built for play", image: "/brand/menu/boys.webp" },
-  unisex: { line: "Matching co-ords for every little one", image: "/brand/menu/unisex.webp" },
-};
-
-/**
- * One audience's menu (Girls, Boys, Unisex): its styles as picture tiles, a
- * feature card for the audience that takes whatever width the tiles leave (so
- * an audience with one style never shows an empty grid), then ages as quick
- * filters inside that audience.
- */
-function AudiencePanel({ category, onNavigate }: { category: MenuCategory; onNavigate: () => void }) {
-  const styles = (category.subcategories ?? []).flatMap(leaves);
-  const tiles = styles.length ? styles : [category];
+function RoomPanel({ category, onNavigate }: { category: MenuCategory; onNavigate: () => void }) {
+  const kinds = (category.subcategories ?? []).flatMap(leaves);
+  const tiles = kinds.length ? kinds : [category];
   const name = category.name.toLowerCase();
-  const feature = FEATURES[category.slug];
   return (
-    <div className="grid gap-6 p-6 lg:grid-cols-[auto_minmax(0,1fr)_14rem] xl:grid-cols-[auto_minmax(0,1fr)_17rem]">
+    <div className="grid gap-6 p-6 lg:grid-cols-[auto_minmax(0,1fr)_16rem] xl:grid-cols-[auto_minmax(0,1fr)_18rem]">
       <div>
-        <p className="mb-4 text-xs font-bold uppercase tracking-wider text-brand-faint-ink">Shop by style</p>
+        <p className="mb-4 text-xs font-medium uppercase tracking-wider text-brand-faint-ink">{category.name}</p>
         <ul
           className="grid gap-3"
           style={{ gridTemplateColumns: `repeat(${Math.min(tiles.length, 3)}, clamp(8rem, 11vw, 10.5rem))` }}
@@ -474,20 +463,20 @@ function AudiencePanel({ category, onNavigate }: { category: MenuCategory; onNav
               <Link
                 href={`/categories/${sub.slug}`}
                 onClick={onNavigate}
-                className={`group flex flex-col overflow-hidden rounded-brand-lg ${TILE_GROUNDS[i % TILE_GROUNDS.length]} p-2 transition-transform hover:-translate-y-0.5`}
+                className="group flex flex-col"
               >
-                <span className="relative block aspect-[4/5] overflow-hidden rounded-brand bg-white">
+                <span className={`relative block aspect-square overflow-hidden rounded-brand-lg ${TILE_GROUNDS[i % TILE_GROUNDS.length]}`}>
                   {sub.imageUrl && (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
                       src={sub.imageUrl}
                       alt=""
                       decoding="async"
-                      className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                      className="h-full w-full object-cover mix-blend-multiply transition-transform duration-500 group-hover:scale-105"
                     />
                   )}
                 </span>
-                <span className="flex items-center justify-between px-1 pb-0.5 pt-2 font-heading text-base font-semibold text-brand-ink">
+                <span className="flex items-center justify-between px-0.5 pt-2 font-heading text-lg font-medium text-brand-ink">
                   {sub.name}
                   <ChevronRight className="h-4 w-4 text-brand-faint-ink transition-transform group-hover:translate-x-0.5 group-hover:text-brand-primary" />
                 </span>
@@ -500,55 +489,30 @@ function AudiencePanel({ category, onNavigate }: { category: MenuCategory; onNav
       <Link
         href={`/categories/${category.slug}`}
         onClick={onNavigate}
-        className="group relative hidden min-h-[15rem] overflow-hidden rounded-brand-xl bg-candy-blush lg:block"
+        className="group relative hidden min-h-[15rem] overflow-hidden rounded-brand-xl bg-brand-muted lg:block"
       >
-        {(feature?.image || category.imageUrl) && (
+        {category.imageUrl && (
           // eslint-disable-next-line @next/next/no-img-element
           <img
-            src={feature?.image || category.imageUrl || ""}
+            src={category.imageUrl}
             alt=""
             decoding="async"
-            className={`absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 ${
-              feature?.image ? "object-right" : "object-[center_25%]"
-            }`}
+            className="absolute inset-0 h-full w-full object-cover object-[center_70%] transition-transform duration-700 group-hover:scale-105"
           />
         )}
-        {feature?.image ? (
-          <span className="absolute inset-y-0 left-0 flex w-[52%] flex-col justify-center p-6 text-brand-ink">
-            <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-brand-primary">The {name} edit</span>
-            <span className="mt-1.5 block font-heading text-xl font-semibold leading-tight xl:text-2xl">{feature.line}</span>
-            <span className="mt-4 inline-flex w-fit items-center gap-1 rounded-full bg-brand-ink px-4 py-2 text-sm font-extrabold text-white transition-colors group-hover:bg-brand-primary">
-              Shop all {name} <ChevronRight className="h-4 w-4" />
-            </span>
+        <span className="absolute inset-0 bg-gradient-to-t from-brand-ink/70 via-brand-ink/10 to-transparent" />
+        <span className="absolute inset-x-0 bottom-0 p-5 text-white">
+          <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-white/80">The {name} edit</span>
+          <span className="mt-1 block font-heading text-2xl font-medium leading-tight">Everything for the {name}</span>
+          <span className="mt-3 inline-flex items-center gap-1 rounded-full bg-white px-4 py-2 text-sm font-medium text-brand-ink transition-colors group-hover:bg-brand-primary group-hover:text-white">
+            Shop {name} <ChevronRight className="h-4 w-4" />
           </span>
-        ) : (
-          <>
-            <span className="absolute inset-0 bg-gradient-to-t from-brand-ink/75 via-brand-ink/10 to-transparent" />
-            <span className="absolute inset-x-0 bottom-0 p-5 text-white">
-              <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-white/80">The {name} edit</span>
-              <span className="mt-1 block font-heading text-xl font-semibold leading-tight xl:text-2xl">
-                {feature?.line ?? `Everything for ${name}`}
-              </span>
-              <span className="mt-3 inline-flex items-center gap-1 rounded-full bg-white px-4 py-2 text-sm font-extrabold text-brand-ink transition-colors group-hover:bg-brand-primary group-hover:text-white">
-                Shop all {name} <ChevronRight className="h-4 w-4" />
-              </span>
-            </span>
-          </>
-        )}
+        </span>
       </Link>
 
       <div className="flex flex-col rounded-brand-xl bg-brand-subtle p-5">
-        <p className="text-xs font-bold uppercase tracking-wider text-brand-faint-ink">{category.name} by age</p>
-        <div className="mt-3">
-          <AgeChips categorySlug={category.slug} onNavigate={onNavigate} />
-        </div>
-        <Link
-          href="/size-guide"
-          onClick={onNavigate}
-          className="mt-auto inline-flex items-center gap-1 pt-5 text-sm font-extrabold text-brand-ink hover:text-brand-primary"
-        >
-          Not sure of the size? Size guide <ChevronRight className="h-4 w-4" />
-        </Link>
+        <p className="mb-3 text-xs font-medium uppercase tracking-wider text-brand-faint-ink">Rarevo services</p>
+        <ServiceLinks onNavigate={onNavigate} />
       </div>
     </div>
   );

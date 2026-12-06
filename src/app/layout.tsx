@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Nunito } from "next/font/google";
+import { Cormorant_Garamond, Poppins } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/theme/ThemeProvider";
 import { CartProvider } from "@/features/cart/CartContext";
@@ -16,18 +16,20 @@ import {
 } from "@/lib/seo/site";
 
 /**
- * Fraunces at its softest ("SOFT" 100) echoes the logo's bubbly hand-lettering
- * while staying premium; Nunito's rounded terminals carry the same warmth into
- * interface text. Both are self-hosted by next/font, so there is no layout shift
- * and no request to Google at run time.
+ * Cormorant Garamond for headings: a high-contrast book face that reads as
+ * crafted and calm, the way a furniture atelier's catalogue does. Poppins for
+ * the interface, the geometric sans of the logo's "premium furniture" line.
+ * Both are self-hosted by next/font, so there is no layout shift and no
+ * request to Google at run time.
  */
-const display = Fraunces({
+const display = Cormorant_Garamond({
   subsets: ["latin"],
-  axes: ["SOFT", "WONK", "opsz"],
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
   variable: "--font-display",
   display: "swap",
 });
-const text = Nunito({ subsets: ["latin"], variable: "--font-text", display: "swap" });
+const text = Poppins({ subsets: ["latin"], weight: ["300", "400", "500", "600", "700"], variable: "--font-text", display: "swap" });
 
 const storeName = getStoreDisplayName();
 const storeTagline = getStoreTagline();
@@ -92,7 +94,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#fff0f1",
+  themeColor: "#f7f4ee",
 };
 
 export default function RootLayout({
@@ -109,7 +111,7 @@ export default function RootLayout({
         {/* Must be the first script on the page: see ConsentDefaults. */}
         <ConsentDefaults />
       </head>
-      <body className="min-h-screen bg-brand-surface text-brand-ink antialiased">
+      <body className="min-h-screen bg-brand-ivory text-brand-ink antialiased">
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-brand focus:bg-brand-ink focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"

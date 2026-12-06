@@ -135,12 +135,17 @@ export function formatPrice(
   // sign such as the dirham sits right against them.
   const separatorFor = (symbol: string) => (/[A-Za-z]$/.test(symbol) ? String.fromCharCode(0xa0) : "");
 
+  // Stores priced in whole amounts (premium furniture, ₹1,48,000) can drop
+  // ".00"; a price with paise or fils still shows both decimals.
+  const trimWhole = process.env.NEXT_PUBLIC_PRICE_TRIM_ZERO_DECIMALS === "true" && Number.isInteger(safeValue);
+  const digits = trimWhole ? 0 : 2;
+
   try {
     const parts = new Intl.NumberFormat(process.env.NEXT_PUBLIC_LOCALE || "en-US", {
       style: "currency",
       currency,
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2,
+      minimumFractionDigits: digits,
+      maximumFractionDigits: digits,
     }).formatToParts(safeValue);
     if (override === undefined) return parts.map((part) => part.value).join("");
     const currencyAt = parts.findIndex((part) => part.type === "currency");
@@ -156,6 +161,6 @@ export function formatPrice(
       .join("");
   } catch {
     const symbol = override ?? getCurrencySymbol();
-    return `${symbol}${separatorFor(symbol)}${safeValue.toFixed(2)}`;
+    return `${symbol}${separatorFor(symbol)}${safeValue.toFixed(digits)}`;
   }
 }

@@ -30,7 +30,7 @@ export type PaymentStatus =
   | "partially_refunded";
 export type ReviewStatus = "pending" | "approved" | "rejected";
 
-export type EnquiryType = "contact" | "product_request" | "stock" | "wholesale";
+export type EnquiryType = "contact" | "product_request" | "stock" | "wholesale" | "visit" | "membership";
 export type EnquiryStatus = "new" | "in_progress" | "closed";
 
 /** A customer message for staff: contact form, product request, wholesale. */
@@ -45,6 +45,9 @@ export interface Enquiry {
   product_name?: string | null;
   quantity?: number | null;
   message?: string | null;
+  /** Private showroom visits: the preferred day (YYYY-MM-DD) and time slot. */
+  visit_date?: string | null;
+  visit_time?: string | null;
   status: EnquiryStatus;
   created_at: string;
 }
@@ -98,6 +101,8 @@ export interface User {
   name: string;
   phone?: string | null;
   role: UserRole;
+  /** Rarevo VIP member: may view and buy the members' collection. */
+  is_vip?: boolean;
   avatar_url?: string | null;
   created_at: string;
   updated_at: string;

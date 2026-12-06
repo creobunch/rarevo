@@ -10,33 +10,35 @@ import { HomeDesignService } from "@/services/home-design.service";
 import { ProductRail } from "@/components/storefront/ProductRail";
 import { RecentlyViewed } from "@/components/storefront/RecentlyViewed";
 import {
-  AgePicker,
-  AudienceSplit,
+  ConciergeHelp,
+  CraftStory,
   EditorialBanner,
-  FabricStory,
-  KidsFaq,
-  PromiseTicker,
-  SizingHelp,
+  MembersBand,
+  PromiseStrip,
+  RarevoFaq,
+  RoomTiles,
   StoryBand,
-  StyleTiles,
-} from "@/components/storefront/kids/KidsSections";
+  VipSplit,
+} from "@/components/storefront/rarevo/RarevoSections";
+import { isMembersOnly } from "@/lib/commerce/members";
 import { canonicalUrl, getStoreContact, whatsappHref } from "@/lib/seo/site";
 import { flattenCategoryTree, withDescendantIds } from "@/lib/catalog/categories";
 
 export const revalidate = 60; // ISR revalidation
 
 export const metadata: Metadata = {
-  title: { absolute: "Little Cherries | Premium 100% Cotton Kids Wear in the UAE, Ages 2–8" },
+  title: { absolute: "Rarevo | Premium Furniture Showroom in Palakkad, Kerala" },
   description:
-    "Shop premium 100% cotton kids wear for ages 2 to 8: girls' dresses, boys' T-shirts, polo sets, cargo sets and unisex co-ord sets. Delivery across the UAE from Little Cherries, Abu Dhabi.",
+    "Rarevo is a premium furniture showroom in Palakkad, Kerala. Shop sofas, armchairs, beds, dining tables and more online, book a private showroom visit, or join the members' lounge.",
   alternates: { canonical: canonicalUrl("/") },
 };
 
 /**
- * Homepage, ordered the way a parent shops: the brand promise and a route to
- * "my child" (girls, boys, style, age) first; then what others buy and what is
- * new; then the reasons to trust the fabric and the brand; finally answers and
- * a person to ask. Sections with nothing true to show render nothing.
+ * Homepage, ordered the way people buy furniture: the mood and a route into
+ * each room first; what is loved and what is new; the reasons to trust the
+ * craft; then the personal side of Rarevo (private visits, the members'
+ * lounge) and someone to ask. Sections with nothing true to show render
+ * nothing.
  */
 export default async function HomePage() {
   const [design, sections, categories, featured, bestSellers, newest, catalog] = await Promise.all([
@@ -65,73 +67,82 @@ export default async function HomePage() {
   const { whatsapp } = getStoreContact();
   const enabled = sections.filter((section) => section.is_enabled && section.section_type !== "hero");
 
+  const publicPieces = (items: typeof catalog.items) => items.filter((p) => !isMembersOnly(p));
+  const membersPieces = catalog.items.filter((p) => isMembersOnly(p));
+
   return (
     <div className="w-full pb-8 pt-4 sm:pt-6">
       <div className="store-container">
-        <section className="overflow-hidden rounded-brand-xl bg-brand-ivory" aria-label="Featured">
-          <h1 className="sr-only">Little Cherries: premium 100% cotton kids wear for ages 2 to 8</h1>
+        <section className="overflow-hidden rounded-brand-xl bg-brand-muted" aria-label="Featured">
+          <h1 className="sr-only">Rarevo: premium furniture from our Palakkad showroom</h1>
           <HeroCarousel slides={design.slides} />
         </section>
-        <PromiseTicker lines={design.ticker} />
+        <PromiseStrip lines={design.ticker} />
 
-        <StyleTiles counts={counts} tiles={design.categories} />
-        <AgePicker counts={{}} />
+        <RoomTiles counts={counts} tiles={design.categories} />
 
         <RecentlyViewed />
 
-        <div className="pt-10 sm:pt-14">
-          <ProductRail
-            title="Loved by little ones"
-            subtitle="Our most-picked styles right now"
-            products={bestSellers.length ? bestSellers : featured.items.length ? featured.items : catalog.items.slice(0, 10)}
-            href="/products?sort=bestselling"
-            hrefLabel="Shop all"
-          />
-        </div>
+        <ProductRail
+          title="Most-loved pieces"
+          subtitle="The pieces our clients choose most often"
+          products={publicPieces(bestSellers.length ? bestSellers : featured.items.length ? featured.items : catalog.items).slice(0, 10)}
+          href="/products?sort=bestselling"
+          hrefLabel="Shop all"
+        />
 
-        <AudienceSplit cards={design.split} />
+        <VipSplit cards={design.split} />
 
         <ProductRail
-          title="Twirl-ready dresses"
-          subtitle="Soft cotton frocks for girls aged 2 to 8"
-          // Client request: Daisy Garden Dress sits at the end of this row.
-          products={[...inCategory("dresses")].sort(
-            (a, b) => Number(a.slug === "daisy-garden-dress") - Number(b.slug === "daisy-garden-dress")
-          )}
-          href="/categories/dresses"
-          hrefLabel="All dresses"
+          title="For the living room"
+          subtitle="Sofas, lounge chairs and tables to gather around"
+          products={publicPieces(inCategory("living-room"))}
+          href="/categories/living-room"
+          hrefLabel="All living"
         />
 
         <EditorialBanner banner={design.banner} />
 
-        <FabricStory image={design.fabricImage} />
+        <CraftStory image={design.fabricImage} />
 
         <ProductRail
-          title="Matching sets for boys"
-          subtitle="Polo sets and cargo sets, coordinated for you"
-          products={[...inCategory("polo-sets").slice(0, 5), ...inCategory("cargo-sets").slice(0, 5)]}
-          href="/categories/boys"
-          hrefLabel="All boys"
+          title="Bedroom and dining"
+          subtitle="Beds, wardrobes and tables in solid timber"
+          products={[...publicPieces(inCategory("bedroom")).slice(0, 5), ...publicPieces(inCategory("dining")).slice(0, 5)]}
+          href="/products"
+          hrefLabel="Shop all"
         />
 
-        <div className="py-6 sm:py-8">
+        {membersPieces.length > 0 && (
+          <ProductRail
+            title="From the members' collection"
+            subtitle="Rare pieces reserved for Rarevo VIP members"
+            products={membersPieces}
+            href="/members"
+            hrefLabel="The members' lounge"
+          />
+        )}
+
+        <div className="py-6 sm:py-10">
           <StoryBand image={design.storyImage} />
         </div>
 
         <ProductRail
-          title="New in"
-          subtitle="Fresh prints, just landed"
+          title="New in the showroom"
+          subtitle="The latest pieces to arrive"
           products={newest.items}
           href="/products?sort=newest"
           hrefLabel="See what's new"
         />
+
+        <MembersBand />
       </div>
 
       <DynamicSectionRenderer sections={enabled} categories={categories} featuredProducts={featured.items} />
 
       <div className="store-container">
-        <KidsFaq />
-        <SizingHelp whatsappHref={whatsapp ? whatsappHref(whatsapp) : undefined} />
+        <RarevoFaq />
+        <ConciergeHelp whatsappHref={whatsapp ? whatsappHref(whatsapp, "Hello Rarevo, I would like help choosing furniture.") : undefined} />
       </div>
     </div>
   );

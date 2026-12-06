@@ -45,11 +45,11 @@ export async function ProductRail({
   const withStats = await RecommendationService.withStats(products);
 
   return (
-    <section className={`py-4 sm:py-6 ${className}`} aria-label={title}>
+    <section className={`py-8 sm:py-12 ${className}`} aria-label={title}>
       <div className="mb-5 flex items-center justify-between gap-4 sm:mb-7">
         <div className="min-w-0">
           <h2 className="section-title">{title}</h2>
-          {subtitle && <p className="mt-1 text-xs text-brand-muted-ink sm:text-sm">{subtitle}</p>}
+          {subtitle && <p className="mt-2 text-[13px] text-brand-muted-ink sm:text-[15px]">{subtitle}</p>}
         </div>
         {href && (
           <Link href={href} className="btn-pill-dark flex-shrink-0 px-4 py-2 text-xs sm:px-5 sm:py-2.5 sm:text-sm">

@@ -1,6 +1,9 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
+import { isMembersOnly } from "@/lib/commerce/members";
+import { useMembership } from "@/features/members/useMembership";
+import { MembersOnlyPanel } from "@/components/storefront/MembersOnlyPanel";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -71,6 +74,10 @@ function useVariantAxes(variants: ProductVariant[]) {
 }
 
 export function ProductDetailClient({ product, stats, commerce }: ProductDetailClientProps) {
+  // Members' collection pieces are shown to all but sold only to VIPs.
+  const membersOnly = isMembersOnly(product);
+  const membership = useMembership(membersOnly);
+  const membersLocked = membersOnly && !membership.vip;
   const router = useRouter();
   const { addItem, openMiniCart } = useCart();
   const { toggleWishlist, isInWishlist } = useWishlist();
@@ -443,7 +450,9 @@ export function ProductDetailClient({ product, stats, commerce }: ProductDetailC
             )}
 
             {/* Purchase controls */}
-            {soldOut ? (
+            {membersLocked ? (
+              <MembersOnlyPanel signedIn={membership.signedIn} loaded={membership.loaded} />
+            ) : soldOut ? (
               <div className="space-y-3">
                 <BackInStockForm
                   productId={product.id}
@@ -658,7 +667,7 @@ export function ProductDetailClient({ product, stats, commerce }: ProductDetailC
           On a phone the buy button scrolls out of view within one swipe, and
           the shopper then has to scroll back up to act on a decision they have
           already made. This keeps the action reachable at all times. */}
-      {!soldOut && (
+      {!soldOut && !membersLocked && (
         <div className="fixed inset-x-0 bottom-0 z-30 border-t border-brand-border bg-white/95 p-3 shadow-[0_-4px_16px_rgba(0,0,0,0.06)] backdrop-blur-md lg:hidden">
           <div className="flex items-center gap-3">
             <div className="min-w-0 flex-1">
