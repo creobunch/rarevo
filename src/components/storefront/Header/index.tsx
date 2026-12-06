@@ -249,7 +249,7 @@ export function Header({ categories = [] }: HeaderProps) {
               onClick={() => setIsSearchOpen(true)}
               className="flex h-10 w-full items-center justify-between rounded-full bg-brand-subtle px-4 text-sm font-semibold text-brand-muted-ink ring-1 ring-brand-border"
             >
-              Search sofas, beds, tables...
+              Search sofas, recliners, chairs...
               <Search className="h-4 w-4 text-brand-ink" aria-hidden="true" />
             </button>
           </div>

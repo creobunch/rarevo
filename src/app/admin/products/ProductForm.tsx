@@ -635,7 +635,7 @@ export function ProductForm({
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-2">
             {images.map((img, i) => (
               <div key={`${img.url}-${i}`} className="space-y-1.5">
-                <div className="group relative aspect-[3/4] rounded-brand overflow-hidden border border-slate-200 bg-slate-50">
+                <div className="group relative aspect-[5/4] rounded-brand overflow-hidden border border-slate-200 bg-slate-50">
                   <Image
                     fill
                     sizes="(max-width: 640px) 50vw, 160px"

@@ -35,31 +35,13 @@ export const rarevoHome = {
    */
   slides: [
     slide("living", {
-      label: "Living room furniture",
-      href: "/categories/living-room",
-      ctaText: "Explore living",
+      label: "Sofas and recliners",
+      href: "/products",
+      ctaText: "Explore the collection",
       eyebrow: "The living room",
       title: "Rare pieces, made to stay",
-      subtitle: "Sofas, lounge chairs and tables chosen for their craft, their comfort and the years ahead.",
+      subtitle: "Corner sofas, sofa sets, recliners and statement chairs, on wood and plywood frames with pocket-spring seating.",
       highlights: ["Premium furniture", "From our Palakkad showroom"],
-    }),
-    slide("bedroom", {
-      label: "Bedroom furniture",
-      href: "/categories/bedroom",
-      ctaText: "Explore bedroom",
-      eyebrow: "The bedroom",
-      title: "Rest, beautifully",
-      subtitle: "Beds, bedside tables and wardrobes in solid timber and soft, tailored upholstery.",
-      highlights: ["Solid timber frames", "Tailored upholstery"],
-    }),
-    slide("dining", {
-      label: "Dining furniture",
-      href: "/categories/dining",
-      ctaText: "Explore dining",
-      eyebrow: "The dining room",
-      title: "Where every meal lingers",
-      subtitle: "Dining tables, chairs and sideboards made for long lunches and longer conversations.",
-      highlights: ["Made for long meals", "Book a private visit"],
     }),
   ] as HeroSlide[],
 
@@ -72,14 +54,14 @@ export const rarevoHome = {
   ],
 
   rooms: {
-    eyebrow: "Shop by room",
-    title: "Furnish every room",
+    eyebrow: "Shop the collection",
+    title: "Find your sofa",
     items: [
-      { slug: "living-room", label: "Living", note: "Sofas, armchairs, tables", tint: "mint", image: "/brand/rooms/living.webp" },
-      { slug: "bedroom", label: "Bedroom", note: "Beds, bedside, wardrobes", tint: "blush", image: "/brand/rooms/bedroom.webp" },
-      { slug: "dining", label: "Dining", note: "Tables, chairs, sideboards", tint: "butter", image: "/brand/rooms/dining.webp" },
-      { slug: "workspace", label: "Workspace", note: "Desks, chairs, bookcases", tint: "sky", image: "/brand/rooms/workspace.webp" },
-      { slug: "decor-lighting", label: "Decor & lighting", note: "Lamps and mirrors", tint: "peach", image: "/brand/rooms/decor.webp" },
+      { slug: "corner-sofas", label: "Corner sofas", note: "L-shaped, for the whole family", tint: "mint", image: "/catalog/sofas/rr827-corner-sofa-sage-1.webp" },
+      { slug: "sofa-sets", label: "Sofa sets", note: "3+1+1, 3+2 and 2+2", tint: "blush", image: "/catalog/sofas/rr811-3-1-1-carved-wood-sofa-set-dove-grey-1.webp" },
+      { slug: "recliners", label: "Recliners", note: "Single seats and sets", tint: "butter", image: "/catalog/sofas/rr846-single-recliner-sage-green-1.webp" },
+      { slug: "accent-chairs", label: "Accent chairs", note: "Wing, shell and lounge chairs", tint: "sky", image: "/catalog/sofas/rr062-wing-chair-teal-1.webp" },
+      { slug: "signature-pieces", label: "Signature pieces", note: "Curved sofas, sofa cum bed, swing", tint: "peach", image: "/catalog/sofas/rr64-curved-loveseat-burnt-orange-1.webp" },
     ] as { slug: string; label: string; note: string; tint: Tint; image: string }[],
   },
 

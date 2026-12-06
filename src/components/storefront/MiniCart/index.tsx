@@ -57,7 +57,7 @@ export function MiniCart() {
             </div>
             <h4 className="text-base font-semibold text-brand-ink">Your bag is empty</h4>
             <p className="mt-1 text-xs text-brand-muted-ink max-w-xs">
-              Explore sofas, beds, dining tables and more from our showroom.
+              Explore corner sofas, sofa sets, recliners and chairs from our showroom.
             </p>
             <Button
               variant="outline"

@@ -276,7 +276,7 @@ export function ProductDetailClient({ product, stats, commerce }: ProductDetailC
               </div>
             )}
 
-            <div className="relative aspect-[3/4] w-full flex-1 overflow-hidden rounded-brand-xl border border-brand-border bg-brand-subtle shadow-subtle">
+            <div className="relative aspect-[5/4] w-full flex-1 overflow-hidden rounded-brand-xl border border-brand-border bg-brand-subtle shadow-subtle">
               <ProductImage
                 src={images[selectedImageIndex]?.url || images[0]?.url}
                 seed={product.name}

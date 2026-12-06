@@ -118,7 +118,7 @@ export function ProductCard({
       <div className="group relative flex flex-col">
         <Link
           href={`/products/${product.slug}`}
-          className="relative block aspect-[3/4] w-full overflow-hidden rounded-brand bg-brand-subtle"
+          className="relative block aspect-[5/4] w-full overflow-hidden rounded-brand bg-brand-subtle"
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
         >
@@ -193,23 +193,11 @@ export function ProductCard({
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
-      <div className="relative isolate aspect-[4/5] w-full overflow-hidden bg-gradient-to-br from-brand-tint via-brand-surface to-brand-50">
-        {/* Bokeh: soft out-of-focus lights in the brand tints behind the packshot. */}
-        <span aria-hidden="true" className="absolute left-[6%] top-[8%] h-[34%] w-[34%] rounded-full bg-brand-200/50 blur-2xl" />
-        <span aria-hidden="true" className="absolute right-[6%] top-[16%] h-[24%] w-[24%] rounded-full bg-brand-coral/30 blur-xl" />
-        <span aria-hidden="true" className="absolute bottom-[14%] left-[18%] h-[18%] w-[18%] rounded-full bg-white/90 blur-lg" />
-        {/* Floor shadow in the product's own colour: the packshot itself, squashed
-            flat and blurred, its white background multiplied away. Packshots
-            are staged with the product's base at 87% of the frame, so the
-            shadow stays below that line and never tints the product itself. */}
-        {primaryImage && (
-          <span aria-hidden="true" className="absolute inset-x-[24%] bottom-[3%] h-[8%] opacity-50 mix-blend-multiply blur-md saturate-150">
-            <SafeImage src={primaryImage} alt="" sizes="96px" className="object-fill" />
-          </span>
-        )}
+      <div className="relative isolate aspect-[5/4] w-full overflow-hidden bg-brand-subtle">
+        {/* Room photographs fill the frame (5:4, the showroom photo ratio). */}
         <Link
           href={`/products/${product.slug}`}
-          className="relative block h-full w-full mix-blend-multiply"
+          className="relative block h-full w-full"
           tabIndex={-1}
           aria-hidden="true"
         >

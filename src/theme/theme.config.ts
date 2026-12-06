@@ -387,12 +387,17 @@ export const defaultThemeConfig: ThemeConfig = {
     { label: "Contact", href: "/contact" },
   ],
   search: {
-    placeholder: "Search sofas, beds, dining tables...",
-    suggestions: ["Sofa", "Armchair", "Bed", "Dining table", "Teak", "Desk"],
+    placeholder: "Search sofas, recliners, chairs...",
+    suggestions: ["Corner sofa", "Recliner", "Sofa set", "Wing chair", "Swing", "Sofa cum bed"],
   },
   brandLogos: {},
   catalog: {
     banners: [
+      { match: { category: "corner-sofas" }, eyebrow: "Corner sofas", title: "Room for everyone", subtitle: "L-shaped sofas on wood and plywood frames, with pocket-spring seating" },
+      { match: { category: "sofa-sets" }, eyebrow: "Sofa sets", title: "The whole room, together", subtitle: "3+1+1, 3+2 and 2+2 sets made to match" },
+      { match: { category: "recliners" }, eyebrow: "Recliners", title: "Put your feet up", subtitle: "Single recliners and recliner sofa sets for deep, easy comfort" },
+      { match: { category: "accent-chairs" }, eyebrow: "Accent chairs", title: "A chair for every corner", subtitle: "Wing, shell and lounge chairs in rich fabrics" },
+      { match: { category: "signature-pieces" }, eyebrow: "Signature pieces", title: "Pieces that start a conversation", subtitle: "Curved sofas, a loveseat, a sofa cum bed and a wooden swing" },
       { match: { category: "living-room" }, eyebrow: "Living room", title: "Rooms made for gathering", subtitle: "Sofas, lounge chairs and tables chosen to be lived with for years" },
       { match: { category: "sofas" }, eyebrow: "Sofas", title: "Sit down, stay longer", subtitle: "Deep seats, honest frames and upholstery that ages well" },
       { match: { category: "armchairs" }, eyebrow: "Armchairs", title: "A chair for every corner", subtitle: "Lounge, swivel and easy chairs with a quiet presence" },
