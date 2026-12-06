@@ -214,7 +214,7 @@
 @layer components {
   /* Deep wine band for the darker homepage sections; type on it is light. */
   .bg-wine {
-    @apply bg-gradient-to-br from-brand-950 via-brand-900 to-brand-800 text-white;
+    @apply bg-gradient-to-br from-brand-600 via-brand-500 to-brand-400 text-white;
   }
   /* ------------------------------------------------------------------ */
   /* Action grammar.                                                     */

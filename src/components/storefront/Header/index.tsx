@@ -23,6 +23,8 @@ import { useStoreFeatures } from "@/features/settings/StoreFeaturesContext";
 import { useTheme } from "@/theme/ThemeProvider";
 import { formatPrice } from "@/lib/config/store.config";
 import { SearchModal } from "../SearchModal";
+import { WhatsAppIcon } from "../WhatsAppIcon";
+import { whatsappHref } from "@/lib/seo/site";
 
 export interface MenuCategory {
   /** Matches `MenuBrand.categoryIds`. Without it the category lists no brands. */
@@ -68,6 +70,11 @@ export function Header({ categories = [] }: HeaderProps) {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const menus = useMenuState();
   const pathname = usePathname();
+  const whatsappNumber = process.env.NEXT_PUBLIC_STORE_WHATSAPP?.trim();
+  const whatsappLink = whatsappNumber
+    ? whatsappHref(whatsappNumber, "Hi Rarevo, I'd like to know more about your furniture.")
+    : "/contact";
+  const isActive = (prefix: string) => pathname === prefix || (pathname ?? "").startsWith(prefix + "/");
 
   // Close the drawer on navigation, otherwise it stays open over the new page.
   useEffect(() => {
@@ -302,41 +309,52 @@ export function Header({ categories = [] }: HeaderProps) {
         <>
           <nav
             aria-label="Quick links"
-            className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 border-t border-brand-border bg-brand-surface pb-[env(safe-area-inset-bottom)] shadow-bar-up lg:hidden"
+            className="fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom)+10px)] z-40 lg:hidden"
           >
-            <TabLink href="/products" label="Shop" icon={<LayoutGrid className="h-5 w-5" />} />
-            {wishlistEnabled ? (
-              <TabLink
-                href="/wishlist"
-                label="Wishlist"
-                icon={<Heart className="h-5 w-5" />}
-                count={totalWishlistCount}
-              />
-            ) : (
-              <button
-                type="button"
-                onClick={() => setIsSearchOpen(true)}
-                className="flex flex-col items-center justify-center gap-0.5 py-2 text-[11px] text-brand-ink"
+            <div className="grid grid-cols-5 items-end rounded-[26px] bg-white/90 px-1.5 pb-1.5 pt-1.5 shadow-[0_14px_40px_-12px_rgba(43,46,40,0.35)] ring-1 ring-brand-border/80 backdrop-blur-xl">
+              <TabLink href="/products" label="Shop" icon={<LayoutGrid className="h-[21px] w-[21px]" />} active={isActive("/products") || isActive("/categories")} />
+              {wishlistEnabled ? (
+                <TabLink
+                  href="/wishlist"
+                  label="Wishlist"
+                  icon={<Heart className="h-[21px] w-[21px]" />}
+                  count={totalWishlistCount}
+                  active={isActive("/wishlist")}
+                />
+              ) : (
+                <button type="button" onClick={() => setIsSearchOpen(true)} className={tabClass(false)}>
+                  <span className={tabIconClass(false)}>
+                    <Search className="h-[21px] w-[21px]" />
+                  </span>
+                  Search
+                </button>
+              )}
+              <a
+                href={whatsappLink}
+                target={whatsappNumber ? "_blank" : undefined}
+                rel={whatsappNumber ? "noopener noreferrer" : undefined}
+                aria-label="Chat with Rarevo on WhatsApp"
+                className="group flex flex-col items-center gap-1 pb-0.5 text-[10.5px] font-semibold text-brand-primary"
               >
-                <Search className="h-5 w-5" />
-                Search
+                <span className="-mt-7 flex h-[58px] w-[58px] items-center justify-center rounded-full bg-brand-primary text-white shadow-[0_10px_24px_-8px_rgba(99,122,75,0.9)] ring-[5px] ring-brand-ivory transition-transform duration-200 group-active:scale-95">
+                  <WhatsAppIcon className="h-7 w-7" />
+                </span>
+                WhatsApp
+              </a>
+              <button type="button" onClick={openMiniCart} aria-label={`Bag, ${totalItemCount} items`} className={tabClass(false)}>
+                <span className={tabIconClass(false)}>
+                  <span className="relative">
+                    <ShoppingBag className="h-[21px] w-[21px]" />
+                    <CountBadge count={totalItemCount} />
+                  </span>
+                </span>
+                Bag
               </button>
-            )}
-            <button
-              type="button"
-              onClick={openMiniCart}
-              className="flex flex-col items-center justify-center gap-0.5 py-2 text-[11px] text-brand-ink"
-            >
-              <span className="relative">
-                <ShoppingBag className="h-5 w-5" />
-                <CountBadge count={totalItemCount} />
-              </span>
-              Bag
-            </button>
-            <TabLink href="/account" label="My account" icon={<User className="h-5 w-5" />} />
+              <TabLink href="/account" label="Account" icon={<User className="h-[21px] w-[21px]" />} active={isActive("/account")} />
+            </div>
           </nav>
-          {/* Keeps the last of the page clear of the fixed tab bar. */}
-          <div aria-hidden="true" className="order-last h-16 bg-brand-500 lg:hidden" />
+          {/* Keeps the last of the page clear of the floating tab bar. */}
+          <div aria-hidden="true" className="order-last h-[92px] bg-brand-500 lg:hidden" />
         </>
       )}
 
@@ -348,10 +366,22 @@ export function Header({ categories = [] }: HeaderProps) {
 function CountBadge({ count }: { count: number }) {
   if (count <= 0) return null;
   return (
-    <span className="absolute -right-1.5 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-brand-primary px-1 text-[10px] font-semibold text-white">
+    <span className="absolute -right-1.5 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-brand-primary px-1 text-[10px] font-semibold text-white ring-2 ring-white">
       {count}
     </span>
   );
+}
+
+function tabClass(active: boolean) {
+  return `flex flex-col items-center gap-1 rounded-2xl pb-0.5 pt-1 text-[10.5px] transition-colors ${
+    active ? "font-semibold text-brand-primary" : "font-medium text-brand-muted-ink"
+  }`;
+}
+
+function tabIconClass(active: boolean) {
+  return `relative flex h-9 w-12 items-center justify-center rounded-full transition-colors ${
+    active ? "bg-brand-tint text-brand-primary" : "text-brand-ink"
+  }`;
 }
 
 function TabLink({
@@ -359,20 +389,21 @@ function TabLink({
   label,
   icon,
   count = 0,
+  active = false,
 }: {
   href: string;
   label: string;
   icon: React.ReactNode;
   count?: number;
+  active?: boolean;
 }) {
   return (
-    <Link
-      href={href}
-      className="flex flex-col items-center justify-center gap-0.5 py-2 text-[11px] text-brand-ink"
-    >
-      <span className="relative">
-        {icon}
-        <CountBadge count={count} />
+    <Link href={href} aria-current={active ? "page" : undefined} className={tabClass(active)}>
+      <span className={tabIconClass(active)}>
+        <span className="relative">
+          {icon}
+          <CountBadge count={count} />
+        </span>
       </span>
       {label}
     </Link>

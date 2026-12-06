@@ -274,7 +274,7 @@ const SERVICE_ICONS = { chat: MessageCircle, truck: Truck, sparkle: SparklesIcon
 const SERVICE_TONES = [
   "bg-gradient-to-br from-brand-primary via-brand-rose to-brand-coral text-white",
   "bg-gradient-to-br from-brand-surface via-brand-muted to-brand-tint text-brand-ink ring-1 ring-brand-border",
-  "bg-gradient-to-br from-brand-ink via-brand-950 to-brand-primary-hover text-white",
+  "bg-gradient-to-br from-brand-600 via-brand-500 to-brand-400 text-white",
 ];
 
 /**
