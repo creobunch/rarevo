@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 
 const VALUES = [
   { title: "Fewer, better pieces", body: "We would rather show you one sofa we believe in than ten we don't." },
-  { title: "Craft you can see", body: "Timber, joinery and upholstery are what we look at first, and what we will happily show you." },
+  { title: "Craft you can see", body: "Frames, seating and upholstery are what we look at first, and what we will happily show you." },
   { title: "Made for real homes", body: "Beautiful, yes, but also comfortable, practical and made for everyday life in Kerala." },
   { title: "A person, not a ticket", body: "From the first question to delivery day, you talk to people who know the pieces." },
 ];
@@ -51,7 +51,7 @@ export default function AboutPage() {
           </div>
           <div className="relative mx-auto w-full max-w-sm">
             <div className="relative aspect-[3/4] overflow-hidden rounded-t-[999px] bg-white">
-              <Image src="/brand/home/story.webp" alt={story.image.alt} fill priority sizes="(min-width: 1024px) 30vw, 85vw" className="object-cover" />
+              <Image src="/brand/home/story-photo.webp" alt={story.image.alt} fill priority sizes="(min-width: 1024px) 30vw, 85vw" className="object-cover" />
             </div>
           </div>
         </section>

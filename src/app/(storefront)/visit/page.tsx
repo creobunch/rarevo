@@ -57,7 +57,7 @@ export default function VisitPage() {
           <div className="relative mx-auto w-full max-w-md">
             <div className="relative aspect-[4/5] overflow-hidden rounded-t-[999px] bg-white">
               <Image
-                src="/brand/home/showroom.webp"
+                src="/brand/home/showroom-photo.webp"
                 alt="The Rarevo showroom, prepared for a private visit"
                 fill
                 priority

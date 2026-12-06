@@ -129,6 +129,8 @@ export interface HeroSlide {
    * the picture.
    */
   copy?: { eyebrow?: string; title: string; subtitle?: string; highlights?: string[] };
+  /** "light" sets white copy, for artwork with a dark panel behind the text. */
+  tone?: "light" | "dark";
 }
 
 export interface HomeContent {
@@ -358,16 +360,16 @@ export const defaultThemeConfig: ThemeConfig = {
     faviconUrl: "/brand/rarevo-mark.svg",
   },
   colors: {
-    primary: "#4a5e37",
-    secondary: "#232820",
+    primary: "#2f4124",
+    secondary: "#1f2a1b",
     accent: "#79915c",
-    ink: "#232820",
-    mutedInk: "#5f665a",
+    ink: "#1f2a1b",
+    mutedInk: "#59614f",
     surface: "#ffffff",
-    subtle: "#f7f4ee",
-    muted: "#efeae1",
-    border: "#e6e0d5",
-    rating: "#b8862b",
+    subtle: "#f6f2ea",
+    muted: "#ede6d9",
+    border: "#e4dccd",
+    rating: "#b08a4f",
     discount: "#a4512b",
     urgent: "#a4512b",
   },
@@ -416,7 +418,7 @@ export const defaultThemeConfig: ThemeConfig = {
       subtitle: "Furniture from our Palakkad showroom, delivered to your home.",
       ctaText: "Explore the collection",
       href: "/products",
-      image: "/brand/hero/living-desktop.webp",
+      image: "/brand/hero/corner-desktop.webp",
       imageAlt: "A Rarevo living room",
     },
     ticker: [

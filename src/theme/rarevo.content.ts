@@ -15,9 +15,10 @@ import type { HeroSlide } from "@/theme/theme.config";
 export type Tint = "blush" | "peach" | "butter" | "mint" | "sky" | "lilac";
 
 const slide = (
-  key: "living" | "bedroom" | "dining",
+  key: "corner" | "recliners" | "sets",
   copy: { label: string; href: string; ctaText: string; eyebrow: string; title: string; subtitle: string; highlights: string[] }
 ): HeroSlide => ({
+  tone: "light",
   label: copy.label,
   href: copy.href,
   ctaText: copy.ctaText,
@@ -34,14 +35,32 @@ export const rarevoHome = {
    * free: left on desktop, top on phones, where the live copy sits.
    */
   slides: [
-    slide("living", {
-      label: "Sofas and recliners",
-      href: "/products",
-      ctaText: "Explore the collection",
-      eyebrow: "The living room",
+    slide("corner", {
+      label: "Corner sofas",
+      href: "/categories/corner-sofas",
+      ctaText: "Explore corner sofas",
+      eyebrow: "The Rarevo collection",
       title: "Rare pieces, made to stay",
-      subtitle: "Corner sofas, sofa sets, recliners and statement chairs, on wood and plywood frames with pocket-spring seating.",
+      subtitle: "Corner sofas on wood and plywood frames, with high-density foam and pocket-spring seating.",
       highlights: ["Premium furniture", "From our Palakkad showroom"],
+    }),
+    slide("recliners", {
+      label: "Recliners",
+      href: "/categories/recliners",
+      ctaText: "Explore recliners",
+      eyebrow: "Recliners",
+      title: "Sink in, stay a while",
+      subtitle: "Single recliners and 3+1+1 recliner sets, made for long evenings at home.",
+      highlights: ["Single seats and sets", "See them in our showroom"],
+    }),
+    slide("sets", {
+      label: "Sofa sets",
+      href: "/categories/sofa-sets",
+      ctaText: "Explore sofa sets",
+      eyebrow: "Sofa sets",
+      title: "The whole room, together",
+      subtitle: "3+1+1, 3+2 and 2+2 sets, from carved wood classics to clean modern lines.",
+      highlights: ["Made to match", "Book a private visit"],
     }),
   ] as HeroSlide[],
 
@@ -73,8 +92,8 @@ export const rarevoHome = {
       href: "/visit",
       cta: "Book your visit",
       tint: "mint",
-      image: "/brand/home/showroom.webp",
-      alt: "The Rarevo showroom, prepared for a private visit",
+      image: "/brand/home/showroom-photo.webp",
+      alt: "The RR802 swivel lounge chair in ivory and teal",
     },
     {
       eyebrow: "Rarevo VIP",
@@ -82,8 +101,8 @@ export const rarevoHome = {
       href: "/members",
       cta: "Enter the lounge",
       tint: "blush",
-      image: "/brand/home/members.webp",
-      alt: "A members' collection armchair in the Rarevo showroom",
+      image: "/brand/home/members-photo.webp",
+      alt: "The RR065 wing chair in ivory and tan",
     },
   ] as { eyebrow: string; title: string; href: string; cta: string; tint: Tint; image: string; alt: string }[],
 
@@ -91,12 +110,12 @@ export const rarevoHome = {
   banner: {
     eyebrow: "New in the showroom",
     title: "Quiet luxury, for real homes",
-    body: "Pieces chosen one by one for their timber, their joinery and the way they feel to live with.",
+    body: "Curved sofas, carved wood sets and deep recliners, chosen one by one for the way they feel to live with.",
     cta: { label: "See what's new", href: "/products?sort=newest" },
     image: {
-      desktop: "/brand/home/banner-wide.webp",
-      mobile: "/brand/home/banner-tall.webp",
-      alt: "A Rarevo lounge chair beside a timber side table",
+      desktop: "/brand/home/banner-wide-photo.webp",
+      mobile: "/brand/home/banner-tall-photo.webp",
+      alt: "The RR756 curved sofa in ivory with its matching table",
     },
   },
 
@@ -104,10 +123,10 @@ export const rarevoHome = {
     eyebrow: "Why Rarevo",
     title: "Chosen for craft, built for years",
     body:
-      "Every piece on Rarevo is one we would put in our own homes. We look closely at the timber, the joinery and the upholstery before a design earns its place in the showroom.",
-    image: { src: "/brand/home/craft.webp", alt: "Close-up of timber joinery on a Rarevo piece" },
+      "Every piece on Rarevo is one we would put in our own homes. We look closely at the frame, the seating and the upholstery before a design earns its place in the showroom.",
+    image: { src: "/brand/home/craft-photo.webp", alt: "The carved wood frame of the RR811 sofa set" },
     points: [
-      { title: "Considered materials", text: "Solid timber, honest frames and fabrics that age gracefully." },
+      { title: "Built to sit in", text: "Wood and plywood frames, high-density foam and pocket-spring seating." },
       { title: "Made to last", text: "Designs chosen to outlive trends, not follow them." },
       { title: "See it in person", text: "Book a private visit and experience a piece before it comes home." },
       { title: "Personal service", text: "Help choosing sizes, finishes and fabrics, from first look to delivery." },
@@ -120,7 +139,7 @@ export const rarevoHome = {
     body:
       "Rarevo began as a showroom in Palakkad for people who want fewer, better pieces. This online showroom brings the same collection, and the same personal attention, to your home.",
     cta: { label: "Read our story", href: "/about" },
-    image: { src: "/brand/home/story.webp", alt: "The Rarevo showroom in Palakkad" },
+    image: { src: "/brand/home/story-photo.webp", alt: "The RR101 wooden swing with cane panels" },
   },
 
   help: {

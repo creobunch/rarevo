@@ -228,7 +228,7 @@ export function HeroSlideCanvas({
           </p>
         )}
         <h2
-          className={`font-semibold leading-[1.08] tracking-tight ${light ? "text-white" : "text-brand-primary-hover"} ${
+          className={`font-medium leading-[1.06] tracking-tight ${light ? "text-white" : "text-brand-primary-hover"} ${
             mobile ? "mt-[1.5cqw] text-[7.2cqw]" : "mt-[0.9cqw] text-[4.1cqw]"
           }`}
         >

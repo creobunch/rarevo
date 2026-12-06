@@ -56,40 +56,44 @@
 
 :root {
   /* --- Text ------------------------------------------------------------ */
-  --brand-ink: #232820;          /* warm charcoal with a green cast */
-  --brand-muted-ink: #5f665a;
+  --brand-ink: #1f2a1b;          /* deep forest: headings and body */
+  --brand-muted-ink: #59614f;
   --brand-faint-ink: #8d9387;
 
   /* --- Logo palette ---------------------------------------------------- */
   --brand-sage: #79915c;         /* the logo colour: marks, rules, decoration */
-  --brand-sage-deep: #4a5e37;    /* text and fills on light grounds, 7:1 */
-  --brand-sage-mist: #e7ecdf;
+  --brand-sage-deep: #4d6438;    /* text and fills on light grounds */
+  --brand-sage-mist: #e4ead9;
+  --brand-forest: #243020;       /* deep bands, hero panel, footer */
+  --brand-brass: #b08a4f;        /* premium accent: hairlines, stars, icons */
+  --brand-brass-deep: #866636;   /* brass text on light grounds, 4.9:1 */
+  --brand-brass-light: #dcc49a;  /* brass on dark bands */
   --brand-walnut: #7a5a40;       /* timber accent */
   /* Legacy token names the shared components use. */
-  --brand-cherry: #4a5e37;
+  --brand-cherry: #2f4124;
   --brand-leaf: #79915c;
-  --brand-leaf-deep: #4a5e37;
-  --brand-rose: #4a5e37;
-  --brand-coral: #c9d7b5;        /* light sage: accents on dark bands */
-  --brand-ivory: #f7f4ee;        /* linen */
-  --brand-tint: #eef1e8;         /* sage wash: hovers, soft highlights */
+  --brand-leaf-deep: #4d6438;
+  --brand-rose: #2f4124;
+  --brand-coral: #dcc49a;        /* light brass: accents on dark bands */
+  --brand-ivory: #fbf8f2;        /* ivory */
+  --brand-tint: #edf1e6;         /* sage wash: hovers, soft highlights */
 
   /* --- Brand ----------------------------------------------------------- */
-  --brand-primary: #4a5e37;
-  --brand-primary-hover: #3a4a2b;
-  --brand-secondary: #232820;
+  --brand-primary: #2f4124;
+  --brand-primary-hover: #223019;
+  --brand-secondary: #1f2a1b;
   --brand-accent: #79915c;
 
   /* --- Natural tints (section and tile grounds) ------------------------ */
-  --candy-blush: #f1e9df;        /* oat */
-  --candy-peach: #efe3d6;        /* clay */
-  --candy-butter: #f3eedf;       /* sand */
-  --candy-mint: #e7ecdf;         /* sage mist */
-  --candy-sky: #e8ebe8;          /* stone */
+  --candy-blush: #efe6d8;        /* oat */
+  --candy-peach: #eadfcd;        /* champagne */
+  --candy-butter: #f1e9d6;       /* sand */
+  --candy-mint: #e2e9d6;         /* sage mist */
+  --candy-sky: #e4e7df;          /* stone */
   --candy-lilac: #ebe7e2;        /* greige */
 
   /* --- Semantic -------------------------------------------------------- */
-  --brand-rating: #b8862b;
+  --brand-rating: #b08a4f;
   --brand-success: #3f6b3a;
   --brand-discount: #a4512b;     /* terracotta */
   --brand-urgent: #a4512b;
@@ -102,10 +106,10 @@
 
   /* --- Surfaces -------------------------------------------------------- */
   --brand-surface: #ffffff;
-  --brand-subtle: #f7f4ee;       /* linen: the page's warm ground */
-  --brand-muted: #efeae1;
-  --brand-border: #e6e0d5;
-  --brand-border-strong: #d3cbbd;
+  --brand-subtle: #f6f2ea;       /* warm ivory: the page's ground */
+  --brand-muted: #ede6d9;
+  --brand-border: #e4dccd;
+  --brand-border-strong: #cfc4b0;
 
   /* --- Radius: calm and architectural ---------------------------------- */
   --brand-radius: 6px;
@@ -191,6 +195,13 @@
     line-height: 1.5;
   }
 
+  /* Fraunces with its SOFT axis up: rounded terminals that echo the logo. */
+  .font-heading,
+  h1, h2, h3, h4, h5, h6 {
+    font-variation-settings: "SOFT" 60, "WONK" 0;
+    font-optical-sizing: auto;
+  }
+
   h1, h2, h3, h4, h5, h6 {
     @apply font-heading font-semibold text-brand-ink;
     font-weight: 500;
@@ -241,7 +252,7 @@
 
   /* Storefront section heading: large, light, left-aligned. */
   .section-title {
-    @apply font-heading text-[30px] font-medium leading-[1.08] text-brand-ink sm:text-[44px] sm:leading-[1.04];
+    @apply font-heading text-[28px] font-normal leading-[1.1] tracking-[-0.01em] text-brand-ink sm:text-[40px] sm:leading-[1.06];
   }
 
   /* Width and gutters shared by every storefront band. */
@@ -285,7 +296,7 @@
 
   /* Uppercase micro-label above a heading, used across the storefront. */
   .eyebrow {
-    @apply text-[11px] font-medium uppercase tracking-[0.24em] text-brand-primary;
+    @apply text-[11px] font-bold uppercase tracking-[0.24em] text-brand-brass-deep;
   }
 
   /* The rating chip that sits on a product image. */

@@ -92,7 +92,7 @@ export default async function MembersPage() {
           <div className="relative mx-auto w-full max-w-sm">
             <div className="relative aspect-[4/5] overflow-hidden rounded-t-[999px] bg-brand-muted">
               <Image
-                src="/brand/home/members.webp"
+                src="/brand/home/members-photo.webp"
                 alt="A members' collection chair in the Rarevo showroom"
                 fill
                 priority
