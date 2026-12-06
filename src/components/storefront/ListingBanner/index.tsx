@@ -53,7 +53,7 @@ const TONES = [
   { bg: "from-brand-600 via-brand-500 to-brand-400", dark: true },
   { bg: "from-brand-primary-hover via-brand-primary to-brand-coral", dark: true },
   { bg: "from-brand-50 via-brand-tint to-brand-100", dark: false },
-  { bg: "from-brand-800 via-brand-600 to-brand-400", dark: true },
+  { bg: "from-brand-600 via-brand-500 to-brand-300", dark: true },
   { bg: "from-brand-ivory via-brand-tint to-brand-100", dark: false },
 ] as const;
 const MOTIFS = ["arches", "rings", "waves", "rays", "dots"] as const;
@@ -180,7 +180,7 @@ export function ListingBanner({
                 href={resort(sort)}
                 aria-current={active ? "page" : undefined}
                 className={`group relative isolate flex w-full items-center gap-2.5 overflow-hidden rounded-brand-lg px-3 py-3 sm:gap-4 sm:px-5 sm:py-4 transition-shadow duration-300 hover:shadow-lift ${
-                  dark ? "bg-wine" : "bg-gradient-to-br from-brand-50 via-brand-tint to-brand-100 ring-1 ring-brand-primary/10"
+                  dark ? "bg-gradient-to-br from-brand-600 via-brand-500 to-brand-400" : "bg-gradient-to-br from-brand-50 via-brand-tint to-brand-100 ring-1 ring-brand-primary/10"
                 } ${active ? "ring-2 ring-brand-coral" : ""}`}
               >
                 <Pattern motif={MOTIFS[(seed + index + 1) % MOTIFS.length]} dark={dark} small />

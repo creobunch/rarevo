@@ -126,7 +126,7 @@ export function ShoppingAssistant({ storeName, whatsappHref, starters }: Shoppin
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="fixed bottom-20 right-4 z-40 flex items-center gap-2 rounded-full bg-brand-primary px-4 py-3 text-sm font-medium text-white shadow-lift transition hover:bg-brand-primary-hover sm:bottom-6 sm:right-6"
+          className="fixed bottom-[108px] right-4 z-40 flex items-center gap-2 rounded-full bg-brand-primary px-4 py-3 text-sm font-medium text-white shadow-lift transition hover:bg-brand-primary-hover lg:bottom-6 lg:right-6"
           aria-label="Open the shopping helper chat"
         >
           <Sparkles className="h-5 w-5" aria-hidden="true" />

@@ -1,7 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Armchair, CalendarCheck, Crown, Gem, Hammer, MessageCircle, Plus, Sparkle, Trees } from "lucide-react";
+import { ArrowRight, Armchair, CalendarCheck, Crown, Gem, MessageCircle, Plus, Sparkle } from "lucide-react";
 import { defaultHomeDesign, frameStyle, type HomeDesign } from "@/theme/home-design";
 import { rarevoHome, type Tint } from "@/theme/rarevo.content";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -234,42 +234,86 @@ export function EditorialBanner({ banner = defaultHomeDesign().banner }: { banne
 /* Craft                                                                      */
 /* -------------------------------------------------------------------------- */
 
-const CRAFT_ICONS = [Trees, Hammer, Armchair, Gem];
+const CRAFT_ICONS = [Armchair, Gem, CalendarCheck, MessageCircle];
 
 export function CraftStory({ image = defaultHomeDesign().fabricImage }: { image?: HomeDesign["fabricImage"] }) {
   const { craft } = rarevoHome;
   return (
-    <section className="py-14 sm:py-20" aria-labelledby="craft-story">
-      <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
-        <div className="relative order-last lg:order-first">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-t-[999px] bg-brand-muted">
-            <Image src={image.src} alt={craft.image.alt} fill sizes="(min-width: 1024px) 42vw, 100vw" className="object-cover" style={frameStyle(image)} />
+    <section className="py-12 sm:py-20" aria-labelledby="craft-story">
+      <div className="relative isolate overflow-hidden rounded-brand-xl bg-candy-mint px-5 py-10 sm:px-10 sm:py-14 lg:px-14 lg:py-16">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/brand/rarevo-mark.svg"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-16 -top-10 -z-10 w-[360px] opacity-[0.07] sm:w-[460px]"
+        />
+        <div className="grid items-center gap-12 lg:grid-cols-[0.95fr_1.15fr] lg:gap-16">
+          {/* Pictures: the frame in an arch, a close-up of the detail, and
+              the promise that every piece can be seen in person. */}
+          <div className="relative order-last mx-auto w-full max-w-[460px] pb-10 pl-6 sm:pl-10 lg:order-first lg:max-w-none">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-t-[999px] rounded-b-brand-xl bg-brand-muted shadow-lift ring-[6px] ring-white/80">
+              <Image src={image.src} alt={craft.image.alt} fill sizes="(min-width: 1024px) 38vw, 90vw" className="object-cover" style={frameStyle(image)} />
+            </div>
+            <div className="absolute bottom-0 left-0 w-[44%] overflow-hidden rounded-brand-xl bg-brand-muted shadow-lift ring-[5px] ring-white">
+              <div className="relative aspect-square">
+                <Image
+                  src="/brand/home/craft-detail.webp"
+                  alt="Walnut frame and cane panel of the RR851 armchair"
+                  fill
+                  sizes="(min-width: 1024px) 18vw, 40vw"
+                  className="object-cover"
+                />
+              </div>
+            </div>
+            <div className="absolute right-3 top-8 flex items-center gap-2.5 rounded-full bg-white/95 py-2 pl-2 pr-4 shadow-lift ring-1 ring-brand-border backdrop-blur sm:right-6">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-primary text-white">
+                <CalendarCheck className="h-4 w-4" aria-hidden="true" />
+              </span>
+              <span className="leading-tight">
+                <span className="block text-[13px] font-semibold text-brand-ink">See it in person</span>
+                <span className="block text-[11px] text-brand-muted-ink">Palakkad showroom</span>
+              </span>
+            </div>
           </div>
-          <div className="absolute -bottom-5 right-5 rounded-brand-lg bg-white px-5 py-4 shadow-lift ring-1 ring-brand-border sm:right-8">
-            <p className="font-heading text-2xl font-medium text-brand-primary">Made to last</p>
-            <p className="text-xs text-brand-muted-ink">Chosen for frame, fabric and comfort</p>
+
+          <div>
+            <p className="eyebrow">{craft.eyebrow}</p>
+            <h2 id="craft-story" className="section-title mt-3 max-w-lg">
+              {craft.title}
+            </h2>
+            <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-brand-muted-ink sm:text-base">{craft.body}</p>
+            <ol className="mt-8 grid grid-cols-2 gap-3 sm:gap-4">
+              {craft.points.map((point, i) => {
+                const Icon = CRAFT_ICONS[i % CRAFT_ICONS.length];
+                return (
+                  <li
+                    key={point.title}
+                    className="group relative rounded-brand-lg bg-white p-4 ring-1 ring-brand-border/70 transition duration-300 hover:-translate-y-0.5 hover:shadow-lift sm:p-5"
+                  >
+                    <div className="flex items-start justify-between">
+                      <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-tint text-brand-primary transition-colors group-hover:bg-brand-primary group-hover:text-white sm:h-11 sm:w-11">
+                        <Icon className="h-[18px] w-[18px] sm:h-5 sm:w-5" aria-hidden="true" />
+                      </span>
+                      <span className="font-heading text-xl text-brand-300 sm:text-2xl" aria-hidden="true">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                    </div>
+                    <h3 className="mt-4 font-heading text-[17px] font-medium leading-snug text-brand-ink sm:text-lg">{point.title}</h3>
+                    <p className="mt-1.5 text-[13px] leading-relaxed text-brand-muted-ink sm:text-sm">{point.text}</p>
+                  </li>
+                );
+              })}
+            </ol>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href="/visit" className="btn-pill-dark gap-2 px-6 py-3.5">
+                <CalendarCheck className="h-4 w-4" aria-hidden="true" /> Book a private visit
+              </Link>
+              <Link href="/products" className="btn-pill-light gap-2 px-6 py-3.5 ring-1 ring-brand-border">
+                Explore the collection <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
           </div>
-        </div>
-        <div>
-          <p className="eyebrow">{craft.eyebrow}</p>
-          <h2 id="craft-story" className="section-title mt-3">
-            {craft.title}
-          </h2>
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-brand-muted-ink sm:text-lg">{craft.body}</p>
-          <ul className="mt-9 grid gap-x-8 gap-y-7 sm:grid-cols-2">
-            {craft.points.map((point, i) => {
-              const Icon = CRAFT_ICONS[i % CRAFT_ICONS.length];
-              return (
-                <li key={point.title} className="flex gap-4 border-t border-brand-border pt-5">
-                  <Icon className="mt-0.5 h-5 w-5 flex-shrink-0 text-brand-accent" aria-hidden="true" />
-                  <span>
-                    <span className="block font-medium text-brand-ink">{point.title}</span>
-                    <span className="mt-1 block text-sm leading-relaxed text-brand-muted-ink">{point.text}</span>
-                  </span>
-                </li>
-              );
-            })}
-          </ul>
         </div>
       </div>
     </section>
