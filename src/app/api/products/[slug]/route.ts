@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { toPublicProduct } from "@/lib/catalog/public-product";
 import { ProductService } from "@/services/product.service";
 import { revalidateProduct } from "@/lib/cache/revalidate";
 import { requireAdmin } from "@/lib/auth/session";
@@ -23,7 +24,7 @@ export async function GET(
       );
     }
 
-    return NextResponse.json({ success: true, data: product });
+    return NextResponse.json({ success: true, data: toPublicProduct(product) });
   } catch (error: any) {
     return NextResponse.json(
       { success: false, error: { code: "FETCH_PRODUCT_ERROR", message: error.message } },

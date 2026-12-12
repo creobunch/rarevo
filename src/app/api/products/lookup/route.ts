@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { toPublicProducts } from "@/lib/catalog/public-product";
 import { z } from "zod";
 import { RecommendationService } from "@/services/recommendation.service";
 import {
@@ -37,7 +38,7 @@ export async function POST(request: NextRequest) {
     const products = await RecommendationService.getProductsByIds(ids, { limit: ids.length });
 
     return NextResponse.json(
-      { success: true, data: products },
+      { success: true, data: toPublicProducts(products) },
       { headers: { "Cache-Control": "private, max-age=60" } }
     );
   } catch (error) {

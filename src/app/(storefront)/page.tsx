@@ -1,4 +1,5 @@
 import React from "react";
+import { toPublicProducts } from "@/lib/catalog/public-product";
 import type { Metadata } from "next";
 import { CategoryService } from "@/services/category.service";
 import { ProductService } from "@/services/product.service";
@@ -138,7 +139,7 @@ export default async function HomePage() {
         <MembersBand />
       </div>
 
-      <DynamicSectionRenderer sections={enabled} categories={categories} featuredProducts={featured.items} />
+      <DynamicSectionRenderer sections={enabled} categories={categories} featuredProducts={toPublicProducts(featured.items)} />
 
       <div className="store-container">
         <RarevoFaq />
