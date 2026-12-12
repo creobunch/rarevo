@@ -1,4 +1,5 @@
 import React from "react";
+import { withPublicProduct } from "@/lib/catalog/public-product";
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -37,7 +38,7 @@ export default async function MembersPage() {
   ]);
   const vip = isVipMember(user);
   const collection = catalog.items.filter((product) => isMembersOnly(product));
-  const withStats = await RecommendationService.withStats(collection);
+  const withStats = withPublicProduct(await RecommendationService.withStats(collection));
   const firstName = user?.name?.split(" ")[0];
 
   return (

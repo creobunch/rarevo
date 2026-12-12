@@ -1,4 +1,5 @@
 import React from "react";
+import { toPublicProduct, toPublicProducts } from "@/lib/catalog/public-product";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ProductService } from "@/services/product.service";
@@ -118,7 +119,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
         ]}
       />
 
-      <ProductDetailClient product={product} stats={stats} commerce={commerce} />
+      <ProductDetailClient product={toPublicProduct(product)} stats={stats} commerce={commerce} />
 
       {/*
         Section order is load-bearing, not cosmetic.
@@ -135,7 +136,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
       <div className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
         {bundle.length > 0 && (
           <div className="border-t border-brand-border pt-10">
-            <FrequentlyBoughtTogether anchor={product} companions={bundle} />
+            <FrequentlyBoughtTogether anchor={toPublicProduct(product)} companions={toPublicProducts(bundle)} />
           </div>
         )}
 
