@@ -36,9 +36,9 @@
     "clsx": "^2.1.1",
     "exceljs": "^4.4.0",
     "lucide-react": "^0.475.0",
-    "mysql2": "^3.24.4",
-    "next": "^15.1.7",
-    "nodemailer": "^10.0.10",
+    "mysql2": "^3.26.5",
+    "next": "^15.5.28",
+    "nodemailer": "^10.6.5",
     "razorpay": "^2.9.5",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
@@ -71,6 +71,7 @@
     "@emnapi/runtime": "1.11.3",
     "@emnapi/wasi-threads": "1.2.3",
     "postcss": "^8.5.28",
-    "uuid": "^11.1.1"
+    "uuid": "^11.1.1",
+    "unzipper": "^0.12.5"
   }
 }

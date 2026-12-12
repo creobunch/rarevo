@@ -12,6 +12,11 @@ const legacyRedirects = [
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  // exceljs (and its zip library unzipper) are loaded from node_modules at
+  // runtime instead of being bundled: unzipper has an optional S3 import that
+  // the bundler cannot resolve, and these Node-only libraries gain nothing
+  // from bundling.
+  serverExternalPackages: ["exceljs"],
   images: {
     formats: ["image/avif", "image/webp"],
     remotePatterns: [
