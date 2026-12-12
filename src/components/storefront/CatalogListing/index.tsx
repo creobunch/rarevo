@@ -1,4 +1,5 @@
 import React from "react";
+import { withPublicProduct } from "@/lib/catalog/public-product";
 import Link from "next/link";
 import { Check, ChevronLeft, ChevronRight, ShoppingBag, SlidersHorizontal, X } from "lucide-react";
 import { ProductCard } from "@/components/storefront/ProductCard";
@@ -137,7 +138,7 @@ export async function CatalogListing({
   facets,
 }: CatalogListingProps) {
   const { brands, families, concentrations, sizes, concerns, departments, singleDepartment } = facets;
-  const withStats = await RecommendationService.withStats(products);
+  const withStats = withPublicProduct(await RecommendationService.withStats(products));
 
   /**
    * Build a URL that changes some filters and keeps the rest.

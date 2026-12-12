@@ -1,4 +1,5 @@
 import React from "react";
+import { withPublicProduct } from "@/lib/catalog/public-product";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { ProductCard } from "@/components/storefront/ProductCard";
@@ -42,7 +43,7 @@ export async function ProductRail({
 }: ProductRailProps) {
   if (!products || products.length === 0) return null;
 
-  const withStats = await RecommendationService.withStats(products);
+  const withStats = withPublicProduct(await RecommendationService.withStats(products));
 
   return (
     <section className={`py-8 sm:py-12 ${className}`} aria-label={title}>
